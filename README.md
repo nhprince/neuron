@@ -55,7 +55,7 @@ The first milestone is a reliable vertical slice:
 - [Hosting and scaling strategy](docs/architecture/HOSTING_AND_SCALING.md)
 - [Database schema](docs/architecture/DATABASE_SCHEMA.md)
 - [Design system](DESIGN.md)
-- [Frontend design system](DESIGN.md)\n- [Stitch handoff archive](docs/design/STITCH_HANDOFF_V1/) (UX/screen reference)
+- [Stitch handoff archive](docs/design/STITCH_HANDOFF_V1/) (UX/screen reference)
 - [Deployment guide](docs/architecture/DEPLOYMENT.md)
 - [Memory model and lifecycle](docs/architecture/MEMORY_MODEL.md)
 - [Security and privacy requirements](docs/security/SECURITY_AND_PRIVACY.md)
@@ -77,6 +77,8 @@ The first milestone is a reliable vertical slice:
 NEURON uses a TypeScript-first pnpm monorepo, React/Vite dashboard, Hono API, PostgreSQL/Drizzle, Cloudflare Workers, Neon Postgres/Object Storage, and provider-neutral adapters. See the [stack ADR](docs/decisions/ADR-0003-PORTABLE-TYPESCRIPT-STACK.md) and [hosting plan](docs/architecture/HOSTING_AND_SCALING.md).
 
 ## Current implementation
+
+The local web preview serves the public marketing entry at `http://localhost:5173/` and the workspace shell at `http://localhost:5173/app`. Workspace routes are `/app/memory`, `/app/connections`, and `/app/privacy`. These screens are UI foundations only; authentication, persistent memory workflows, encryption, and provider integrations are not wired yet.
 
 The repository now includes a pnpm/TypeScript workspace, shared Zod contracts, a provider-neutral memory engine with evidence validation and idempotent ingestion, project dossier assembly, context ranking/packing, a ciphertext-only Drizzle PostgreSQL schema, a Hono API with Worker/Node entry points, a responsive React/Vite frontend foundation with a public landing entry and workspace routes, Docker/Compose development files, GitHub Actions CI, and an archived Google Stitch handoff retained as a UX reference. See [implementation status](docs/architecture/IMPLEMENTATION_STATUS.md) for what is and is not implemented.
 
