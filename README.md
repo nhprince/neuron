@@ -6,7 +6,7 @@ NEURON is an open-source, privacy-first memory layer designed to help people car
 
 It aims to capture meaningful knowledge from supported AI interactions, organize it into a durable personal memory, and make relevant context available to other connected assistants—with user ownership, portability, and strong encryption as foundational principles.
 
-> **Project status:** Early implementation foundation. Core contracts, memory orchestration, context retrieval, database schema, API shell, dashboard shell, and CI exist. Persistent local storage, production encryption, cloud sync, and provider integrations are not implemented yet.
+> **Project status:** Early implementation foundation. Core contracts, memory orchestration, context retrieval, database schema, API shell, responsive frontend foundation, and CI exist. Persistent local storage, production encryption, cloud sync, and provider integrations are not implemented yet.
 
 ## Why NEURON?
 
@@ -55,7 +55,7 @@ The first milestone is a reliable vertical slice:
 - [Hosting and scaling strategy](docs/architecture/HOSTING_AND_SCALING.md)
 - [Database schema](docs/architecture/DATABASE_SCHEMA.md)
 - [Design system](DESIGN.md)
-- [Google Stitch UI brief](docs/design/STITCH_PROJECT_BRIEF.md)
+- [Frontend design system](DESIGN.md)\n- [Stitch handoff archive](docs/design/STITCH_HANDOFF_V1/) (UX/screen reference)
 - [Deployment guide](docs/architecture/DEPLOYMENT.md)
 - [Memory model and lifecycle](docs/architecture/MEMORY_MODEL.md)
 - [Security and privacy requirements](docs/security/SECURITY_AND_PRIVACY.md)
@@ -70,7 +70,7 @@ The first milestone is a reliable vertical slice:
 - [Stack decision (ADR-0003)](docs/decisions/ADR-0003-PORTABLE-TYPESCRIPT-STACK.md)
 - [Free-first hosting decision (ADR-0004)](docs/decisions/ADR-0004-FREE-FIRST-HOSTING-AND-MIGRATION.md)
 - [Trusted-client processing decision (ADR-0005)](docs/decisions/ADR-0005-TRUSTED-CLIENT-EXTRACTION.md)
-- [Stitch-led UI workflow (ADR-0006)](docs/decisions/ADR-0006-STITCH-LED-PRODUCT-UX.md)
+- [NEURON-owned UI direction (ADR-0006)](docs/decisions/ADR-0006-STITCH-LED-PRODUCT-UX.md)
 
 ## Initial technology direction
 
@@ -78,7 +78,7 @@ NEURON uses a TypeScript-first pnpm monorepo, React/Vite dashboard, Hono API, Po
 
 ## Current implementation
 
-The repository now includes a pnpm/TypeScript workspace, shared Zod contracts, a provider-neutral memory engine with evidence validation and idempotent ingestion, project dossier assembly, context ranking/packing, a ciphertext-only Drizzle PostgreSQL schema, a Hono API with Worker/Node entry points, a temporary React dashboard shell, Docker/Compose development files, GitHub Actions CI, and a Google Stitch design brief. See [implementation status](docs/architecture/IMPLEMENTATION_STATUS.md) for what is and is not implemented.
+The repository now includes a pnpm/TypeScript workspace, shared Zod contracts, a provider-neutral memory engine with evidence validation and idempotent ingestion, project dossier assembly, context ranking/packing, a ciphertext-only Drizzle PostgreSQL schema, a Hono API with Worker/Node entry points, a responsive React/Vite frontend foundation with a public landing entry and workspace routes, Docker/Compose development files, GitHub Actions CI, and an archived Google Stitch handoff retained as a UX reference. See [implementation status](docs/architecture/IMPLEMENTATION_STATUS.md) for what is and is not implemented.
 
 ## Status and non-goals
 

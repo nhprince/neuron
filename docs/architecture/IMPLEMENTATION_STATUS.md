@@ -13,7 +13,7 @@ This page distinguishes code that exists from product intentions and planned wor
 | Memory core | Initial code committed | Source-validated ingestion engine, safe auto-accept/proposal policy, atomic idempotency contract, project dossier, lexical retrieval, context packing |
 | Database schema | Initial code committed | Drizzle schema for accounts/devices/encrypted key envelopes/append-only ciphertext events/object refs/sync cursors |
 | API | Initial code committed | Hono routes, Worker and Node entry points; health and capability endpoints only |
-| Frontend | Design direction approved; implementation pending | Full production frontend will use the NEURON-owned yellow identity in `DESIGN.md`; existing React/Vite shell still needs replacement with the complete app |
+| Frontend foundation | Implemented in PR #2; pending review | Responsive React/Vite shell, four workspace routes, public landing entry, reusable UI/navigation/page modules, honest unavailable states; no data operations are wired yet |
 | Tests | Passing | 14 unit tests across 4 test files: ingestion policy/evidence/idempotency, dossier assembly, retrieval/context packing, API health/capability behavior |
 | CI | Passing on latest tested code commit | Typecheck, 14 unit tests, production build; GitHub Actions run #36 succeeded |
 
@@ -22,9 +22,9 @@ This page distinguishes code that exists from product intentions and planned wor
 - The approved product visual system is the warm-neutral, yellow-accent direction in root `DESIGN.md`.
 - The complete Stitch handoff is preserved under `docs/design/STITCH_HANDOFF_V1/` as a reference for screen coverage, UX structure, and selected interactions only.
 - Stitch-generated visual styling and HTML are not the source of truth and must not be copied wholesale into production.
-- The production frontend will be implemented in the existing React/Vite TypeScript app.
+- The frontend foundation is implemented in the existing React/Vite TypeScript app. `/` renders the public landing page; `/app` and `/app/{memory,connections,privacy}` render the authenticated-workspace preview shell (authentication is not implemented).
 - Required scope: welcome/setup, Overview (populated and empty), Memory Library/detail/review, Project Dossier, Connections, Privacy/ownership, responsive mobile screens, and a separate public marketing landing page.
-- None of these production frontend flows should be marked complete until they are implemented, connected to real state where supported, and validated.
+- Current UI screens are structured previews with honest unavailable states. Memory CRUD/search, persistent state, authentication, live connectors, and security controls are not implemented; do not present them as working features.
 
 ## Not implemented
 
