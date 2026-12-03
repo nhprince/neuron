@@ -93,6 +93,15 @@ importers:
         specifier: ^0.31.11
         version: 0.31.11
 
+  packages/local-vault:
+    dependencies:
+      '@neuron/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@neuron/memory-core':
+        specifier: workspace:*
+        version: link:../memory-core
+
   packages/memory-core:
     dependencies:
       '@neuron/contracts':
