@@ -6,7 +6,7 @@ NEURON is an open-source, privacy-first memory layer designed to help people car
 
 It aims to capture meaningful knowledge from supported AI interactions, organize it into a durable personal memory, and make relevant context available to other connected assistants—with user ownership, portability, and strong encryption as foundational principles.
 
-> **Project status:** Early implementation foundation. Core contracts, memory orchestration, context retrieval, database schema, API shell, responsive frontend foundation, and CI exist. Persistent local storage, production encryption, cloud sync, and provider integrations are not implemented yet.
+> **Project status:** Early implementation foundation. Core contracts, memory orchestration, context retrieval, database schema, API shell, responsive frontend foundation, and CI exist. The ciphertext-only IndexedDB store adapter is implemented but not connected to the app; production encryption, user-facing persistent memory, cloud sync, and provider integrations are not implemented yet.
 
 ## Why NEURON?
 
@@ -78,7 +78,7 @@ NEURON uses a TypeScript-first pnpm monorepo, React/Vite dashboard, Hono API, Po
 
 ## Current implementation
 
-The local web preview serves the public marketing entry at `http://localhost:5173/` and the workspace at `http://localhost:5173/app`. Main routes are `/app/memory`, `/app/projects/neuron`, `/app/connections`, and `/app/privacy`. The Memory Library and Project Dossier use the real memory-domain service and retrieval/dossier builders over synthetic in-memory development records. Changes reset on refresh; no personal data is stored. Authentication, encrypted persistence, and provider integrations are not wired yet.
+The local web preview serves the public marketing entry at `http://localhost:5173/` and the workspace at `http://localhost:5173/app`. Main routes are `/app/memory`, `/app/projects/neuron`, `/app/connections`, and `/app/privacy`. The Memory Library and Project Dossier use the real memory-domain service and retrieval/dossier builders over synthetic in-memory development records. Changes reset on refresh; no personal data is stored. Authentication, user-facing encrypted persistence, and provider integrations are not wired yet. A standalone IndexedDB adapter accepts ciphertext envelopes only; it is not connected until a reviewed production cipher is available.
 
 The repository now includes a pnpm/TypeScript workspace, shared Zod contracts, a provider-neutral memory engine with evidence validation and idempotent ingestion, versioned memory management with lifecycle/tombstone operations, project dossier assembly, context ranking/packing, an encrypted local repository boundary with injected cipher and storage ports, a ciphertext-only Drizzle PostgreSQL schema, a Hono API with Worker/Node entry points, a responsive React/Vite frontend foundation with a public landing entry and workspace routes, Docker/Compose development files, GitHub Actions CI, and an archived Google Stitch handoff retained as a UX reference. See [implementation status](docs/architecture/IMPLEMENTATION_STATUS.md) for what is and is not implemented.
 
