@@ -102,7 +102,7 @@ The first browser MVP requires the recovery secret to unlock a new browser sessi
 
 ### Recover
 
-On a clean browser profile, the user authenticates to the account and enters the recovery secret locally. The client downloads only the encrypted recovery envelope, derives its recovery wrapping key, and decrypts the Vault Key Bundle locally. Account password reset is not vault recovery.
+The recovery secret unlocks the Vault Key Bundle; it does not reconstruct lost ciphertext. In the first local-only browser milestone, the recovery envelope and encrypted memory records are stored in IndexedDB. If the browser profile is cleared or lost, recovery requires a separately exported encrypted vault backup containing both the ciphertext records and recovery envelope. Backup export/import is not implemented yet and must be completed before NEURON advertises clean-device restore. Future cloud sync may provide a ciphertext backup source, but it is deferred. Account password reset is not vault recovery.
 
 ### Rotate and revoke
 
