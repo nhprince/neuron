@@ -200,7 +200,7 @@ The storage adapter continues to treat the whole packed NVM1 value as opaque byt
 
 ## 9. BIP-39 recovery and NVR1 envelope
 
-The user-facing recovery secret is BIP-39 English with 24 words, representing 256 bits of randomly generated entropy plus its checksum. Use a maintained BIP-39 implementation for mnemonic-to-entropy and entropy-to-mnemonic conversion. The word list and conversion version are fixed to BIP-39 English V1.
+The user-facing recovery secret is BIP-39 English with 24 words, representing 256 bits of randomly generated entropy plus its checksum. Use a maintained BIP-39 implementation for mnemonic-to-entropy and entropy-to-mnemonic conversion. The mnemonic profile is BIP-39 English with 24 words. The profile is fixed by NEURON Protocol V1; this does not imply a separate BIP-39 version.
 
 **Important:** Decode the 24-word mnemonic to its original 32-byte entropy and feed that entropy directly into the HKDF operation below. Do not call the BIP-39 mnemonic-to-seed PBKDF2 function; V1 does not use the BIP-39 seed derivation. This is a NEURON recovery key, not a cryptocurrency wallet seed.
 
@@ -242,6 +242,15 @@ Normal epoch rotation replaces vaultEpochKey, increments keyEpoch, re-wraps each
 The vaultIndexKey and all lookup tokens remain stable across ordinary epoch rotations. Compromise of vaultIndexKey requires a separate full re-index migration; it must not be treated as routine epoch rotation.
 
 This document does not make device revocation or multi-device sync safe by itself. Offline devices, old backups, copied keys, tombstones, and rollback require a separately reviewed trust/checkpoint protocol.
+
+### 10.1 Recovery-secret compromise
+
+Reissuing a recovery envelope alone does not revoke an old recovery secret: an attacker may already have copied the previous NVR1 envelope and ciphertext. Treat compromise of the recovery secret plus access to its recovery envelope as compromise of the complete Vault Key Bundle.
+
+After confirmed recovery-secret compromise, the trusted owner must create a new independent index key, epoch key, and recovery secret; rebuild all memory and event lookup tokens; re-encrypt retained records under fresh per-version DEKs; create a new recovery envelope; and invalidate old device credentials/envelopes under a separately reviewed revocation protocol. This is a full vault-key migration, not a routine epoch rotation.
+
+No rotation can make previously copied plaintext or ciphertext confidential again to an attacker who already obtained the old keys and data. Old backups and copies remain exposed. The user-facing incident flow must state this limitation, and the migration must be tested before it is offered.
+
 
 ## 11. Required vector and failure tests
 
