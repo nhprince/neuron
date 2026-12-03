@@ -139,7 +139,7 @@ For each immutable memory-record version:
 5. Derive a 32-byte one-use wrap key:
    - IKM = current vaultEpochKey
    - salt = DEK-wrap salt
-   - info = ASCII("NEURON/VLT/WRAP/DEK/V1") || 0x00 || vaultId[16] || memoryToken[32] || U64BE(recordVersion) || U64BE(keyEpoch)
+   - info = ASCII("NEURON/VLT/WRAP/DEK/V1") || 0x00 || U16BE(envelopeVersion) || U16BE(wrapSuiteId) || vaultId[16] || memoryToken[32] || U64BE(recordVersion) || U64BE(keyEpoch)
 6. Generate a fresh 12-byte wrap nonce.
 7. Encrypt the 32-byte DEK with AES-256-GCM using the one-use wrap key, wrap nonce, and DEK-wrap AAD in §7.2. The output is exactly 48 bytes: 32 bytes ciphertext followed by the 16-byte tag.
 8. Pack the fields using the NVM1 format in §8.
@@ -162,11 +162,11 @@ The key epoch and DEK-wrap fields are deliberately excluded. That lets a retaine
 
 ASCII("NEURON/VLT/DEK-WRAP") || 0x00 || U16BE(envelopeVersion) || U16BE(wrapSuiteId) || vaultId[16] || memoryToken[32] || U64BE(recordVersion) || U64BE(keyEpoch)
 
-The key epoch is authenticated in this layer. A wrap from another epoch, record, vault, or version must fail authentication.
+The key epoch and wrapping suite are authenticated in this layer. A wrap from another epoch, record, vault, or version must fail authentication.
 
 ### 7.3 Recovery AAD
 
-ASCII("NEURON/VLT/RECOVERY-ENVELOPE") || 0x00 || U16BE(recoveryVersion) || vaultId[16] || U64BE(keyEpoch)
+ASCII("NEURON/VLT/RECOVERY-ENVELOPE") || 0x00 || U16BE(recoveryVersion) || U16BE(suiteId) || vaultId[16] || U64BE(keyEpoch)
 
 Do not use ad-hoc JSON or ambiguous concatenation for AAD. No optional fields or field reordering are permitted in V1.
 
@@ -210,7 +210,7 @@ Generate a fresh 32-byte recovery salt and 12-byte recovery nonce every time a r
 
 - IKM = decoded BIP-39 entropy (32 bytes)
 - salt = recovery salt (32 bytes)
-- info = ASCII("NEURON/VLT/RECOVERY/V1") || 0x00 || vaultId[16] || U16BE(recoveryVersion) || U64BE(keyEpoch)
+- info = ASCII("NEURON/VLT/RECOVERY/V1") || 0x00 || U16BE(recoveryVersion) || U16BE(suiteId) || vaultId[16] || U64BE(keyEpoch)
 - output = HKDF-SHA-256, 32 bytes
 
 Encrypt the 94-byte NVK1 serialized bundle with AES-256-GCM using this recovery key, the recovery nonce, and Recovery AAD in §7.3. Ciphertext plus tag is exactly 110 bytes.
