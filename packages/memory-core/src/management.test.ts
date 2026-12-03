@@ -71,7 +71,7 @@ describe("MemoryManagementService", () => {
     });
 
     expect(updated.title).toBe("Updated API architecture");
-    expect(updated.tags).toEqual(["api", "backend", "backend"]);
+    expect(updated.tags).toEqual(["api", "backend"]);
     expect(updated.sourceRefs).toEqual(["source-1"]);
     expect(updated.scope).toEqual({ type: "project", projectId: "neuron" });
     expect(updated.version).toBe(2);
