@@ -71,6 +71,10 @@ The first milestone is a reliable vertical slice:
 
 NEURON uses a TypeScript-first pnpm monorepo, React/Vite dashboard, Hono API, PostgreSQL/Drizzle, Cloudflare Workers, Neon Postgres/Object Storage, and provider-neutral adapters. See the [stack ADR](docs/decisions/ADR-0003-PORTABLE-TYPESCRIPT-STACK.md) and [hosting plan](docs/architecture/HOSTING_AND_SCALING.md).
 
+## Current implementation
+
+The repository now includes the initial pnpm/TypeScript workspace, shared Zod contracts, a provider-neutral memory-core package, a Hono API with Worker/Node entry points, a minimal React dashboard, and GitHub Actions CI. See [implementation status](docs/architecture/IMPLEMENTATION_STATUS.md) for what is and is not implemented.
+
 ## Status and non-goals
 
 NEURON is not currently claiming universal compatibility, invisible capture on every chatbot, zero-knowledge processing by an untrusted cloud service, or the ability to recover lost encryption keys without a recovery mechanism. Those are design constraints to solve and validate—not claims to market prematurely.
