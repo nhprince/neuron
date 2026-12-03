@@ -17,8 +17,9 @@ describe("memory development preview", () => {
     const service = createMemoryPreviewService();
     const results = await service.searchMemories("PostgreSQL");
 
-    expect(results).toHaveLength(1);
-    expect(results[0]?.id).toBe("demo-neuron-004");
+    const ids = results.map((item) => item.id);
+    expect(ids).toContain("demo-neuron-004");
+    expect(ids).toContain("demo-neuron-009");
   });
 
   it("runs memory management operations against the preview repository", async () => {
