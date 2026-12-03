@@ -152,3 +152,14 @@ Alert before thresholds. A free-tier quota is a hard cap, not a guaranteed burst
 ## 10. Important operational truth
 
 When a free quota is exhausted, a vendor generally rejects or suspends the affected workload; it does not automatically migrate NEURON to another provider. Portability makes a planned migration possible, but reliable continuity requires alerts, budget, tested backups, and an explicit deployment change before the cap is hit.
+
+
+## Source references
+
+- [Cloudflare Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/)
+- [Cloudflare Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
+- [Cloudflare Hyperdrive pricing](https://developers.cloudflare.com/hyperdrive/platform/pricing/)
+- [Neon Free Plan update](https://neon.com/blog/neon-free-plan-1-gb-per-project)
+- [Neon region availability](https://neon.com/docs/introduction/regions)
+- [Railway pricing](https://railway.com/pricing)
+- [DigitalOcean Droplet pricing](https://www.digitalocean.com/pricing/droplets)
