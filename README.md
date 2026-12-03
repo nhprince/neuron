@@ -52,6 +52,7 @@ The first milestone is a reliable vertical slice:
 - [Project vision and principles](docs/vision/PRODUCT_VISION.md)
 - [Personas and user journeys](docs/product/USER_PERSONAS_AND_JOURNEYS.md)
 - [System architecture](docs/architecture/SYSTEM_ARCHITECTURE.md)
+- [Hosting and scaling strategy](docs/architecture/HOSTING_AND_SCALING.md)
 - [Memory model and lifecycle](docs/architecture/MEMORY_MODEL.md)
 - [Security and privacy requirements](docs/security/SECURITY_AND_PRIVACY.md)
 - [Integrations and capture constraints](docs/architecture/INTEGRATIONS.md)
@@ -62,6 +63,13 @@ The first milestone is a reliable vertical slice:
 - [Glossary](docs/GLOSSARY.md)
 - [Open questions](docs/OPEN_QUESTIONS.md)
 - [Architecture decision records](docs/decisions/)
+- [Stack decision (ADR-0003)](docs/decisions/ADR-0003-PORTABLE-TYPESCRIPT-STACK.md)
+- [Free-first hosting decision (ADR-0004)](docs/decisions/ADR-0004-FREE-FIRST-HOSTING-AND-MIGRATION.md)
+- [Trusted-client processing decision (ADR-0005)](docs/decisions/ADR-0005-TRUSTED-CLIENT-EXTRACTION.md)
+
+## Initial technology direction
+
+NEURON uses a TypeScript-first pnpm monorepo, React/Vite dashboard, Hono API, PostgreSQL/Drizzle, Cloudflare Workers, Neon Postgres/Object Storage, and provider-neutral adapters. See the [stack ADR](docs/decisions/ADR-0003-PORTABLE-TYPESCRIPT-STACK.md) and [hosting plan](docs/architecture/HOSTING_AND_SCALING.md).
 
 ## Status and non-goals
 
