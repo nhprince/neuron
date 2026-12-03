@@ -15,6 +15,7 @@ This page distinguishes code that exists from product intentions and planned wor
 | API | Initial code committed | Hono routes, Worker and Node entry points; health and capability endpoints only |
 | Frontend | Implemented in PRs #2, #5, and #6 | Responsive shell; interactive Memory Library wired to `MemoryManagementService`; Project Dossier wired to `buildProjectDossier` and `buildContextPacket`; separate public landing page. Memory/project pages still use synthetic in-memory data only |
 | Local vault adapter | Repository boundary in PR #7; IndexedDB store merged in PR #8 | The repository adapter implements ingestion and management ports; the IndexedDB adapter stores opaque ciphertext envelopes and event tokens atomically. It is not wired to the web app, and the production cipher is still not implemented |
+| Cryptographic architecture | Direction selected in ADR-0007 | Separate index/epoch keys, per-version DEKs, AES-256-GCM, HKDF-SHA-256, HMAC-SHA-256, random recovery secret; implementation and independent review are still pending |
 | Tests | Passing | 44 unit tests across 8 test files, including seven IndexedDB adapter tests for persistence, atomic idempotency, compare-and-swap, tombstone retention, malformed envelopes, and missing IndexedDB |
 | CI | Passing | Typecheck, 44 unit tests, and production build; [GitHub Actions run #97](https://github.com/nhprince/neuron/actions/runs/47058886563) succeeded on `main` |
 
@@ -49,16 +50,17 @@ This page distinguishes code that exists from product intentions and planned wor
 
 ## Immediate engineering sequence
 
-1. Review and resolve the local vault architecture proposal in PR #4: threat model, key hierarchy, recovery, device enrollment/revocation, rotation, and metadata visibility.
-2. Implement the production `VaultCipher` behind the reviewed cryptographic design and have it independently reviewed before storing user data.
-3. Review the IndexedDB adapter's metadata exposure and transaction behavior, then integrate it with the production cipher; retain atomic ingestion markers, compare-and-swap versions, and tombstones.
-4. Replace synthetic in-memory preview records with the encrypted local repository and connect Memory Library and Project Dossier to real user data.
-5. Build a synthetic multi-turn project dataset and evaluate detailed dossier extraction; connect the dossier to evolving project memory.
-6. Add a local/test extraction implementation behind the existing `MemoryExtractor` port; keep hosted inference opt-in.
-7. Implement onboarding, Overview, Connections, and Privacy states from real capabilities; clearly mark unavailable capabilities rather than simulating success.
-8. Add portable PostgreSQL and S3 object-store adapters for opaque encrypted sync events after cryptographic review.
-9. Build a trusted companion path and test a real capture integration, then add a second assistant and prove cross-provider context continuity.
-10. Expand the public marketing landing page into the full scroll-driven story once core account and memory workflows are persistent.
+1. Obtain independent specialist review of ADR-0007 and docs/security/LOCAL_VAULT_ARCHITECTURE.md. Resolve the envelope/AAD encoding, key lifecycle, recovery, nonce, and metadata questions before writing production crypto.
+2. Freeze the binary envelope schema and publish deterministic test vectors for HKDF labels, lookup tokens, content encryption, DEK wrapping, and recovery.
+3. Implement the production VaultCipher using reviewed Web Crypto primitives behind the existing boundary; test authentication failures, key/nonce freshness, version and epoch binding, and recovery.
+4. Build the browser unlock/lock and recovery ceremony without persisting plaintext keys or recovery material. Keep the app single-device until enrollment and rollback protections are reviewed.
+5. Review IndexedDB transaction and metadata behavior, then connect the reviewed cipher and encrypted store to memory-management operations.
+6. Replace synthetic Memory Library and Project Dossier fixtures only after encrypted persistence and failure handling have passed browser-level tests.
+7. Build a synthetic multi-turn project dataset and evaluate detailed dossier extraction; keep hosted inference opt-in.
+8. Add a local/test extraction implementation behind the existing MemoryExtractor port.
+9. Implement onboarding, Overview, Connections, and Privacy states from real capabilities; clearly mark unavailable capabilities rather than simulating success.
+10. Design and review device enrollment, revocation, backup/restore, anti-rollback, and tombstone sync before adding encrypted cloud synchronization or a second assistant.
+11. Expand the public marketing landing page once core account and memory workflows are persistent and validated.
 
 ## Completion standard
 
