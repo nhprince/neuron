@@ -48,6 +48,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@neuron/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
       '@neuron/memory-core':
         specifier: workspace:*
         version: link:../../packages/memory-core
