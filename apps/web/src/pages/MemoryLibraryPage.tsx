@@ -80,6 +80,7 @@ export default function MemoryLibraryPage() {
   const [service] = useState(() => createMemoryPreviewService());
   const [memories, setMemories] = useState<MemoryItem[]>([]);
   const [totalCount, setTotalCount] = useState(0);
+  const [candidateCount, setCandidateCount] = useState(0);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [kindFilter, setKindFilter] = useState<KindFilter>("all");
@@ -105,6 +106,7 @@ export default function MemoryLibraryPage() {
     ]);
     setMemories(next);
     setTotalCount(all.length);
+    setCandidateCount(all.filter((memory) => memory.lifecycle === "candidate").length);
     setSelectedId((current) =>
       next.some((memory) => memory.id === current) ? current : next[0]?.id ?? null
     );
@@ -127,6 +129,7 @@ export default function MemoryLibraryPage() {
         if (!active) return;
         setMemories(next);
         setTotalCount(all.length);
+        setCandidateCount(all.filter((memory) => memory.lifecycle === "candidate").length);
         setSelectedId((current) =>
           next.some((memory) => memory.id === current) ? current : next[0]?.id ?? null
         );
@@ -233,7 +236,7 @@ export default function MemoryLibraryPage() {
             aria-pressed={statusFilter === filter.value}
           >
             {filter.label}
-            {filter.value === "candidate" ? <span className="filter-count">1</span> : null}
+            {filter.value === "candidate" ? <span className="filter-count">{candidateCount}</span> : null}
           </button>
         ))}
         <span className="memory-result-count">{countText}</span>
