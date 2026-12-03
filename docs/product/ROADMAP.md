@@ -25,6 +25,25 @@ Exit criteria:
 - Trusted-client approach is technically viable.
 - Data model and encryption boundary reviewed.
 
+## Stage 0.5 — Repository and runtime foundation
+
+**Objective:** Create the portable application skeleton and prove that the API/domain layers can run independently of the hosting provider.
+
+Deliverables:
+- pnpm workspace and strict TypeScript configuration.
+- Shared Zod contracts.
+- Pure TypeScript memory-core package with source-grounded project dossiers and context packing.
+- Hono API with Worker and Node entry points.
+- Health endpoint and portable local development flow.
+- Vitest tests and CI checks.
+- Hosting and scaling ADRs.
+
+Exit criteria:
+- Core packages have no Cloudflare or provider imports.
+- Unit tests cover relevance, scope, sensitivity, token budget, and provenance.
+- API health endpoint works in Node and Worker test environments.
+- Build/typecheck/test run from repository root.
+
 ## Stage 1 — Local memory engine
 
 **Objective:** Prove capture, extraction, structured memory, and retrieval without cloud complexity.
