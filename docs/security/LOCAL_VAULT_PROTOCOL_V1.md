@@ -107,6 +107,17 @@ Memory token input:
 
 ASCII("NEURON/VLT/ID/MEMORY/V1") || 0x00 || vaultId[16] || U32BE(length(identifierBytes)) || identifierBytes
 
+Before token derivation, memory-core namespaces provider-local event identifiers with the exact sourceEventStorageKey function:
+
+sourceEventStorageKey(event) = JSON.stringify([
+  "neuron-source-event-v1",
+  event.providerId,
+  event.integrationId,
+  event.idempotencyKey
+])
+
+The returned compact JSON string has no whitespace; its UTF-8 bytes are the identifierBytes for event token derivation. This prevents identical provider-local idempotency strings from colliding across different providers or integrations. Do not pass the raw idempotencyKey alone.
+
 Event token input:
 
 ASCII("NEURON/VLT/ID/SOURCE-EVENT/V1") || 0x00 || vaultId[16] || U32BE(length(identifierBytes)) || identifierBytes
