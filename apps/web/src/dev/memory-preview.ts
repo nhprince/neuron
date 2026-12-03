@@ -232,6 +232,23 @@ const DEMO_MEMORIES: MemoryItem[] = [
   },
   {
     schemaVersion: 1,
+    id: "demo-neuron-015",
+    kind: "open_question",
+    scope: { type: "project", projectId: "neuron" },
+    title: "Which supported assistant should be the first capture integration?",
+    content: "The first provider should be selected based on documented access to conversation events, permission clarity, reliable retrieval support, and a testable user journey.",
+    tags: ["open-question", "integration", "provider"],
+    sourceRefs: ["demo-source-neuron-013"],
+    epistemicStatus: "explicit",
+    confidence: 0.95,
+    sensitivity: "public",
+    lifecycle: "active",
+    createdAt: "2026-12-03T06:30:00.000Z",
+    updatedAt: "2026-12-03T06:30:00.000Z",
+    version: 1
+  },
+  {
+    schemaVersion: 1,
     id: "demo-archive-007",
     kind: "temporary_context",
     scope: { type: "project", projectId: "neuron" },
