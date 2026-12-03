@@ -44,10 +44,8 @@ function fromHex(value: string): Uint8Array {
   return bytes;
 }
 
-function toHex(value: BufferSource): string {
-  return Array.from(new Uint8Array(value instanceof ArrayBuffer ? value : value.buffer,
-    value instanceof ArrayBuffer ? 0 : value.byteOffset,
-    value instanceof ArrayBuffer ? value.byteLength : value.byteLength))
+function toHex(value: Uint8Array): string {
+  return Array.from(value)
     .map((byte) => byte.toString(16).padStart(2, "0"))
     .join("");
 }
@@ -251,6 +249,8 @@ describe("NEURON Local Vault Protocol V1 Web Crypto vectors", () => {
     const wrapSalt = fromHex(stringField(fixture, "dek_wrap_salt_hex"));
     const wrapInfo = concat(
       ascii("NEURON/VLT/WRAP/DEK/V1\0"),
+      u16(1),
+      u16(1),
       vaultId,
       memoryToken,
       u64(1),
@@ -294,8 +294,9 @@ describe("NEURON Local Vault Protocol V1 Web Crypto vectors", () => {
     const recoverySalt = fromHex(stringField(fixture, "recovery_salt_hex"));
     const recoveryInfo = concat(
       ascii("NEURON/VLT/RECOVERY/V1\0"),
-      vaultId,
       u16(1),
+      u16(1),
+      vaultId,
       u64(1)
     );
     expect(toHex(recoveryInfo)).toBe(stringField(fixture, "recovery_info_hex"));
@@ -314,6 +315,7 @@ describe("NEURON Local Vault Protocol V1 Web Crypto vectors", () => {
     const recoveryNonce = fromHex(stringField(fixture, "recovery_nonce_hex"));
     const recoveryAad = concat(
       ascii("NEURON/VLT/RECOVERY-ENVELOPE\0"),
+      u16(1),
       u16(1),
       vaultId,
       u64(1)
