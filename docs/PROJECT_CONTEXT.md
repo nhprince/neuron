@@ -49,6 +49,24 @@ A two-assistant vertical slice:
 6. B receives project architecture, decisions, status, constraints, and open work.
 7. B can continue without the user repeating the background.
 
+## Accepted initial stack and hosting direction
+
+- TypeScript-first pnpm monorepo.
+- Dashboard: React + Vite.
+- API: Hono, with Cloudflare Workers and Node.js entry points.
+- Database: standard PostgreSQL with Drizzle ORM and migrations.
+- Initial hosting: Cloudflare Workers + Workers Static Assets.
+- Initial database/storage: Neon Free PostgreSQL + S3-compatible Object Storage; choose Singapore `aws-ap-southeast-1` when available.
+- Cloudflare Hyperdrive connects Workers to Postgres; use standard `DATABASE_URL` for Node deployments.
+- Use a provider-neutral S3 `BlobStore` adapter. Do not depend on R2 initially because its subscription checkout needs a payment method the owner cannot currently verify.
+- No D1 as canonical DB; no cloud vector search; no cloud LLM extraction in E2EE mode.
+- Browser integration: WXT + TypeScript.
+- Future desktop companion: Tauri 2.
+- Auth later: Better Auth with standard PostgreSQL.
+- Tests: Vitest.
+
+The Cloudflare Worker is a replaceable deployment adapter. The same Hono API should run on Node containers. Database, blob storage, and background jobs must stay behind portable interfaces.
+
 ## Current repository status
 
 Documentation-first foundation. No production implementation, integrations, or security audit exists. Architecture and stack choices remain provisional unless recorded as accepted ADRs.
@@ -60,4 +78,8 @@ Documentation-first foundation. No production implementation, integrations, or s
 - `docs/architecture/MEMORY_MODEL.md`
 - `docs/security/SECURITY_AND_PRIVACY.md`
 - `docs/architecture/INTEGRATIONS.md`
+- `docs/architecture/HOSTING_AND_SCALING.md`
+- `docs/decisions/ADR-0003-PORTABLE-TYPESCRIPT-STACK.md`
+- `docs/decisions/ADR-0004-FREE-FIRST-HOSTING-AND-MIGRATION.md`
+- `docs/decisions/ADR-0005-TRUSTED-CLIENT-EXTRACTION.md`
 - `docs/OPEN_QUESTIONS.md`
