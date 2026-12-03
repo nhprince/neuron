@@ -52,10 +52,14 @@ No production stack has been selected yet. Do not introduce a framework or infra
 
 ## Install
 
-```bash
-corepack enable
+The repository expects pnpm 10.17.1 or newer. If the `pnpm` command already works, use it directly; Corepack is optional.
+
+```powershell
+pnpm --version
 pnpm install
 ```
+
+If pnpm is not available and you use Corepack, enabling its shims may require an elevated terminal because Node is often installed under `C:\\Program Files\\nodejs`. A Corepack `EPERM` error does not mean the repository or pnpm install is broken.
 
 ## Run locally
 
