@@ -87,6 +87,48 @@ function ascii(value: string): Uint8Array {
   return new TextEncoder().encode(value);
 }
 
+/**
+ * Small test-only JCS oracle for JSON values. Production code must use a
+ * reviewed RFC 8785 implementation rather than importing this test helper.
+ */
+function canonicalizeJcs(value: unknown): string {
+  if (value === null) return "null";
+  if (typeof value === "boolean") return value ? "true" : "false";
+
+  if (typeof value === "string") {
+    for (let index = 0; index < value.length; index += 1) {
+      const code = value.charCodeAt(index);
+      if (code >= 0xd800 && code <= 0xdbff) {
+        const next = value.charCodeAt(index + 1);
+        if (index + 1 >= value.length || next < 0xdc00 || next > 0xdfff) {
+          throw new TypeError("JCS strings cannot contain unpaired surrogates.");
+        }
+        index += 1;
+      } else if (code >= 0xdc00 && code <= 0xdfff) {
+        throw new TypeError("JCS strings cannot contain unpaired surrogates.");
+      }
+    }
+    return JSON.stringify(value);
+  }
+
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) throw new TypeError("JCS cannot serialize non-finite numbers.");
+    return JSON.stringify(value);
+  }
+
+  if (Array.isArray(value)) {
+    return `[${value.map(canonicalizeJcs).join(",")}]`;
+  }
+
+  if (typeof value === "object" && value !== null) {
+    const object = value as Record<string, unknown>;
+    const keys = Object.keys(object).sort();
+    return `{${keys.map((key) => `${JSON.stringify(key)}:${canonicalizeJcs(object[key])}`).join(",")}}`;
+  }
+
+  throw new TypeError("Value is not representable in JCS JSON.");
+}
+
 async function deriveHkdf(
   inputKey: Uint8Array,
   salt: Uint8Array,
@@ -224,7 +266,9 @@ describe("NEURON Local Vault Protocol V1 Web Crypto vectors", () => {
       stringField(fixture, "event_lookup_token_base64url")
     );
 
-    const payloadBytes = encoder.encode(stringField(fixture, "memory_payload_jcs_utf8"));
+    const canonicalPayload = canonicalizeJcs(fixture.memory_payload_object);
+    expect(canonicalPayload).toBe(stringField(fixture, "memory_payload_jcs_utf8"));
+    const payloadBytes = encoder.encode(canonicalPayload);
     expect(toHex(payloadBytes)).toBe(stringField(fixture, "memory_payload_jcs_hex"));
     const contentAad = concat(
       ascii("NEURON/VLT/CONTENT\0"),
