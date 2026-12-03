@@ -54,6 +54,8 @@ The first milestone is a reliable vertical slice:
 - [System architecture](docs/architecture/SYSTEM_ARCHITECTURE.md)
 - [Hosting and scaling strategy](docs/architecture/HOSTING_AND_SCALING.md)
 - [Database schema](docs/architecture/DATABASE_SCHEMA.md)
+- [Design system](DESIGN.md)
+- [Google Stitch UI brief](docs/design/STITCH_PROJECT_BRIEF.md)
 - [Deployment guide](docs/architecture/DEPLOYMENT.md)
 - [Memory model and lifecycle](docs/architecture/MEMORY_MODEL.md)
 - [Security and privacy requirements](docs/security/SECURITY_AND_PRIVACY.md)
@@ -68,6 +70,7 @@ The first milestone is a reliable vertical slice:
 - [Stack decision (ADR-0003)](docs/decisions/ADR-0003-PORTABLE-TYPESCRIPT-STACK.md)
 - [Free-first hosting decision (ADR-0004)](docs/decisions/ADR-0004-FREE-FIRST-HOSTING-AND-MIGRATION.md)
 - [Trusted-client processing decision (ADR-0005)](docs/decisions/ADR-0005-TRUSTED-CLIENT-EXTRACTION.md)
+- [Stitch-led UI workflow (ADR-0006)](docs/decisions/ADR-0006-STITCH-LED-PRODUCT-UX.md)
 
 ## Initial technology direction
 
@@ -75,7 +78,7 @@ NEURON uses a TypeScript-first pnpm monorepo, React/Vite dashboard, Hono API, Po
 
 ## Current implementation
 
-The repository now includes a pnpm/TypeScript workspace, shared Zod contracts, a provider-neutral memory engine with evidence validation and idempotent ingestion, project dossier assembly, context ranking/packing, a ciphertext-only Drizzle PostgreSQL schema, a Hono API with Worker/Node entry points, a minimal React dashboard, Docker/Compose development files, and GitHub Actions CI. See [implementation status](docs/architecture/IMPLEMENTATION_STATUS.md) for what is and is not implemented.
+The repository now includes a pnpm/TypeScript workspace, shared Zod contracts, a provider-neutral memory engine with evidence validation and idempotent ingestion, project dossier assembly, context ranking/packing, a ciphertext-only Drizzle PostgreSQL schema, a Hono API with Worker/Node entry points, a temporary React dashboard shell, Docker/Compose development files, GitHub Actions CI, and a Google Stitch design brief. See [implementation status](docs/architecture/IMPLEMENTATION_STATUS.md) for what is and is not implemented.
 
 ## Status and non-goals
 
