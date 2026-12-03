@@ -2,4 +2,5 @@ export * from "./extraction.js";
 export * from "./engine.js";
 export * from "./project-dossier.js";
 export * from "./retrieval.js";
+export * from "./management.js";
 export * from "./store.js";
