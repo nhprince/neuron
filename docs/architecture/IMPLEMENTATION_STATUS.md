@@ -10,12 +10,12 @@ This page distinguishes code that exists from product intentions and planned wor
 |---|---|---|
 | pnpm monorepo | Initial code committed | Workspace manifests and strict TypeScript base |
 | Shared contracts | Initial code committed | Zod memory/source/context schemas |
-| Memory core | Initial code committed | Project dossier assembly, lexical ranking, context packing |
+| Memory core | Initial code committed | Source-validated ingestion engine, safe auto-accept/proposal policy, atomic idempotency contract, project dossier, lexical retrieval, context packing |
 | Database schema | Initial code committed | Drizzle schema for accounts/devices/encrypted key envelopes/append-only ciphertext events/object refs/sync cursors |
 | API | Initial code committed | Hono routes, Worker and Node entry points |
 | Dashboard | Initial shell committed | React/Vite preview; API health status |
-| Tests | Initial tests committed | Dossier, retrieval, API health/capability tests; CI added |
-| CI | Passing on initial scaffold | Typecheck, 9 unit tests, production build; verify latest commit after schema changes |
+| Tests | Passing | 14 unit tests across 4 test files: ingestion policy/evidence/idempotency, dossier assembly, retrieval/context packing, API health/capability behavior |
+| CI | Passing on latest tested code commit | Typecheck, 14 unit tests, production build; GitHub Actions run #36 succeeded |
 
 ## Not implemented
 
@@ -36,14 +36,14 @@ This page distinguishes code that exists from product intentions and planned wor
 
 ## Immediate engineering sequence
 
-1. Validate the workspace in CI and fix all failures.
-2. Add schema validation and tests for source events and memory candidates.
-3. Add a local persistence adapter and versioned local memory repository.
-4. Build a synthetic multi-turn project dataset and evaluate dossier extraction.
-5. Add an extraction provider interface and local/test implementation; keep hosted inference opt-in.
-6. Design and review the E2EE envelope/key hierarchy before writing crypto code.
-7. Add Postgres and object-store adapters behind portable ports.
-8. Add the first two integration adapters after verifying platform capabilities.
+1. Add an encrypted local persistence adapter and versioned local memory repository.
+2. Design and review the E2EE envelope, device-key hierarchy, recovery, rotation, and revocation before cloud sync.
+3. Build a synthetic multi-turn project dataset and evaluate detailed dossier extraction.
+4. Add a local/test extraction implementation behind the existing `MemoryExtractor` port; keep hosted inference opt-in.
+5. Add portable PostgreSQL and S3 object-store adapters for opaque encrypted sync events.
+6. Build a trusted companion path and test one real capture integration.
+7. Add the second assistant and prove cross-provider context continuity.
+8. Connect onboarding and dashboard to actual local memory state.
 
 ## Completion standard
 
