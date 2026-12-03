@@ -1,0 +1,75 @@
+# NEURON
+
+**One memory. Every intelligence.**
+
+NEURON is an open-source, privacy-first memory layer designed to help people carry useful context across the AI assistants they use.
+
+It aims to capture meaningful knowledge from supported AI interactions, organize it into a durable personal memory, and make relevant context available to other connected assistants—with user ownership, portability, and strong encryption as foundational principles.
+
+> **Project status:** Discovery and product definition. This repository currently contains product and architecture documentation. No production security guarantees or integrations should be inferred from the vision described here.
+
+## Why NEURON?
+
+People increasingly work across multiple AI assistants. Each assistant sees only part of the user's history, preferences, decisions, and ongoing projects. Users must repeatedly explain the same context, while valuable knowledge becomes fragmented across providers.
+
+NEURON explores an independent memory layer so supported assistants can work from a consistent, user-controlled context.
+
+## Product principles
+
+- **User-owned:** Users control their memory, export it in documented formats, and can move away from NEURON without vendor lock-in.
+- **Privacy-first:** Design toward end-to-end encryption, with keys controlled by the user and plaintext processing confined to explicitly trusted endpoints.
+- **Automatic by default:** After a one-time setup and provider-specific authorization, supported integrations should capture, organize, and retrieve useful context with minimal ongoing user effort.
+- **Useful, not exhaustive:** Preserve meaningful facts, project details, decisions, constraints, and evolving state—not indiscriminately every token forever.
+- **Transparent:** Every memory should have provenance, timestamps, confidence, lifecycle state, and understandable controls.
+- **Interoperable:** Build around open formats, documented APIs, MCP where appropriate, and provider-specific adapters where necessary.
+- **Honest about boundaries:** No integration can capture data a provider does not expose. No vault can prevent a connected AI provider from seeing context intentionally sent to it.
+
+## Intended experience
+
+1. Create a NEURON account and establish a recoverable encryption identity.
+2. Install or activate the NEURON companion and connect supported assistants.
+3. Grant clearly scoped permissions to each integration.
+4. NEURON automatically extracts and maintains useful memories where the integration permits it.
+5. When another connected assistant needs context, NEURON retrieves only relevant information and supplies it through an authorized path.
+6. The user can inspect, correct, export, restrict, or delete their memories at any time.
+
+The target is a cloud-first-feeling hybrid experience: local/trusted processing for sensitive memory operations, with optional encrypted cloud synchronization for availability and multi-device use. The setup should hide unnecessary infrastructure choices from ordinary users.
+
+## Initial scope
+
+The first milestone is a reliable vertical slice:
+
+- Capture a supported conversation or explicit conversation event.
+- Extract a detailed, structured project memory with source references.
+- Persist it locally and encrypt it before remote synchronization.
+- Connect a second supported assistant.
+- Retrieve a relevant project context package within the second assistant's context budget.
+- Demonstrate that the second assistant can accurately continue the work without the user repeating the project background.
+
+## Documentation
+
+- [Product requirements](docs/product/PRD.md)
+- [Project vision and principles](docs/vision/PRODUCT_VISION.md)
+- [Personas and user journeys](docs/product/USER_PERSONAS_AND_JOURNEYS.md)
+- [System architecture](docs/architecture/SYSTEM_ARCHITECTURE.md)
+- [Memory model and lifecycle](docs/architecture/MEMORY_MODEL.md)
+- [Security and privacy requirements](docs/security/SECURITY_AND_PRIVACY.md)
+- [Integrations and capture constraints](docs/architecture/INTEGRATIONS.md)
+- [Roadmap](docs/product/ROADMAP.md)
+- [Competitive landscape](docs/research/COMPETITIVE_LANDSCAPE.md)
+- [Open questions](docs/OPEN_QUESTIONS.md)
+- [Architecture decision records](docs/decisions/)
+
+## Status and non-goals
+
+NEURON is not currently claiming universal compatibility, invisible capture on every chatbot, zero-knowledge processing by an untrusted cloud service, or the ability to recover lost encryption keys without a recovery mechanism. Those are design constraints to solve and validate—not claims to market prematurely.
+
+The initial release is not intended to replace the underlying AI assistants, train foundation models on user memories, sell personal data, or retain every raw conversation indefinitely.
+
+## Contributing
+
+The project is in its documentation and discovery phase. Read the PRD, security requirements, and open questions before proposing implementation choices. Security-sensitive changes require threat-model review and tests; cryptographic primitives must not be invented or implemented casually.
+
+## License
+
+License selection is intentionally pending maintainer decision. Do not assume this repository is licensed for reuse until a LICENSE file is added.
