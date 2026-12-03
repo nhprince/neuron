@@ -6,7 +6,7 @@ NEURON is an open-source, privacy-first memory layer designed to help people car
 
 It aims to capture meaningful knowledge from supported AI interactions, organize it into a durable personal memory, and make relevant context available to other connected assistants—with user ownership, portability, and strong encryption as foundational principles.
 
-> **Project status:** Discovery and product definition. This repository currently contains product and architecture documentation. No production security guarantees or integrations should be inferred from the vision described here.
+> **Project status:** Early implementation foundation. Core contracts, memory orchestration, context retrieval, database schema, API shell, dashboard shell, and CI exist. Persistent local storage, production encryption, cloud sync, and provider integrations are not implemented yet.
 
 ## Why NEURON?
 
@@ -75,7 +75,7 @@ NEURON uses a TypeScript-first pnpm monorepo, React/Vite dashboard, Hono API, Po
 
 ## Current implementation
 
-The repository now includes the initial pnpm/TypeScript workspace, shared Zod contracts, a provider-neutral memory-core package, a Drizzle PostgreSQL schema, a Hono API with Worker/Node entry points, a minimal React dashboard, Docker/Compose development files, and GitHub Actions CI. See [implementation status](docs/architecture/IMPLEMENTATION_STATUS.md) for what is and is not implemented.
+The repository now includes a pnpm/TypeScript workspace, shared Zod contracts, a provider-neutral memory engine with evidence validation and idempotent ingestion, project dossier assembly, context ranking/packing, a ciphertext-only Drizzle PostgreSQL schema, a Hono API with Worker/Node entry points, a minimal React dashboard, Docker/Compose development files, and GitHub Actions CI. See [implementation status](docs/architecture/IMPLEMENTATION_STATUS.md) for what is and is not implemented.
 
 ## Status and non-goals
 
@@ -85,7 +85,7 @@ The initial release is not intended to replace the underlying AI assistants, tra
 
 ## Contributing
 
-The project is in its documentation and discovery phase. Read the PRD, security requirements, and open questions before proposing implementation choices. Security-sensitive changes require threat-model review and tests; cryptographic primitives must not be invented or implemented casually.
+The project is in its early implementation phase. Read the PRD, security requirements, implementation status, and open questions before proposing implementation choices. Security-sensitive changes require threat-model review and tests; cryptographic primitives must not be invented or implemented casually.
 
 ## License
 
