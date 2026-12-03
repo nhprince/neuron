@@ -1,0 +1,95 @@
+# NEURON — Open Questions and Decision Register
+
+This document is the active list of assumptions that still require validation. Resolve material items through a decision, experiment, or ADR.
+
+## P0 — Resolve before implementation choices are locked
+
+### 1. Initial provider pair
+- Which first two AI assistants provide the best combination of accessible capture, reliable context delivery, user adoption, and testability?
+- Can we test with free accounts, or do custom connectors require paid/workspace plans?
+- What exact conversation content, event types, attachments, and metadata are available to each adapter?
+
+### 2. Automatic capture path
+- Is browser extension capture acceptable under each provider's terms and technical policy?
+- Are official APIs or exports available for background capture?
+- Can local desktop integration observe supported clients without scraping unsupported private APIs?
+- What does "automatic" mean per provider: full conversation capture, selected messages, tool calls, or user-triggered import?
+
+### 3. Trusted-client and remote MCP design
+- How can a cloud-hosted AI provider retrieve local-decrypted context without giving the provider's remote MCP runtime decryption keys?
+- Which clients support a local MCP server, secure tunnel, or desktop relay?
+- When a provider calls remote MCP from its own cloud, how does the trusted client participate?
+- Which integration can be the first reference design?
+
+### 4. Memory extraction privacy
+- Will extraction use a local model, a user-selected hosted LLM, or both?
+- What is the quality/performance trade-off on consumer hardware?
+- Can extraction be asynchronous without a cloud service receiving plaintext?
+- What is the policy when an integration is remote and only exposes provider-side tool calls?
+
+### 5. Encryption and key recovery
+- Select a vetted cryptographic library and envelope format.
+- Choose device-key enrollment, account root key handling, recovery phrase/key, and key rotation.
+- Define multi-device trust and revocation.
+- Decide whether encrypted local backup is mandatory.
+- Have the protocol reviewed by a security specialist before implementation.
+
+### 6. Memory retention and deletion
+- Are raw source transcripts retained by default, retained briefly, or not retained unless configured?
+- How long do backups retain deleted ciphertext?
+- How are deletions propagated to offline devices?
+- How does the system prevent an old backup from reintroducing deleted memories?
+
+### 7. Product scope and license
+- Choose initial release license: permissive (e.g. Apache-2.0) versus network-copyleft (e.g. AGPL-3.0), considering client, server, SDK, and hosted service.
+- Decide whether all components share one license or use separate licenses.
+- Define contribution policy and CLA/DCO stance.
+
+## P1 — Resolve during MVP validation
+
+- Which local search engine/index is sufficient: SQLite FTS, vector extension, or a separate local vector store?
+- Which embedding models can run locally on a broad range of devices?
+- How will context token budgets be estimated for different models?
+- Should memories be auto-activated by default when confidence is high, or should some categories always require confirmation?
+- How should multiple projects with overlapping names or concepts be disambiguated?
+- What is the minimum viable memory dashboard?
+- How should provider-level permissions map to memory categories and sensitivity?
+- What context provenance format should be visible to AI clients?
+- How do we evaluate project dossier completeness and factual accuracy?
+- Which telemetry is both useful and privacy preserving?
+
+## P2 — Later product evolution
+
+- Mobile background capture and sync.
+- Multi-user shared project memories.
+- Enterprise SSO, policy controls, and audit.
+- Federated identity or portable key delegation.
+- Advanced temporal graph queries.
+- Multimodal memories for image/audio/document context.
+- Cross-device local inference coordination.
+
+## Current decisions
+
+| Topic | Current position | Status |
+|---|---|---|
+| Product name | NEURON | Working brand selected; legal clearance pending |
+| Product scope | Consumer product + developer infrastructure | Direction selected |
+| Target audience | Both; start with developer/power-user MVP | Direction selected |
+| UX | One concise setup, automatic operation where supported | Product target |
+| Deployment | Hybrid with cloud-first experience | Recommended direction |
+| Cloud storage | Ciphertext-only under intended E2EE model | Security target, not implemented |
+| Capture | Automatic for supported/authorized integrations | Product target; provider-specific |
+| Memory detail | Detailed project dossiers plus profile, semantic, episodic, and temporary layers | Direction selected |
+| Ownership | Exportable, portable, self-hostable; no vendor lock-in | Product principle |
+| AI context sharing | Relevant, scoped, permission-filtered | Requirement |
+| Stack | Not selected | Open |
+| License | Not selected | Open |
+
+## How to close an open question
+
+For each material decision:
+1. State the exact question and options.
+2. Record evidence, constraints, and trade-offs.
+3. Run a proof or research spike where possible.
+4. Write an ADR if the decision changes architecture or long-term compatibility.
+5. Update this register and relevant documents.
