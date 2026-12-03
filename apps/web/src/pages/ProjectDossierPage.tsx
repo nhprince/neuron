@@ -1,5 +1,6 @@
 import type { MemoryItem, ContextRequest } from "@neuron/contracts";
-import { buildContextPacket, buildProjectDossier, getMemoryPreviewRecords } from "@neuron/memory-core";
+import { buildContextPacket, buildProjectDossier } from "@neuron/memory-core";
+import { getMemoryPreviewRecords } from "../dev/memory-preview";
 import { EmptyState, Icon, PageHeading } from "../components/ui";
 
 function dateLabel(value: string): string {
