@@ -116,7 +116,7 @@ sourceEventStorageKey(event) = JSON.stringify([
   event.idempotencyKey
 ])
 
-The returned compact JSON string has no whitespace; its UTF-8 bytes are the identifierBytes for event token derivation. This prevents identical provider-local idempotency strings from colliding across different providers or integrations. Do not pass the raw idempotencyKey alone.
+The returned compact JSON string has no whitespace; its UTF-8 bytes are the identifierBytes for event token derivation. The three-element array is serialized using ECMAScript JSON string serialization as required by the JCS primitive-string rules in RFC 8785; no object-key ordering is involved. Each component must be nonempty and contain only Unicode scalar values (reject lone surrogates). Each component and the final compact tuple must encode to no more than 4,096 UTF-8 bytes. This prevents different runtimes from silently replacing malformed Unicode and prevents identical provider-local idempotency strings from colliding across different providers or integrations. Do not pass the raw idempotencyKey alone.
 
 Event token input:
 
