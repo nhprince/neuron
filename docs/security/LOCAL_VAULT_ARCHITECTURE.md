@@ -2,6 +2,7 @@
 
 - **Status:** Architecture direction selected; protocol implementation blocked pending independent review
 - **Decision:** See [ADR-0007](../decisions/ADR-0007-LOCAL-VAULT-KEY-HIERARCHY.md)
+- **Protocol V1 draft:** [Byte format and test plan](LOCAL_VAULT_PROTOCOL_V1.md); [machine-readable vectors](vectors/local-vault-v1.json)
 - **Scope:** Browser-first local vault, future desktop companion, optional encrypted synchronization
 
 > This is an architecture decision and implementation specification outline, not a security audit or proof that NEURON currently encrypts user data. The existing IndexedDB adapter stores opaque ciphertext bytes but does not encrypt them. Do not connect real user memories until the release gates below are met.
