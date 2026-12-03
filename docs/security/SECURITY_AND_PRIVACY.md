@@ -71,6 +71,8 @@ Selected direction:
 - A separate random 256-bit recovery secret, presented as a checksummed 24-word mnemonic; HKDF-SHA-256 derives the recovery wrapping key.
 - No use of the NEURON account password as vault key material.
 
+The recovery secret protects the Vault Key Bundle; it does not back up the ciphertext. In the first local-only milestone, ciphertext and the recovery envelope are in IndexedDB. A browser-profile loss requires a separately exported encrypted backup to restore the data. Backup export/import is not implemented, so NEURON must not yet promise clean-device recovery.
+
 The first browser vault is single-device and requires the recovery secret to unlock a new browser session. Multi-device enrollment, cloud sync, persistent browser unlock, rollback protection, backup restore, and tombstone anti-resurrection remain blocked on further protocol design and review.
 
 Implementation requirements:
