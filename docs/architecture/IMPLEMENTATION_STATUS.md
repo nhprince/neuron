@@ -11,10 +11,11 @@ This page distinguishes code that exists from product intentions and planned wor
 | pnpm monorepo | Initial code committed | Workspace manifests and strict TypeScript base |
 | Shared contracts | Initial code committed | Zod memory/source/context schemas |
 | Memory core | Initial code committed | Project dossier assembly, lexical ranking, context packing |
+| Database schema | Initial code committed | Drizzle schema for accounts/devices/encrypted key envelopes/append-only ciphertext events/object refs/sync cursors |
 | API | Initial code committed | Hono routes, Worker and Node entry points |
 | Dashboard | Initial shell committed | React/Vite preview; API health status |
 | Tests | Initial tests committed | Dossier, retrieval, API health/capability tests; CI added |
-| CI | Workflow committed | Typecheck, tests, build; run status must be checked after GitHub Actions executes |
+| CI | Passing on initial scaffold | Typecheck, 9 unit tests, production build; verify latest commit after schema changes |
 
 ## Not implemented
 
@@ -22,7 +23,7 @@ This page distinguishes code that exists from product intentions and planned wor
 - Device enrollment or key recovery.
 - Cryptographic envelope, encryption/decryption, or audited key management.
 - Persistent local database or browser IndexedDB store.
-- PostgreSQL schema/migrations or Neon connectivity.
+- Applied PostgreSQL migrations or Neon connectivity.
 - S3 object storage adapter.
 - Cloudflare deployment configuration and live deployment.
 - MCP server/client integration.
