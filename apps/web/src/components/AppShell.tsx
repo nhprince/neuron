@@ -3,6 +3,13 @@ import { AppSidebar, MobileNav } from "./AppNavigation";
 import { Icon, navItems, StatusDot, type ApiState, type Page } from "./ui";
 import { ConnectionsPage, MemoryPage, OverviewPage, PrivacyPage } from "../pages/WorkspacePages";
 
+function pageFromPath(path: string): Page {
+  if (path.startsWith("/app/memory")) return "memory";
+  if (path.startsWith("/app/connections")) return "connections";
+  if (path.startsWith("/app/privacy")) return "privacy";
+  return "overview";
+}
+
 export default function AppShell() {
   const activePage = pageFromPath(window.location.pathname);
   const [apiState, setApiState] = useState<ApiState>("checking");
