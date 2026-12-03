@@ -53,9 +53,7 @@ describe("rankMemories", () => {
 
     expect(results[0]?.item.id).toBe("memory-1");
   });
-});
 
-describe("buildContextPacket", () => {
   it("filters records outside their validFrom and validUntil windows", () => {
     const now = "2026-12-03T12:00:00.000Z";
     const validNow = memory({ id: "valid-now", validFrom: now });
@@ -76,7 +74,9 @@ describe("buildContextPacket", () => {
 
     expect(results.map((result) => result.item.id)).toEqual(["valid-now"]);
   });
+});
 
+describe("buildContextPacket", () => {
   it("includes matching project and global memories but excludes other projects", () => {
     const relevant = memory();
     const global = memory({
