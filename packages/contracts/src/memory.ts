@@ -115,12 +115,21 @@ export const contextRequestSchema = z.object({
   requestedAt: z.string().datetime({ offset: true })
 });
 
+export const memoryCandidateSchema = memoryItemSchema.omit({
+  id: true,
+  lifecycle: true,
+  createdAt: true,
+  updatedAt: true,
+  version: true
+});
+
 export type MemoryKind = z.infer<typeof memoryKindSchema>;
 export type MemoryScope = z.infer<typeof memoryScopeSchema>;
 export type EpistemicStatus = z.infer<typeof epistemicStatusSchema>;
 export type Sensitivity = z.infer<typeof sensitivitySchema>;
 export type MemoryLifecycle = z.infer<typeof memoryLifecycleSchema>;
 export type MemoryItem = z.infer<typeof memoryItemSchema>;
+export type MemoryCandidateRecord = z.infer<typeof memoryCandidateSchema>;
 export type SourceSegment = z.infer<typeof sourceSegmentSchema>;
 export type SourceEvent = z.infer<typeof sourceEventSchema>;
 export type ContextRequest = z.infer<typeof contextRequestSchema>;
