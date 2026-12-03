@@ -47,7 +47,7 @@ function statusLabel(status: MemoryLifecycle): string {
     superseded: "Superseded",
     deleted: "Deleted"
   };
-  return labels[status];
+  return labels[status] ?? status;
 }
 
 function epistemicLabel(status: MemoryItem["epistemicStatus"]): string {
