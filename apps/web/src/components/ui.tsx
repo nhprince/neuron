@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export type ApiState = "checking" | "online" | "offline";
-export type Page = "overview" | "memory" | "connections" | "privacy";
+export type Page = "overview" | "memory" | "connections" | "privacy" | "project";
 export type IconName =
   | "overview"
   | "memory"
@@ -9,6 +9,7 @@ export type IconName =
   | "privacy"
   | "arrow-up-right"
   | "arrow-right"
+  | "arrow-left"
   | "chevron-right"
   | "shield"
   | "sparkles"
@@ -56,6 +57,7 @@ export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
     privacy: <><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2.5" /></>,
     "arrow-up-right": <><path d="M7 17 17 7M7 7h10v10" /></>,
     "arrow-right": <><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5" /></>,
+    "arrow-left": <><path d="M19.5 12h-14M10.5 6.5 5 12l5.5 5.5" /></>,
     "chevron-right": <path d="m9 18 6-6-6-6" />,
     shield: <><path d="M12 3 19 6v5.5c0 4.2-2.7 7.7-7 9.5-4.3-1.8-7-5.3-7-9.5V6l7-3Z" /><path d="m9 12 2 2 4-4" /></>,
     sparkles: <><path d="m12 3-1.1 5.2L6 10l4.9 1.8L12 17l1.1-5.2L18 10l-4.9-1.8L12 3Z" /><path d="m19 14-.6 2.4L16 17l2.4.6L19 20l.6-2.4L22 17l-2.4-.6L19 14ZM5 3l-.5 2L2.5 5.5l2 .5L5 8l.5-2 2-.5-2-.5L5 3Z" /></>,

@@ -349,6 +349,7 @@ export default function MemoryLibraryPage() {
                   <div><strong>Development sample source</strong><span>{selected.sourceRefs.join(", ")}</span></div>
                 </div>
                 <p>Source references are preserved when this memory is edited. This sample does not contain real provider or conversation data.</p>
+                {selected.scope.type === "project" ? <a className="project-dossier-link" href={`/app/projects/${encodeURIComponent(selected.scope.projectId)}`}><Icon name="folder" size={14} /> Open project dossier <Icon name="arrow-up-right" size={13} /></a> : null}
               </div>
             </>
           ) : (
