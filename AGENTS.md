@@ -54,3 +54,35 @@ NEURON is an open-source, privacy-first, user-owned memory layer intended to pre
 - Separate connector states for connected, capturing, retrieving context, paused and needs attention. Never imply a provider capability that has not been verified.
 - Do not mark a frontend feature complete merely because a mockup or prototype displays it. Wire it to real application state or clearly label it as a not-yet-available capability.
 
+
+## Current status
+
+- Early implementation foundation: contracts, memory core, initial PostgreSQL schema, Hono API shell, React/Vite placeholder UI and CI exist.
+- The NEURON-owned yellow design system is approved and documented. The complete Stitch handoff is preserved as a screen-coverage and UX reference only.
+- The full production frontend has not yet been implemented.
+- Persistent local storage, production cryptography, cloud sync and provider integrations are not complete.
+- The first intended proof is a two-assistant vertical slice that demonstrates detailed capture, encrypted persistence/sync, relevant retrieval and context continuity.
+- Stack and hosting choices are recorded in accepted ADRs.
+
+## Engineering guidance
+
+- Prefer small, testable modules and clear boundaries between connectors, memory intelligence, cryptography, storage, synchronization, and context delivery.
+- Use strict typing and schema validation at integration boundaries.
+- Design idempotent event ingestion and deterministic synchronization behavior.
+- Make provider adapters independently testable with recorded synthetic fixtures.
+- Write migration and compatibility tests for versioned memory schemas.
+- Minimize permissions, scopes, data collection, and retained metadata.
+- Document trade-offs and unresolved questions before locking implementation details.
+- Never commit secrets, real user conversation data, sample private keys, or identifiable personal memory. Use synthetic fixtures only.
+
+## Before implementation
+
+Read:
+- `docs/product/PRD.md`
+- `docs/architecture/SYSTEM_ARCHITECTURE.md`
+- `docs/architecture/MEMORY_MODEL.md`
+- `docs/security/SECURITY_AND_PRIVACY.md`
+- `docs/architecture/INTEGRATIONS.md`
+- `docs/OPEN_QUESTIONS.md`
+
+When a decision changes the product's security model, compatibility promise, or data lifecycle, add an ADR under `docs/decisions/` and update the relevant source document.
