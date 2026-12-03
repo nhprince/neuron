@@ -139,6 +139,26 @@ describe("MemoryEngine", () => {
     expect(await store.hasProcessedEvent(sourceEventStorageKey(event()))).toBe(false);
   });
 
+  it("rejects malformed Unicode and oversized namespaced source event keys", () => {
+    expect(() => sourceEventStorageKey({
+      providerId: "assistant-\ud800",
+      integrationId: "connector",
+      idempotencyKey: "message-1"
+    })).toThrow(/invalid Unicode/i);
+
+    expect(() => sourceEventStorageKey({
+      providerId: "assistant",
+      integrationId: "connector",
+      idempotencyKey: "x".repeat(4097)
+    })).toThrow(/size limit/i);
+
+    expect(() => sourceEventStorageKey({
+      providerId: "",
+      integrationId: "connector",
+      idempotencyKey: "message-1"
+    })).toThrow(/cannot be empty/i);
+  });
+
   it("namespaces identical provider-local idempotency keys by provider and integration", async () => {
     const committedKeys: string[] = [];
     const store: MemoryStore = {
