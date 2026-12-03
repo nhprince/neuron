@@ -81,7 +81,7 @@ The repository contains a pnpm/TypeScript workspace, shared Zod contracts for me
 
 ## Current repository status
 
-Early implementation. The Memory Library and Project Dossier are interactive over synthetic in-memory records, using the real memory-management, dossier-assembly, and context-packing logic. Demo changes reset on refresh. The encrypted repository adapter is a boundary and the ciphertext-only IndexedDB store is merged and CI-tested, but neither is connected to the web UI; there is no production cipher, authentication, key recovery, cloud sync, provider integration, or security audit. See PR #4 for the local-vault architecture proposal awaiting review.
+Early implementation. The Memory Library and Project Dossier are interactive over synthetic in-memory records, using the real memory-management, dossier-assembly, and context-packing logic. Demo changes reset on refresh. The encrypted repository adapter is a boundary and the ciphertext-only IndexedDB store is merged and CI-tested, but neither is connected to the web UI; there is no production cipher, authentication, key recovery, cloud sync, provider integration, or security audit. The selected key architecture is documented in ADR-0007 and docs/security/LOCAL_VAULT_ARCHITECTURE.md; the original PR #4 draft is superseded by that decision and must not be merged separately.
 
 ## Read next
 
