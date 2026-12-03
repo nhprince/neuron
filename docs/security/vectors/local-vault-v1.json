@@ -37,13 +37,12 @@
     "vault_index_key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
     "vault_epoch_key_hex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
     "memory_id_utf8": "mem_test_001",
-    "source_event_key_utf8": "provider:demo:conversation:msg:001",
     "memory_index_subkey_hex": "eac5a46b377762fadb8605090a358559b0f06873ab0ca39d284845b3bd1055ca",
     "event_index_subkey_hex": "1e181feebf7d4869bb563aead6116ea73d407364c268455646d6667b042b800e",
     "memory_lookup_token_hex": "54d30844b90049c2a12ddd13770e35b932e83544f2b659cbb28c1baca935efa6",
     "memory_lookup_token_base64url": "VNMIRLkAScKhLd0Tdw41uTLoNUTytlnLsowbrKk176Y",
-    "event_lookup_token_hex": "be6798fc2f77bc3aa3cd814d7ee1e45acf75ff4f142a0f2d377b5de3e9dcc0ad",
-    "event_lookup_token_base64url": "vmeY_C93vDqjzYFNfuHkWs91_08UKg8tN3td4-ncwK0",
+    "event_lookup_token_hex": "262f5318b968ac1a788eb77dfef853e37774d0375533484c0e63bbe8807fb1d0",
+    "event_lookup_token_base64url": "Ji9TGLlorBp4jrd9_vhT43d00DdVM0hMDmO76IB_sdA",
     "memory_payload_object": {
       "confidence": 1,
       "content": "Synthetic vector only.",
@@ -92,6 +91,12 @@
     "recovery_aad_hex": "4e4555524f4e2f564c542f5245434f564552592d454e56454c4f5045000001000102030405060708090a0b0c0d0e0f0000000000000001",
     "recovery_ciphertext_and_tag_hex": "a369de735334cb14a1a58192716542a8a42be6dae3f9f5afb513c7334438cad4363a2890070091167e0746fcdaf77e525ff187f6d7c45a40f008955915bb9460a2f977ca21f1be0548a368b89de888fb75544975f3b1021786d166b7705d7f798d8189b48e197cf36c29caea469c",
     "packed_recovery_envelope_length": 190,
-    "packed_recovery_envelope_hex": "4e56523100010001000102030405060708090a0b0c0d0e0f0000000000000001909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babb0000006ea369de735334cb14a1a58192716542a8a42be6dae3f9f5afb513c7334438cad4363a2890070091167e0746fcdaf77e525ff187f6d7c45a40f008955915bb9460a2f977ca21f1be0548a368b89de888fb75544975f3b1021786d166b7705d7f798d8189b48e197cf36c29caea469c"
+    "packed_recovery_envelope_hex": "4e56523100010001000102030405060708090a0b0c0d0e0f0000000000000001909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babb0000006ea369de735334cb14a1a58192716542a8a42be6dae3f9f5afb513c7334438cad4363a2890070091167e0746fcdaf77e525ff187f6d7c45a40f008955915bb9460a2f977ca21f1be0548a368b89de888fb75544975f3b1021786d166b7705d7f798d8189b48e197cf36c29caea469c",
+    "provider_id": "test-assistant",
+    "integration_id": "test-connector",
+    "source_event_idempotency_key_utf8": "provider:demo:conversation:msg:001",
+    "source_event_storage_key_utf8": "[\"neuron-source-event-v1\",\"test-assistant\",\"test-connector\",\"provider:demo:conversation:msg:001\"]",
+    "source_event_storage_key_length": 97,
+    "event_token_input_hex": "4e4555524f4e2f564c542f49442f534f555243452d4556454e542f563100000102030405060708090a0b0c0d0e0f000000615b226e6575726f6e2d736f757263652d6576656e742d7631222c22746573742d617373697374616e74222c22746573742d636f6e6e6563746f72222c2270726f76696465723a64656d6f3a636f6e766572736174696f6e3a6d73673a303031225d"
   }
 }
