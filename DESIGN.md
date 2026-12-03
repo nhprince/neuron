@@ -80,23 +80,13 @@ spacing:
   10: 40px
   12: 48px
   16: 64px
-motion:
-  fast:
-    duration: 120ms
-    easing: "ease-out"
-  standard:
-    duration: 180ms
-    easing: "ease-out"
-  entrance:
-    duration: 220ms
-    easing: "cubic-bezier(0.2, 0.8, 0.2, 1)"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.primary-contrast}"
     rounded: "{rounded.md}"
     height: 40px
-    padding: "0 16px"
+    padding: 16px
   button-secondary:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
@@ -154,10 +144,6 @@ Use surface contrast and thin borders for most separation. Shadows are subtle an
 
 Use 8–16px corner radii for controls and cards. Reserve pill shapes for compact state labels and segmented status treatments. Keep iconography simple, consistent and paired with clear text labels when meaning is not universal.
 
-## Motion & Micro-interaction
-
-Use short, purposeful transitions for hover, focus, menu opening, loading and state changes. Respect reduced-motion preferences. Do not animate decorative background elements. Loading states must not shift the layout.
-
 ## Voice & Content Strategy
 
 Use plain language. Prefer "Connect an assistant", "What NEURON remembers", "Pause capture", "Choose what gets shared", "Export your memory" and "Your memory stays yours". Explain security choices in user language before exposing technical detail. Do not use unexplained jargon such as ciphertext, envelope key or MCP in consumer-facing onboarding.
@@ -174,6 +160,7 @@ Use descriptive empty states that explain the next useful step. Use specific but
 - Cards: consistent padding, border, title, description and optional trailing action.
 - Forms: labels above fields, concise help, inline validation and clear error recovery.
 - Dialogs: use only for consequential decisions such as deleting memory, revoking a device or changing a privacy permission.
+- Micro-interactions: short, purposeful transitions for hover, focus, menu opening, loading and state changes. Respect reduced-motion preferences; do not animate decoration or shift layout while loading.
 - Memory item: title, short factual content, kind, project/global scope, source/provenance, last updated, and review state.
 - Project dossier: overview, features, architecture, technologies, decisions, constraints, current status, milestones, risks, open questions and next steps.
 - Assistant integration card: provider name, distinct capture/retrieval capability indicators, permission summary, last successful activity, pause/reconnect control.
