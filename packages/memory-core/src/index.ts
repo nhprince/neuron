@@ -1,3 +1,3 @@
-export * from "./extraction";
-export * from "./project-dossier";
-export * from "./retrieval";
+export * from "./extraction.js";
+export * from "./project-dossier.js";
+export * from "./retrieval.js";
