@@ -62,7 +62,7 @@ A two-assistant vertical slice:
 - No D1 as canonical DB; no cloud vector search; no cloud LLM extraction in E2EE mode.
 - Browser integration: WXT + TypeScript.
 - Future desktop companion: Tauri 2.
-- UI design workflow: Google Stitch. Root `DESIGN.md` and `docs/design/STITCH_PROJECT_BRIEF.md` are the design inputs. Current dashboard is a temporary engineering shell pending Stitch handoff.
+- UI direction: NEURON-owned warm-neutral visual system with a deliberate yellow signature accent, defined in root `DESIGN.md`. The archived Stitch export is a screen-coverage and UX reference only; do not copy its generated visual styling into production.
 - Auth later: Better Auth with standard PostgreSQL.
 - Tests: Vitest.
 - Database schema: standard PostgreSQL via Drizzle, with accounts, devices, per-device encrypted key envelopes, append-only ciphertext sync events, encrypted object references, and per-device sync cursors.
@@ -73,11 +73,11 @@ The Cloudflare Worker is a replaceable deployment adapter. The same Hono API sho
 
 ## Initial code foundation
 
-The repository now contains a pnpm/TypeScript workspace, shared Zod contracts for memory/source events/context requests, a provider-neutral memory ingestion engine (candidate validation, source-evidence checks, safe auto-accept policy, idempotent atomic-store contract), project dossier assembly, lexical ranking and context packing, a Drizzle schema for ciphertext-only sync, a Hono API with Node and Worker entry points, a minimal React/Vite dashboard, a Docker Node API image, local PostgreSQL Compose service, and Vitest tests/CI. Persistent local storage, actual encryption, model-backed extraction, automatic provider capture, cloud sync, and provider integration are not implemented.
+The repository contains a pnpm/TypeScript workspace, shared Zod contracts for memory/source events/context requests, a provider-neutral memory ingestion engine (candidate validation, source-evidence checks, safe auto-accept policy, idempotent atomic-store contract), project dossier assembly, lexical ranking and context packing, a Drizzle schema for ciphertext-only sync, a Hono API with Node and Worker entry points, a responsive React/Vite frontend foundation with separate public and workspace routes, a Docker Node API image, local PostgreSQL Compose service, and Vitest/CI. Persistent local storage, actual encryption, model-backed extraction, automatic provider capture, cloud sync, and provider integrations are not implemented.
 
 ## Current repository status
 
-Documentation-first foundation. No production implementation, integrations, or security audit exists. Architecture and stack choices remain provisional unless recorded as accepted ADRs.
+Early implementation. The frontend foundation and core memory orchestration contracts exist, but the user-facing memory workflows are not connected to durable local storage. Authentication, encryption, recovery, cloud sync, provider integrations, and security audit are not implemented. Architecture and stack choices remain provisional unless recorded as accepted ADRs.
 
 ## Read next
 
@@ -90,8 +90,8 @@ Documentation-first foundation. No production implementation, integrations, or s
 - `docs/architecture/DATABASE_SCHEMA.md`
 - `docs/architecture/DEPLOYMENT.md`
 - `DESIGN.md`
-- `docs/design/STITCH_PROJECT_BRIEF.md`
-- `docs/decisions/ADR-0006-STITCH-LED-PRODUCT-UX.md`
+- `docs/design/STITCH_HANDOFF_V1/` (archived UX/screen reference)
+- `docs/decisions/ADR-0006-STITCH-LED-PRODUCT-UX.md` (current NEURON-owned visual direction)
 - `docs/decisions/ADR-0003-PORTABLE-TYPESCRIPT-STACK.md`
 - `docs/decisions/ADR-0004-FREE-FIRST-HOSTING-AND-MIGRATION.md`
 - `docs/decisions/ADR-0005-TRUSTED-CLIENT-EXTRACTION.md`
