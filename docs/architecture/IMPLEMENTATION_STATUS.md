@@ -13,7 +13,7 @@ This page distinguishes code that exists from product intentions and planned wor
 | Memory core | Initial code committed | Source-validated ingestion engine, safe auto-accept/proposal policy, atomic idempotency contract, project dossier, lexical retrieval, context packing |
 | Database schema | Initial code committed | Drizzle schema for accounts/devices/encrypted key envelopes/append-only ciphertext events/object refs/sync cursors |
 | API | Initial code committed | Hono routes, Worker and Node entry points; health and capability endpoints only |
-| Frontend foundation | Implemented in PR #2; pending review | Responsive React/Vite shell, four workspace routes, public landing entry, reusable UI/navigation/page modules, honest unavailable states; no data operations are wired yet |
+| Frontend foundation | Implemented and merged in PR #2 | Responsive React/Vite shell, four workspace routes, public landing entry, reusable UI/navigation/page modules, honest unavailable states; no data operations are wired yet |
 | Tests | Passing | 14 unit tests across 4 test files: ingestion policy/evidence/idempotency, dossier assembly, retrieval/context packing, API health/capability behavior |
 | CI | Passing on latest tested code commit | Typecheck, 14 unit tests, production build; GitHub Actions run #36 succeeded |
 
