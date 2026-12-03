@@ -1,7 +1,7 @@
 import type { MemoryItem } from "@neuron/contracts";
 
 export interface IngestionCommit {
-  /** Every source idempotency key that contributed to this atomic ingestion. */
+  /** Namespaced sourceEventStorageKey values, never provider-local idempotency keys. */
   eventKeys: string[];
   /** Validated memory records to persist with the event markers. */
   memories: MemoryItem[];
@@ -12,7 +12,8 @@ export interface MemoryStore {
   hasProcessedEvent(eventKey: string): Promise<boolean>;
 
   /**
-   * Atomically persist the memories and mark all source event keys processed.
+   * Atomically persist the memories and mark all namespaced source event keys processed.
+   * Keys are produced by sourceEventStorageKey(providerId, integrationId, idempotencyKey).
    *
    * Return false when one or more event keys have already been committed. A
    * production adapter must implement this as a transaction/unique constraint
