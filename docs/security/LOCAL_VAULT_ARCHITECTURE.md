@@ -82,6 +82,8 @@ The selected direction is documented normatively in [ADR-0007](../decisions/ADR-
 - A separate random 256-bit recovery secret, encoded as a checksummed 24-word mnemonic, used to derive a recovery wrapping key with HKDF-SHA-256.
 - No key derivation from the NEURON account password.
 
+Use separate AAD domains. Content AAD binds the content format/suite, vault ID, opaque record token, record version, payload schema version, and memory-content purpose; it deliberately excludes key epoch so the payload ciphertext remains valid when only the DEK wrapper is rotated. DEK-wrap AAD binds the wrapping format/suite, vault ID, record token, record version, key epoch, and record-key-wrap purpose. Recovery-envelope AAD binds the recovery format, vault ID, epoch, and recovery purpose. All AAD uses a fixed, versioned, unambiguous binary encoding.
+
 The precise binary framing, field validation, test vectors, browser compatibility matrix, and dependency review must be completed before implementation. No custom cryptographic primitives are permitted.
 
 ## 5. Key and recovery lifecycle
