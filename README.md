@@ -78,7 +78,7 @@ NEURON uses a TypeScript-first pnpm monorepo, React/Vite dashboard, Hono API, Po
 
 ## Current implementation
 
-The local web preview serves the public marketing entry at `http://localhost:5173/` and the workspace shell at `http://localhost:5173/app`. Workspace routes are `/app/memory`, `/app/connections`, and `/app/privacy`. These screens are UI foundations only; authentication, persistent memory workflows, encryption, and provider integrations are not wired yet.
+The local web preview serves the public marketing entry at `http://localhost:5173/` and the workspace at `http://localhost:5173/app`. Main routes are `/app/memory`, `/app/projects/neuron`, `/app/connections`, and `/app/privacy`. The Memory Library and Project Dossier use the real memory-domain service and retrieval/dossier builders over synthetic in-memory development records. Changes reset on refresh; no personal data is stored. Authentication, encrypted persistence, and provider integrations are not wired yet.
 
 The repository now includes a pnpm/TypeScript workspace, shared Zod contracts, a provider-neutral memory engine with evidence validation and idempotent ingestion, versioned memory management with lifecycle/tombstone operations, project dossier assembly, context ranking/packing, a ciphertext-only Drizzle PostgreSQL schema, a Hono API with Worker/Node entry points, a responsive React/Vite frontend foundation with a public landing entry and workspace routes, Docker/Compose development files, GitHub Actions CI, and an archived Google Stitch handoff retained as a UX reference. See [implementation status](docs/architecture/IMPLEMENTATION_STATUS.md) for what is and is not implemented.
 
