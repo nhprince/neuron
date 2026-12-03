@@ -40,17 +40,13 @@ For every immutable memory-record version:
 
 Each DEK and each derived wrapping key are single-use. A failed write or retry must create new key material and new nonces; never retry encryption by reusing a prior key/nonce pair. A new record version always gets a new DEK.
 
-Authenticated associated data (AAD) must use a fixed, versioned, unambiguous binary encoding. It must bind at least:
-- protocol and envelope version;
-- cipher-suite identifier;
-- vault ID;
-- opaque memory lookup token;
-- record version;
-- key epoch;
-- payload schema version;
-- the distinct purpose (memory-content or record-key-wrap).
+Use separate AAD domains with a fixed, versioned, unambiguous binary encoding:
 
-The content and DEK-wrap layers must use different domain labels and AAD purpose values. Decryption must fail closed on any mismatch or authentication error and must not return partial plaintext.
+- **Content AAD** binds the content protocol/format version, content cipher-suite identifier, vault ID, opaque memory lookup token, record version, payload schema version, and the memory-content purpose. It deliberately excludes the key epoch and DEK-wrapping metadata. This allows the DEK wrapper to move to a new epoch without changing the payload ciphertext.
+- **DEK-wrap AAD** binds the wrapping protocol/format version, wrapping cipher-suite identifier, vault ID, opaque memory lookup token, record version, key epoch, and the record-key-wrap purpose. The epoch is authenticated here.
+- **Recovery-envelope AAD** binds the recovery-envelope version, vault ID, key epoch, and recovery-envelope purpose.
+
+Do not concatenate variable-length strings without explicit lengths or use ordinary JSON serialization as an implicit canonical format. Publish exact binary framing and fixed test vectors before implementation. Decryption must fail closed on any mismatch or authentication error and must not return partial plaintext.
 
 **Why this construction:** AES-GCM provides authenticated encryption. A fresh, one-use DEK per immutable version avoids coordinating a global content nonce counter across browser tabs and devices. A per-envelope derived wrapping key avoids reusing a GCM key for multiple key-wrap operations. The extra metadata and two authenticated-encryption operations are an intentional simplicity/security trade-off for the first implementation.
 
