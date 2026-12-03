@@ -75,7 +75,9 @@ Encrypt the complete Vault Key Bundle and current key epoch using AES-256-GCM, a
 
 The user sees and confirms the recovery secret during setup, then stores it outside NEURON (for example, in a password manager or offline backup). NEURON, its authentication provider, telemetry, and AI providers must never receive it. Do not log, analytics-capture, or browser-persist the plaintext recovery secret.
 
-Account login and vault recovery are separate systems. An account-password reset must never silently restore or reset memory keys. If every enrolled device and the recovery secret are lost, the vault is unrecoverable.
+The recovery secret unlocks the Vault Key Bundle; it is **not a backup of encrypted memory data**. In the first local-only browser milestone, the recovery envelope and encrypted records live in IndexedDB. Clearing or losing that browser profile destroys those ciphertext copies. Restoring on a clean profile therefore also requires a separately exported encrypted vault backup containing the ciphertext records and recovery envelope. Backup export/import is a separate feature and must be implemented and tested before the product promises clean-device restore. Future cloud sync may provide another ciphertext copy, but it is not part of this milestone.
+
+Account login and vault recovery are separate systems. An account-password reset must never silently restore or reset memory keys. If every ciphertext copy is lost, the memories are lost even if the recovery secret remains. If every enrolled device/ciphertext copy and the recovery secret are lost, the vault is unrecoverable.
 
 A later optional passphrase recovery mode would require a separately reviewed password-based KDF such as Argon2id with explicit parameters. It must not replace the random recovery secret or be implemented by treating a normal account password as key material.
 
