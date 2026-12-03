@@ -8,13 +8,13 @@ The API and dashboard scaffold can be built locally. The cloud deployment resour
 
 Requirements:
 - Node.js 22.14+ (Node 24 recommended).
-- pnpm 10+.
+- pnpm 10+ (Corepack is optional).
 - Docker (only for local PostgreSQL).
 
 ```bash
-corepack enable
+pnpm --version
 pnpm install
-cp .env.example .env
+# Copy .env.example to .env using your shell or file manager.
 docker compose up -d postgres
 pnpm dev
 ```
