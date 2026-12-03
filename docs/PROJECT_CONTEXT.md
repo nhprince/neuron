@@ -64,12 +64,15 @@ A two-assistant vertical slice:
 - Future desktop companion: Tauri 2.
 - Auth later: Better Auth with standard PostgreSQL.
 - Tests: Vitest.
+- Database schema: standard PostgreSQL via Drizzle, with accounts, devices, per-device encrypted key envelopes, append-only ciphertext sync events, encrypted object references, and per-device sync cursors.
+- Local database: PostgreSQL 17 via `compose.yaml`.
+- Portable Node container: root `Dockerfile`.
 
 The Cloudflare Worker is a replaceable deployment adapter. The same Hono API should run on Node containers. Database, blob storage, and background jobs must stay behind portable interfaces.
 
 ## Initial code foundation
 
-The repository now contains a pnpm/TypeScript workspace, shared Zod contracts for memory/source events/context requests, pure TypeScript memory-core operations (project dossier building, lexical ranking, context packing), a Hono API with Node and Worker entry points, a minimal React/Vite dashboard, and initial Vitest tests/CI. This is not yet persistent storage, encryption, automatic capture, or provider integration.
+The repository now contains a pnpm/TypeScript workspace, shared Zod contracts for memory/source events/context requests, pure TypeScript memory-core operations (project dossier building, lexical ranking, context packing), a Drizzle schema for ciphertext-only sync, a Hono API with Node and Worker entry points, a minimal React/Vite dashboard, a Docker Node API image, local PostgreSQL Compose service, and initial Vitest tests/CI. This is not yet persistent storage, encryption, automatic capture, or provider integration.
 
 ## Current repository status
 
@@ -83,6 +86,8 @@ Documentation-first foundation. No production implementation, integrations, or s
 - `docs/security/SECURITY_AND_PRIVACY.md`
 - `docs/architecture/INTEGRATIONS.md`
 - `docs/architecture/HOSTING_AND_SCALING.md`
+- `docs/architecture/DATABASE_SCHEMA.md`
+- `docs/architecture/DEPLOYMENT.md`
 - `docs/decisions/ADR-0003-PORTABLE-TYPESCRIPT-STACK.md`
 - `docs/decisions/ADR-0004-FREE-FIRST-HOSTING-AND-MIGRATION.md`
 - `docs/decisions/ADR-0005-TRUSTED-CLIENT-EXTRACTION.md`
