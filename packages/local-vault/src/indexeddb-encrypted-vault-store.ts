@@ -8,9 +8,9 @@ const DATABASE_VERSION = 1;
 const MEMORY_STORE = "memory-envelopes";
 const EVENT_STORE = "processed-event-tokens";
 
-interface IndexedDbEncryptedVaultStoreOptions {
+export interface IndexedDbEncryptedVaultStoreOptions {
   databaseName?: string;
-  indexedDB?: IDBFactory;
+  indexedDB?: IDBFactory | null;
 }
 
 interface StoredEventToken {
@@ -140,7 +140,7 @@ export class IndexedDbEncryptedVaultStore implements EncryptedVaultStore {
   private readonly databasePromise: Promise<IDBDatabase>;
 
   constructor(options: IndexedDbEncryptedVaultStoreOptions = {}) {
-    const factory = options.indexedDB ?? globalThis.indexedDB;
+    const factory = options.indexedDB === undefined ? globalThis.indexedDB : options.indexedDB;
     if (!factory) {
       throw new Error("IndexedDB is unavailable in this environment.");
     }
