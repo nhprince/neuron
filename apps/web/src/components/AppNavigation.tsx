@@ -1,6 +1,6 @@
 import { Brand, Icon, navItems, type Page } from "./ui";
 
-function AppSidebar({ activePage }: { activePage: Page }) {
+export function AppSidebar({ activePage }: { activePage: Page }) {
   return (
     <aside className="sidebar">
       <Brand />
@@ -38,7 +38,7 @@ function AppSidebar({ activePage }: { activePage: Page }) {
   );
 }
 
-function MobileNav({ activePage }: { activePage: Page }) {
+export function MobileNav({ activePage }: { activePage: Page }) {
   return (
     <nav className="mobile-nav" aria-label="Mobile navigation">
       {navItems.map((item) => (
