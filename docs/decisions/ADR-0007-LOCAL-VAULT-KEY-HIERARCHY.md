@@ -82,6 +82,8 @@ The recovery secret unlocks the Vault Key Bundle; it is **not a backup of encryp
 
 Account login and vault recovery are separate systems. An account-password reset must never silently restore or reset memory keys. If every ciphertext copy is lost, the memories are lost even if the recovery secret remains. If every enrolled device/ciphertext copy and the recovery secret are lost, the vault is unrecoverable.
 
+If the recovery secret and its recovery envelope are compromised, treat the entire Vault Key Bundle as compromised. Merely issuing a new recovery envelope does not revoke the old secret from copies. Recovery requires a full key migration: new independent index and epoch keys, new recovery secret, token/index rebuild, fresh DEKs and re-encryption of retained records, plus a reviewed device-revocation process. Previously copied plaintext, keys, ciphertext, or backups cannot be made secret again.
+
 A later optional passphrase recovery mode would require a separately reviewed password-based KDF such as Argon2id with explicit parameters. It must not replace the random recovery secret or be implemented by treating a normal account password as key material.
 
 ### 5. Browser key custody and first MVP
