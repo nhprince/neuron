@@ -106,7 +106,7 @@ export const vaultEvents = pgTable(
     eventId: text("event_id").notNull(),
     deviceId: text("device_id").notNull(),
     envelopeVersion: smallint("envelope_version").notNull(),
-    ciphertext: bytea("ciphertext").notNull(),
+    ciphertext: binary("ciphertext").notNull(),
     ciphertextBytes: integer("ciphertext_bytes").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
   },
