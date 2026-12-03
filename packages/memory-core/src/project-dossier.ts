@@ -1,4 +1,5 @@
 import type { MemoryItem } from "@neuron/contracts";
+import { isMemoryValidAt } from "./memory-validity.js";
 
 export interface ProjectDossier {
   schemaVersion: 1;
@@ -35,8 +36,7 @@ const sectionByKind = {
 function isUsable(item: MemoryItem, now: number): boolean {
   if (item.lifecycle !== "active" && item.lifecycle !== "stale") return false;
   if (item.epistemicStatus === "retracted") return false;
-  if (item.expiresAt && Date.parse(item.expiresAt) <= now) return false;
-  return true;
+  return isMemoryValidAt(item, now);
 }
 
 /**
