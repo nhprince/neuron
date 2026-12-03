@@ -57,6 +57,9 @@ The first milestone is a reliable vertical slice:
 - [Integrations and capture constraints](docs/architecture/INTEGRATIONS.md)
 - [Roadmap](docs/product/ROADMAP.md)
 - [Competitive landscape](docs/research/COMPETITIVE_LANDSCAPE.md)
+- [Platform capability notes](docs/research/PLATFORM_CAPABILITY_NOTES.md)
+- [Project context for future sessions](docs/PROJECT_CONTEXT.md)
+- [Glossary](docs/GLOSSARY.md)
 - [Open questions](docs/OPEN_QUESTIONS.md)
 - [Architecture decision records](docs/decisions/)
 
