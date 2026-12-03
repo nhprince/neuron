@@ -1,3 +1,4 @@
+import { isMemoryValidAt } from "./memory-validity.js";
 import type {
   ContextPacket,
   ContextRequest,
@@ -33,10 +34,6 @@ function tokenize(value: string): string[] {
     .filter((part) => part.length > 1 && !STOP_WORDS.has(part));
 }
 
-function isExpired(item: MemoryItem, now: number): boolean {
-  return Boolean(item.expiresAt && Date.parse(item.expiresAt) <= now);
-}
-
 function isInRequestedScope(item: MemoryItem, projectId?: string): boolean {
   if (item.scope.type === "global") return true;
   return Boolean(projectId && item.scope.projectId === projectId);
@@ -44,7 +41,7 @@ function isInRequestedScope(item: MemoryItem, projectId?: string): boolean {
 
 function isAllowed(item: MemoryItem, options: RankingOptions, now: number): boolean {
   if (item.lifecycle !== "active" && item.lifecycle !== "stale") return false;
-  if (item.epistemicStatus === "retracted" || isExpired(item, now)) return false;
+  if (item.epistemicStatus === "retracted" || !isMemoryValidAt(item, now)) return false;
   if (!isInRequestedScope(item, options.projectId)) return false;
   if (options.allowedKinds && !options.allowedKinds.includes(item.kind)) return false;
   if (options.allowedSensitivities && !options.allowedSensitivities.includes(item.sensitivity)) {
