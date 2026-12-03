@@ -1,14 +1,11 @@
-import type { MemoryItem, SourceEvent } from "@neuron/contracts";
+import type { MemoryCandidateRecord, MemoryItem, SourceEvent } from "@neuron/contracts";
 
 /**
  * A candidate is not yet a persisted fact. It must keep evidence references,
  * epistemic status, confidence, and sensitivity so policy can decide whether
  * it becomes active memory.
  */
-export type MemoryCandidate = Omit<
-  MemoryItem,
-  "id" | "version" | "lifecycle" | "createdAt" | "updatedAt"
->;
+export type MemoryCandidate = MemoryCandidateRecord;
 
 export interface MemoryExtractionInput {
   events: SourceEvent[];
