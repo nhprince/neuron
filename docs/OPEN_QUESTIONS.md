@@ -30,7 +30,7 @@ This document is the active list of assumptions that still require validation. R
 ### 5. Vault implementation and security review
 The key hierarchy and recovery direction are selected in ADR-0007. The following remain open before production implementation:
 - Independently review the draft byte-level Protocol V1 format and its AAD, KDF labels, key/nonce lifecycle, deterministic token leakage, and key-recovery assumptions.
-- Reproduce the integrated vectors independently in the browser Web Crypto implementation and a second maintained implementation before freezing V1.
+- Node Web Crypto vector tests now cover the published and integrated fixtures; pyca/cryptography 46.0.4 independently reproduces the deterministic fixture, but both may share OpenSSL-based primitives. Verify in actual target browsers (Chrome, Firefox, Safari) and a cryptographic backend with independent implementation before freezing V1.
 - Select and review the maintained BIP-39 implementation; the draft fixes English 24-word entropy encoding and deliberately does not use mnemonic-to-seed PBKDF2.
 - Confirm Web Crypto support and behavior across the target browser matrix; define an approved fallback only if required.
 - Specify and review device enrollment, authenticated HPKE key delivery, local device unlock, and revocation before multi-device sync.

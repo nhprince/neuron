@@ -16,9 +16,9 @@ This page distinguishes code that exists from product intentions and planned wor
 | Frontend | Implemented in PRs #2, #5, and #6 | Responsive shell; interactive Memory Library wired to `MemoryManagementService`; Project Dossier wired to `buildProjectDossier` and `buildContextPacket`; separate public landing page. Memory/project pages still use synthetic in-memory data only |
 | Local vault adapter | Repository boundary in PR #7; IndexedDB store merged in PR #8 | The repository adapter implements ingestion and management ports; the IndexedDB adapter stores opaque ciphertext envelopes and event tokens atomically. It is not wired to the web app, and the production cipher is still not implemented |
 | Cryptographic architecture | Direction selected in ADR-0007 | Separate index/epoch keys, per-version DEKs, AES-256-GCM, HKDF-SHA-256, HMAC-SHA-256, random recovery secret; implementation and independent review are still pending |
-| Vault protocol specification | Draft V1 documented | Binary NVM1/NVK1/NVR1 layouts, AAD, token derivation, canonical payload rules, and synthetic RFC/NIST/integrated vectors; independent review and cross-implementation verification pending |
-| Tests | Passing | 45 unit tests across 8 test files, including provider/integration-scoped source-event idempotency and seven IndexedDB adapter tests for persistence, atomic idempotency, compare-and-swap, tombstone retention, malformed envelopes, and missing IndexedDB |
-| CI | Passing | Typecheck, 45 unit tests, and production build; [GitHub Actions run #104](https://github.com/nhprince/neuron/actions/runs/47076124226) succeeded for PR #10 |
+| Vault protocol specification | Draft V1 with executable vector tests | Node Web Crypto regression tests pass for RFC HKDF/HMAC/AES-GCM vectors, JCS payload bytes, lookup tokens, integrated memory/DEK/recovery envelopes and tamper rejection; actual browser matrix, independent crypto-engine parity and specialist review remain pending |
+| Tests | Passing | 51 unit tests across 9 test files, including five Node Web Crypto protocol-vector tests, source-event namespace/Unicode validation, and seven IndexedDB adapter tests for persistence, atomic idempotency, compare-and-swap, tombstone retention, malformed envelopes, and missing IndexedDB |
+| CI | Passing | Typecheck, 51 unit tests, and production build; [GitHub Actions run #109](https://github.com/nhprince/neuron/actions/runs/47080012851) succeeded for PR #11 |
 
 ## Design and frontend direction
 
@@ -52,7 +52,7 @@ This page distinguishes code that exists from product intentions and planned wor
 ## Immediate engineering sequence
 
 1. Obtain independent specialist review of ADR-0007, LOCAL_VAULT_ARCHITECTURE.md, and the draft LOCAL_VAULT_PROTOCOL_V1.md. Resolve any cryptographic or encoding concerns before implementation.
-2. Reproduce every primitive and integrated fixture in both Web Crypto and a second maintained implementation; fix any mismatch and freeze the approved protocol/test-vector version.
+2. Run the Web Crypto vector suite in real target browsers and reproduce the integrated fixture with a cryptographic implementation using an independently maintained backend; Node Web Crypto and pyca parity tests already pass but are not a substitute for independent review.
 3. Select the reviewed dependencies, then implement the production VaultCipher behind the existing boundary with authentication-failure, key/nonce freshness, version/epoch binding, and recovery tests.
 4. Build the browser unlock/lock and recovery ceremony without persisting plaintext keys or recovery material. Keep the app single-device until enrollment and rollback protections are reviewed.
 5. Review IndexedDB transaction and metadata behavior, then connect the reviewed cipher and encrypted store to memory-management operations.
