@@ -71,13 +71,17 @@ A two-assistant vertical slice:
 
 The Cloudflare Worker is a replaceable deployment adapter. The same Hono API should run on Node containers. Database, blob storage, and background jobs must stay behind portable interfaces.
 
+## Security architecture decision
+
+ADR-0007 selects the local-first vault key hierarchy: an independent stable vault index key, a rotatable epoch encryption key, one-time per-version DEKs, AES-256-GCM authenticated encryption, HKDF-SHA-256 purpose separation, HMAC-SHA-256 lookup tokens, and a separate random 256-bit recovery secret. The first browser vault is single-device and recovery-unlocked per new session. Multi-device HPKE enrollment and cloud sync remain deferred. This is architecture only: no production cipher, key recovery, or security audit exists. Read ADR-0007 and docs/security/LOCAL_VAULT_ARCHITECTURE.md before changing local-vault code.
+
 ## Initial code foundation
 
 The repository contains a pnpm/TypeScript workspace, shared Zod contracts for memory/source events/context requests, a provider-neutral memory ingestion engine (candidate validation, source-evidence checks, safe auto-accept policy, idempotent atomic-store contract), versioned memory management operations (edit, approval, confirmation, archive, restore, tombstone deletion, optimistic concurrency), an `@neuron/local-vault` encrypted repository boundary with injected `VaultCipher` and `EncryptedVaultStore` ports plus a standalone ciphertext-only IndexedDB adapter, project dossier assembly, lexical ranking and context packing, a Drizzle schema for ciphertext-only sync, a Hono API with Node and Worker entry points, a responsive React/Vite frontend foundation with separate public and workspace routes, a Docker Node API image, local PostgreSQL Compose service, and Vitest/CI. Persistent local storage, actual encryption, model-backed extraction, automatic provider capture, cloud sync, and provider integrations are not implemented.
 
 ## Current repository status
 
-Early implementation. The Memory Library and Project Dossier are interactive over synthetic in-memory records, using the real memory-management, dossier-assembly, and context-packing logic. Demo changes reset on refresh. The encrypted repository adapter is a boundary and the ciphertext-only IndexedDB store is merged and CI-tested, but neither is connected to the web UI; there is no production cipher, authentication, key recovery, cloud sync, provider integration, or security audit. See PR #4 for the local-vault architecture proposal awaiting review.
+Early implementation. The Memory Library and Project Dossier are interactive over synthetic in-memory records, using the real memory-management, dossier-assembly, and context-packing logic. Demo changes reset on refresh. The encrypted repository adapter is a boundary and the ciphertext-only IndexedDB store is merged and CI-tested, but neither is connected to the web UI; there is no production cipher, authentication, key recovery, cloud sync, provider integration, or security audit. The selected key architecture is documented in ADR-0007 and docs/security/LOCAL_VAULT_ARCHITECTURE.md; the original PR #4 draft is superseded by that decision and must not be merged separately.
 
 ## Read next
 

@@ -57,24 +57,33 @@ Do not market this as "zero knowledge" until the complete implementation, metada
 5. **Recovery mechanism:** high-value component; compromises can compromise account memory.
 6. **Build/update channel:** must protect signed releases and prevent malicious companion updates.
 
-## 4. Cryptographic design requirements
+## 4. Cryptographic architecture direction
 
-This document does not select a final cryptographic protocol. A dedicated ADR and specialist review are required.
+The selected architecture direction is recorded in [ADR-0007](../decisions/ADR-0007-LOCAL-VAULT-KEY-HIERARCHY.md) and specified in [LOCAL_VAULT_ARCHITECTURE.md](LOCAL_VAULT_ARCHITECTURE.md). This is a design decision, not an implemented cipher, independent audit, or permission to store real user data.
 
-Requirements:
-- Use vetted, maintained cryptographic libraries.
-- Use authenticated encryption with associated data (AEAD) for memory records.
-- Use unique nonces according to the selected algorithm's requirements.
-- Use envelope encryption/key hierarchy to support record encryption, device enrollment, backup, and rotation.
-- Separate authentication credentials from memory-encryption keys.
-- Protect keys with OS secure storage where available.
-- Keep recovery material user-controlled; explain consequences of loss.
-- Use authenticated device enrollment and revocation.
-- Define key rotation, re-encryption, rollback protection, and backup restore.
-- Version ciphertext envelopes and associated-data formats.
-- Avoid custom cryptographic primitives, home-grown password KDFs, or ad-hoc key exchange.
+Selected direction:
+- Independently random 256-bit vault index and epoch keys.
+- HKDF-SHA-256 with explicit purpose labels for subkey derivation.
+- HMAC-SHA-256 for vault-scoped, purpose-separated opaque lookup tokens.
+- A fresh random 256-bit DEK for every immutable memory version.
+- AES-256-GCM for memory payloads and DEK wrapping, using fresh 96-bit nonces and 128-bit authentication tags.
+- A unique per-envelope wrapping key derived from the current epoch key using a fresh random HKDF salt.
+- A separate random 256-bit recovery secret, presented as a checksummed 24-word mnemonic; HKDF-SHA-256 derives the recovery wrapping key.
+- No use of the NEURON account password as vault key material.
 
-Potential primitives to evaluate (not yet selected): XChaCha20-Poly1305 or AES-256-GCM for AEAD; Argon2id for password-based key derivation where appropriate; established public-key mechanisms for device enrollment. The final choice must consider library support, platform compatibility, threat model, and expert review.
+The recovery secret protects the Vault Key Bundle; it does not back up the ciphertext. In the first local-only milestone, ciphertext and the recovery envelope are in IndexedDB. A browser-profile loss requires a separately exported encrypted backup to restore the data. Backup export/import is not implemented, so NEURON must not yet promise clean-device recovery.
+
+The first browser vault is single-device and requires the recovery secret to unlock a new browser session. Multi-device enrollment, cloud sync, persistent browser unlock, rollback protection, backup restore, and tombstone anti-resurrection remain blocked on further protocol design and review.
+
+Implementation requirements:
+- Use maintained implementations and platform Web Crypto primitives where they satisfy the reviewed protocol.
+- Define exact binary envelope/AAD framing and fixed test vectors before implementation.
+- Enforce single-use DEKs and per-envelope wrapping keys; retries must generate fresh keys, salts, and nonces.
+- Fail closed on any authentication, schema, key-epoch, or AAD mismatch.
+- Keep account authentication separate from vault recovery.
+- Treat browser IndexedDB as persistence, not as a confidentiality boundary. An active same-origin compromise can use an unlocked application to access plaintext.
+
+Do not claim that NEURON currently provides encryption, end-to-end encryption, zero-knowledge operation, or audited key management. The production cipher remains blocked pending independent security review and release-gate tests.
 
 ## 5. Metadata minimization
 
