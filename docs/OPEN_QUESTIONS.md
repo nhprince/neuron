@@ -68,6 +68,18 @@ This document is the active list of assumptions that still require validation. R
 - Multimodal memories for image/audio/document context.
 - Cross-device local inference coordination.
 
+## Resolved stack decisions
+
+- TypeScript-first monorepo with pnpm workspaces.
+- React/Vite dashboard; Hono API with Cloudflare Worker and Node runtime adapters.
+- PostgreSQL as the portable canonical database, Drizzle migrations.
+- Neon Free as initial DB and S3-compatible object storage provider.
+- Cloudflare Workers + Workers Static Assets for initial hosted app/API; Hyperdrive for Worker-to-Postgres access.
+- WXT browser extension planned; Tauri desktop companion later.
+- Better Auth selected as the intended self-hostable auth library; configuration/integration deferred.
+- Avoid Cloudflare D1 as canonical DB and avoid R2 initially due to billing activation constraint.
+- Memory extraction/indexing/retrieval stays in trusted client for E2EE mode.
+
 ## Current decisions
 
 | Topic | Current position | Status |
@@ -82,7 +94,7 @@ This document is the active list of assumptions that still require validation. R
 | Memory detail | Detailed project dossiers plus profile, semantic, episodic, and temporary layers | Direction selected |
 | Ownership | Exportable, portable, self-hostable; no vendor lock-in | Product principle |
 | AI context sharing | Relevant, scoped, permission-filtered | Requirement |
-| Stack | Not selected | Open |
+| Stack | TypeScript/pnpm, React/Vite, Hono, Postgres/Drizzle, WXT, Tauri later | Accepted in ADR-0003 |
 | License | Not selected | Open |
 
 ## How to close an open question
