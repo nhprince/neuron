@@ -73,7 +73,7 @@ The Cloudflare Worker is a replaceable deployment adapter. The same Hono API sho
 
 ## Initial code foundation
 
-The repository contains a pnpm/TypeScript workspace, shared Zod contracts for memory/source events/context requests, a provider-neutral memory ingestion engine (candidate validation, source-evidence checks, safe auto-accept policy, idempotent atomic-store contract), project dossier assembly, lexical ranking and context packing, a Drizzle schema for ciphertext-only sync, a Hono API with Node and Worker entry points, a responsive React/Vite frontend foundation with separate public and workspace routes, a Docker Node API image, local PostgreSQL Compose service, and Vitest/CI. Persistent local storage, actual encryption, model-backed extraction, automatic provider capture, cloud sync, and provider integrations are not implemented.
+The repository contains a pnpm/TypeScript workspace, shared Zod contracts for memory/source events/context requests, a provider-neutral memory ingestion engine (candidate validation, source-evidence checks, safe auto-accept policy, idempotent atomic-store contract), versioned memory management operations (edit, approval, confirmation, archive, restore, tombstone deletion, optimistic concurrency), project dossier assembly, lexical ranking and context packing, a Drizzle schema for ciphertext-only sync, a Hono API with Node and Worker entry points, a responsive React/Vite frontend foundation with separate public and workspace routes, a Docker Node API image, local PostgreSQL Compose service, and Vitest/CI. Persistent local storage, actual encryption, model-backed extraction, automatic provider capture, cloud sync, and provider integrations are not implemented.
 
 ## Current repository status
 
