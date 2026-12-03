@@ -14,8 +14,8 @@ This page distinguishes code that exists from product intentions and planned wor
 | Database schema | Initial code committed | Drizzle schema for accounts/devices/encrypted key envelopes/append-only ciphertext events/object refs/sync cursors |
 | API | Initial code committed | Hono routes, Worker and Node entry points; health and capability endpoints only |
 | Frontend foundation | Implemented and merged in PR #2 | Responsive React/Vite shell, four workspace routes, public landing entry, reusable UI/navigation/page modules, honest unavailable states; no data operations are wired yet |
-| Tests | Passing in PR #3 | 24 unit tests across 5 test files, including memory lifecycle, version conflicts, provenance preservation, tombstone deletion and library search |
-| CI | Passing on latest tested code commit | Typecheck, 14 unit tests, production build; GitHub Actions run #36 succeeded |
+| Tests | Passing in CI run #63 | 24 unit tests across 5 test files, including memory lifecycle, version conflicts, provenance preservation, tombstone deletion and library search |
+| CI | Passing | Typecheck, 24 unit tests, and production build; [GitHub Actions run #63](https://github.com/nhprince/neuron/actions/runs/47052700918) succeeded |
 
 ## Design and frontend direction
 
@@ -24,7 +24,7 @@ This page distinguishes code that exists from product intentions and planned wor
 - Stitch-generated visual styling and HTML are not the source of truth and must not be copied wholesale into production.
 - The frontend foundation is implemented in the existing React/Vite TypeScript app. `/` renders the public landing page; `/app` and `/app/{memory,connections,privacy}` render the authenticated-workspace preview shell (authentication is not implemented).
 - Required scope: welcome/setup, Overview (populated and empty), Memory Library/detail/review, Project Dossier, Connections, Privacy/ownership, responsive mobile screens, and a separate public marketing landing page.
-- Current UI screens are structured previews with honest unavailable states. Memory CRUD/search, persistent state, authentication, live connectors, and security controls are not implemented; do not present them as working features.
+- Current UI screens are structured previews with honest unavailable states. Persistent local storage, memory workflows wired to durable state, authentication, live connectors, and security controls are not implemented; do not present them as working features.
 
 ## Not implemented
 
@@ -45,9 +45,9 @@ This page distinguishes code that exists from product intentions and planned wor
 
 ## Immediate engineering sequence
 
-1. Establish the production frontend foundation in the existing React/Vite app: design tokens, accessible component primitives, routing, responsive app shell, and distinct public/app surfaces.
-2. In parallel, review the local vault threat model and E2EE key hierarchy before implementing durable local persistence. Define the storage interface and versioned repository without prematurely storing plaintext personal memory.
-3. Implement an encrypted local repository that satisfies both ingestion and management ports; preserve atomic ingestion, compare-and-swap versioning, and tombstone behavior.\n4. Connect Memory Library workflows to that repository: list, search, inspect provenance, edit/correct, archive/delete, and proposed-memory review.
+1. Review the local vault threat model and E2EE key hierarchy, including recovery, device enrollment/revocation, rotation, and metadata visibility.
+2. Implement an encrypted local repository that satisfies both ingestion and management ports; preserve atomic ingestion, compare-and-swap versioning, and tombstone behavior.
+3. Connect Memory Library workflows to that repository: list, search, inspect provenance, edit/correct, archive/delete, and proposed-memory review.
 4. Build a synthetic multi-turn project dataset and evaluate detailed dossier extraction; connect the Project Dossier to structured memory state.
 5. Add a local/test extraction implementation behind the existing `MemoryExtractor` port; keep hosted inference opt-in.
 6. Implement onboarding, Overview, Connections, and Privacy states from real capabilities; clearly mark unavailable capabilities rather than simulating success.
