@@ -31,8 +31,10 @@ Current Neon Free documentation/announcements describe:
 - Up to 2 CU autoscaling.
 - 5 GB public network transfer per project per month.
 - 5 GB S3-compatible Object Storage per project.
+- 10 branches per project.
 - Compute scales to zero after five minutes of inactivity.
-- When a Free compute or transfer quota is exhausted, compute may be suspended until the quota resets or the project is upgraded; persisted data is not deleted.
+- A six-hour instant-restore/history window (not a substitute for an independent long-retention backup).
+- When Free compute or transfer quotas are exhausted, operations may be blocked or compute suspended until reset/upgrade; persisted data is not automatically deleted.
 
 Free tiers are suitable for prototype, beta, and early validation, not an uptime commitment. Re-check current plan pages before launch because quotas/pricing can change.
 
@@ -56,8 +58,9 @@ Never wait for a hard quota failure. Set monitoring and review thresholds at app
 These are operational alert thresholds, not vendor-enforced limits.
 
 ### First upgrade
-- Move Cloudflare Workers to the Paid Standard plan when request/CPU limits or production reliability justify it. The published starting subscription is $5/month and includes 10 million requests/month plus 30 million CPU milliseconds, with usage charges above included amounts.
-- Move Neon to the usage-based Launch plan when free compute, egress, storage, or availability limits become a problem. Neon documents no monthly minimum for Launch; compute, storage, and transfer are metered at published rates.
+- Move Cloudflare Workers to the Paid Standard plan when request/CPU limits or production reliability justify it. The published starting subscription is $5/month and includes 10 million requests/month plus 30 million CPU milliseconds; overages are usage-based.
+- Move Neon to the usage-based Launch plan when free compute, egress, storage, or restore history becomes a problem. Neon documents no monthly minimum for Launch; compute, storage, and transfer are metered at published rates.
+- Keep the API on Workers unless CPU-heavy or long-running work actually needs a container. Do not migrate simply because user count increased.
 - Configure spending alerts/limits before enabling paid usage. A strict Workers spending limit can reject further invocations at the cap, so set it intentionally and monitor it.
 
 Do not design the product to assume quota overages are allowed on free plans. The first response to a limit warning is to upgrade or move the workload before the quota is exhausted.
