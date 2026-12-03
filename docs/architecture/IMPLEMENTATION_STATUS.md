@@ -16,9 +16,10 @@ This page distinguishes code that exists from product intentions and planned wor
 | Frontend | Implemented in PRs #2, #5, and #6 | Responsive shell; interactive Memory Library wired to `MemoryManagementService`; Project Dossier wired to `buildProjectDossier` and `buildContextPacket`; separate public landing page. Memory/project pages still use synthetic in-memory data only |
 | Local vault adapter | Repository boundary in PR #7; IndexedDB store merged in PR #8 | The repository adapter implements ingestion and management ports; the IndexedDB adapter stores opaque ciphertext envelopes and event tokens atomically. It is not wired to the web app, and the production cipher is still not implemented |
 | Cryptographic architecture | Direction selected in ADR-0007 | Separate index/epoch keys, per-version DEKs, AES-256-GCM, HKDF-SHA-256, HMAC-SHA-256, random recovery secret; implementation and independent review are still pending |
-| Vault protocol specification | Draft V1 with executable vector tests | Node Web Crypto regression tests pass for RFC HKDF/HMAC/AES-GCM vectors, JCS payload bytes, lookup tokens, integrated memory/DEK/recovery envelopes and tamper rejection; actual browser matrix, independent crypto-engine parity and specialist review remain pending |
+| Vault protocol specification | Draft V1 with Node and browser-engine vector tests | Node Web Crypto and Playwright-pinned Chromium, Firefox and WebKit pass the standard and integrated vectors, JCS bytes, token derivation, memory/DEK/recovery envelopes and tamper rejection; independent protocol review and branded-browser/device validation remain pending |
+| Browser-engine protocol verification | Passing | [Playwright CI run #115](https://github.com/nhprince/neuron/actions/runs/47081793473) passed all 11 checks in Chromium, Firefox and WebKit; these pinned engines are not branded browser release certifications |
 | Tests | Passing | 51 unit tests across 9 test files, including five Node Web Crypto protocol-vector tests, source-event namespace/Unicode validation, and seven IndexedDB adapter tests for persistence, atomic idempotency, compare-and-swap, tombstone retention, malformed envelopes, and missing IndexedDB |
-| CI | Passing | Typecheck, 51 unit tests, and production build; [GitHub Actions run #109](https://github.com/nhprince/neuron/actions/runs/47080012851) succeeded for PR #11 |
+| CI | Passing | Typecheck, 51 unit tests, and production build; [GitHub Actions run #115](https://github.com/nhprince/neuron/actions/runs/47081793473) passed on PR #12; browser vector matrix also passed |
 
 ## Design and frontend direction
 
@@ -51,17 +52,18 @@ This page distinguishes code that exists from product intentions and planned wor
 
 ## Immediate engineering sequence
 
-1. Obtain independent specialist review of ADR-0007, LOCAL_VAULT_ARCHITECTURE.md, and the draft LOCAL_VAULT_PROTOCOL_V1.md. Resolve any cryptographic or encoding concerns before implementation.
-2. Run the Web Crypto vector suite in real target browsers and reproduce the integrated fixture with a cryptographic implementation using an independently maintained backend; Node Web Crypto and pyca parity tests already pass but are not a substitute for independent review.
-3. Select the reviewed dependencies, then implement the production VaultCipher behind the existing boundary with authentication-failure, key/nonce freshness, version/epoch binding, and recovery tests.
-4. Build the browser unlock/lock and recovery ceremony without persisting plaintext keys or recovery material. Keep the app single-device until enrollment and rollback protections are reviewed.
-5. Review IndexedDB transaction and metadata behavior, then connect the reviewed cipher and encrypted store to memory-management operations.
-6. Replace synthetic Memory Library and Project Dossier fixtures only after encrypted persistence and failure handling have passed browser-level tests.
-7. Build a synthetic multi-turn project dataset and evaluate detailed dossier extraction; keep hosted inference opt-in.
-8. Add a local/test extraction implementation behind the existing MemoryExtractor port.
-9. Implement onboarding, Overview, Connections, and Privacy states from real capabilities; clearly mark unavailable capabilities rather than simulating success.
-10. Design and review device enrollment, revocation, backup/restore, anti-rollback, and tombstone sync before adding encrypted cloud synchronization or a second assistant.
-11. Expand the public marketing landing page once core account and memory workflows are persistent and validated.
+1. Obtain an independent specialist review of ADR-0007, LOCAL_VAULT_ARCHITECTURE.md, and the draft LOCAL_VAULT_PROTOCOL_V1.md using PROTOCOL_V1_REVIEW_CHECKLIST.md. Resolve all Critical/High findings and record the reviewer decision before implementation.
+2. After protocol approval, select and pin maintained production dependencies and freeze the approved envelope/AAD/vector version. The Node and Playwright-pinned Chromium, Firefox, and WebKit vector suites already pass; branded browser/device testing remains a release task.
+3. Implement the production VaultCipher behind the existing boundary only after review; cover authentication failures, malformed envelopes, key/nonce freshness, version/epoch binding, recovery, and key rotation.
+4. Implement encrypted vault backup/export and restore before promising clean-profile recovery. The recovery secret unlocks keys but is not a copy of encrypted memory data.
+5. Build the browser unlock/lock and recovery ceremony without persisting plaintext keys or recovery material. Keep the app single-device until enrollment and rollback protections are reviewed.
+6. Review IndexedDB transaction and metadata behavior, then connect the reviewed cipher and encrypted store to memory-management operations.
+7. Replace synthetic Memory Library and Project Dossier fixtures only after encrypted persistence, backup/restore, and failure handling have passed browser-level tests.
+8. Build a synthetic multi-turn project dataset and evaluate detailed dossier extraction; keep hosted inference opt-in.
+9. Add a local/test extraction implementation behind the existing MemoryExtractor port.
+10. Implement onboarding, Overview, Connections, and Privacy states from real capabilities; clearly mark unavailable capabilities rather than simulating success.
+11. Design and review device enrollment, revocation, anti-rollback, tombstone synchronization, and offline-device recovery before adding cloud sync or a second assistant.
+12. Expand the public marketing landing page once core account and memory workflows are persistent and validated.
 
 ## Completion standard
 
