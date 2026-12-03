@@ -70,8 +70,9 @@ This document is the active list of assumptions that still require validation. R
 
 ## Resolved UX and infrastructure constraints
 
-- Google Stitch is the chosen tool to design the production UI. See root `DESIGN.md` and `docs/design/STITCH_PROJECT_BRIEF.md`.
-- Current React dashboard is only a temporary preview, not the approved production UX.
+- The approved product visual direction is the NEURON-owned warm-neutral and yellow-accent system in root `DESIGN.md`.
+- The React/Vite frontend foundation is implemented with a public landing entry and four workspace routes. The archived Stitch handoff is a UX/screen reference only, not the visual source of truth.
+- The current UI screens are not yet backed by authentication, persistent memory operations, encryption, or provider integrations.
 - Cloudflare R2 is unavailable for initial hosting because billing verification is blocked. Use Neon Object Storage behind the S3-compatible abstraction. Do not configure R2 until explicitly approved.
 
 ## Resolved stack decisions
