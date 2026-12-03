@@ -14,8 +14,8 @@ This page distinguishes code that exists from product intentions and planned wor
 | Database schema | Initial code committed | Drizzle schema for accounts/devices/encrypted key envelopes/append-only ciphertext events/object refs/sync cursors |
 | API | Initial code committed | Hono routes, Worker and Node entry points; health and capability endpoints only |
 | Frontend | Implemented in PRs #2, #5, and #6 | Responsive shell; interactive Memory Library wired to `MemoryManagementService`; Project Dossier wired to `buildProjectDossier` and `buildContextPacket`; separate public landing page. Memory/project pages still use synthetic in-memory data only |
-| Tests | Passing in PR #6 CI | 32 unit tests across 6 test files, including memory lifecycle, optimistic concurrency, provenance preservation, tombstones, memory preview operations, and project dossier sections |
-| CI | Passing | Typecheck, 32 unit tests, and production build; [GitHub Actions run #70](https://github.com/nhprince/neuron/actions/runs/47055112863) succeeded |
+| Tests | Passing in PR #6 CI | 30 unit tests across 6 test files, including memory lifecycle, optimistic concurrency, provenance preservation, tombstones, memory preview operations, and project dossier sections |
+| CI | Passing | Typecheck, 32 unit tests, and production build; [GitHub Actions run #83](https://github.com/nhprince/neuron/actions/runs/47055112863) succeeded |
 
 ## Design and frontend direction
 
