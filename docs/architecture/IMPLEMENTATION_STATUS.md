@@ -13,9 +13,16 @@ This page distinguishes code that exists from product intentions and planned wor
 | Memory core | Initial code committed | Source-validated ingestion engine, safe auto-accept/proposal policy, atomic idempotency contract, project dossier, lexical retrieval, context packing |
 | Database schema | Initial code committed | Drizzle schema for accounts/devices/encrypted key envelopes/append-only ciphertext events/object refs/sync cursors |
 | API | Initial code committed | Hono routes, Worker and Node entry points; health and capability endpoints only |
-| Dashboard | Initial shell committed | React/Vite preview; API health status |
+| Dashboard | Temporary development shell | React/Vite preview; production UX is awaiting Stitch design and approval |
 | Tests | Passing | 14 unit tests across 4 test files: ingestion policy/evidence/idempotency, dossier assembly, retrieval/context packing, API health/capability behavior |
 | CI | Passing on latest tested code commit | Typecheck, 14 unit tests, production build; GitHub Actions run #36 succeeded |
+
+## Design workflow
+
+- Google Stitch is the selected UI design/prototyping workflow.
+- Root `DESIGN.md` defines the semantic visual system starter.
+- `docs/design/STITCH_PROJECT_BRIEF.md` defines onboarding, dashboard, memory, project dossier, connections, privacy and responsive screens.
+- The current dashboard shell is not the approved product UI. Implement the final visual system only after the Stitch handoff is reviewed.
 
 ## Not implemented
 
