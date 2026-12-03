@@ -352,7 +352,7 @@ describe("IndexedDbEncryptedVaultStore", () => {
 
   it("requires IndexedDB rather than silently falling back to plaintext storage", () => {
     expect(() => new IndexedDbEncryptedVaultStore({
-      indexedDB: undefined as unknown as IDBFactory
+      indexedDB: null
     })).toThrow(/IndexedDB is unavailable/i);
   });
 });
