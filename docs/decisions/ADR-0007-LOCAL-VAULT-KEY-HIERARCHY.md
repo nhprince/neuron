@@ -1,8 +1,11 @@
 # ADR-0007: Local Vault Key Hierarchy and Recovery
 
-- **Status:** Accepted architecture direction; implementation blocked pending independent security review
+- **Status:** Accepted architecture direction; Protocol V1 is drafted for independent review; implementation remains blocked
 - **Date:** 2026-12-03
 - **Scope:** Browser-first local vault, future desktop companion, optional encrypted synchronization
+
+**Protocol specification:** [LOCAL_VAULT_PROTOCOL_V1.md](../security/LOCAL_VAULT_PROTOCOL_V1.md)  
+**Reference vectors:** [local-vault-v1.json](../security/vectors/local-vault-v1.json)
 
 ## Context
 
@@ -64,7 +67,7 @@ If the index key itself is compromised, token rotation requires a complete, test
 
 ### 4. Recovery
 
-Generate a separate, independent 256-bit recovery secret using the trusted client's CSPRNG. Present it as a versioned 24-word mnemonic representing 256 bits of random entropy plus a checksum, using a maintained implementation of the established mnemonic format. Never create this secret from user-chosen words or an account password.
+Generate a separate, independent 256-bit recovery secret using the trusted client's CSPRNG. Present it as a BIP-39 English 24-word mnemonic representing 256 bits of random entropy plus the 8-bit checksum, using a maintained implementation. Decode the mnemonic to its 32-byte entropy and feed that entropy directly to the reviewed HKDF recovery derivation; do not use BIP-39 mnemonic-to-seed PBKDF2. Never create this secret from user-chosen words or an account password.
 
 Derive a recovery wrapping key with HKDF-SHA-256 using:
 - the decoded 256-bit recovery entropy as input key material;
