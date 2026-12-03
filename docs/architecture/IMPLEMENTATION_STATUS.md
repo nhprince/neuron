@@ -10,16 +10,16 @@ This page distinguishes code that exists from product intentions and planned wor
 |---|---|---|
 | pnpm monorepo | Initial code committed | Workspace manifests and strict TypeScript base |
 | Shared contracts | Initial code committed | Zod memory/source/context schemas |
-| Memory core | Initial domain operations implemented | Source-validated ingestion with provider/integration-scoped event idempotency, proposal/approval policy, project dossier, lexical retrieval/context packing, versioned memory edits, lifecycle transitions, tombstones, optimistic concurrency and repository port |
+| Memory core | Initial domain operations implemented | Source-validated ingestion with provider/integration-scoped event idempotency, proposal/approval policy, project dossier, lexical retrieval/context packing with shared validFrom/validUntil/expiresAt filtering, versioned memory edits, lifecycle transitions, tombstones, optimistic concurrency and repository port |
 | Database schema | Initial code committed | Drizzle schema for accounts/devices/encrypted key envelopes/append-only ciphertext events/object refs/sync cursors |
 | API | Initial code committed | Hono routes, Worker and Node entry points; health and capability endpoints only |
 | Frontend | Implemented in PRs #2, #5, and #6 | Responsive shell; interactive Memory Library wired to `MemoryManagementService`; Project Dossier wired to `buildProjectDossier` and `buildContextPacket`; separate public landing page. Memory/project pages still use synthetic in-memory data only |
 | Local vault adapter | Repository boundary in PR #7; IndexedDB store merged in PR #8 | The repository adapter implements ingestion and management ports; the IndexedDB adapter stores opaque ciphertext envelopes and event tokens atomically. It is not wired to the web app, and the production cipher is still not implemented |
 | Cryptographic architecture | Direction selected in ADR-0007 | Separate index/epoch keys, per-version DEKs, AES-256-GCM, HKDF-SHA-256, HMAC-SHA-256, random recovery secret; implementation and independent review are still pending |
 | Vault protocol specification | Draft V1 with Node and browser-engine vector tests | Node Web Crypto and Playwright-pinned Chromium, Firefox and WebKit pass the standard and integrated vectors, JCS bytes, token derivation, memory/DEK/recovery envelopes and tamper rejection; independent protocol review and branded-browser/device validation remain pending |
-| Browser-engine protocol verification | Passing | [Playwright CI run #115](https://github.com/nhprince/neuron/actions/runs/47081793473) passed all 11 checks in Chromium, Firefox and WebKit; these pinned engines are not branded browser release certifications |
-| Tests | Passing | 51 unit tests across 9 test files, including five Node Web Crypto protocol-vector tests, source-event namespace/Unicode validation, and seven IndexedDB adapter tests for persistence, atomic idempotency, compare-and-swap, tombstone retention, malformed envelopes, and missing IndexedDB |
-| CI | Passing | Typecheck, 51 unit tests, and production build; [GitHub Actions run #115](https://github.com/nhprince/neuron/actions/runs/47081793473) passed on PR #12; browser vector matrix also passed |
+| Browser-engine protocol verification | Passing | [Playwright CI run #121](https://github.com/nhprince/neuron/actions/runs/47085222727) passed all 11 checks in Chromium, Firefox and WebKit; these pinned engines are not branded browser release certifications |
+| Tests | Passing | 53 unit tests across 9 test files, including five Node Web Crypto protocol-vector tests, source-event namespace/Unicode validation, two memory-validity boundary tests, and seven IndexedDB adapter tests for persistence, atomic idempotency, compare-and-swap, tombstone retention, malformed envelopes, and missing IndexedDB |
+| CI | Passing | Typecheck, 53 unit tests, and production build; [GitHub Actions run #121](https://github.com/nhprince/neuron/actions/runs/47085222727) passed on main after PR #15; browser vectors also passed 11 checks each in pinned Chromium, Firefox, and WebKit |
 
 ## Design and frontend direction
 
