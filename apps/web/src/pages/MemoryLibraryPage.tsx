@@ -94,10 +94,13 @@ export default function MemoryLibraryPage() {
   const [draftTags, setDraftTags] = useState("");
 
   const reload = useCallback(async () => {
-    const lifecycle = statusFilter === "all" ? undefined : [statusFilter];
-    const kinds = kindFilter === "all" ? undefined : [kindFilter];
+    const options = {
+      ...(statusFilter === "all" ? {} : { lifecycle: [statusFilter] }),
+      ...(kindFilter === "all" ? {} : { kinds: [kindFilter] }),
+      limit: 100
+    };
     const [next, all] = await Promise.all([
-      service.searchMemories(query, { lifecycle, kinds, limit: 100 }),
+      service.searchMemories(query, options),
       service.listMemories({ limit: 100 })
     ]);
     setMemories(next);
@@ -105,16 +108,20 @@ export default function MemoryLibraryPage() {
     setSelectedId((current) =>
       next.some((memory) => memory.id === current) ? current : next[0]?.id ?? null
     );
+    return next;
   }, [kindFilter, query, service, statusFilter]);
 
   useEffect(() => {
     let active = true;
     void (async () => {
       try {
-        const lifecycle = statusFilter === "all" ? undefined : [statusFilter];
-        const kinds = kindFilter === "all" ? undefined : [kindFilter];
+        const options = {
+          ...(statusFilter === "all" ? {} : { lifecycle: [statusFilter] }),
+          ...(kindFilter === "all" ? {} : { kinds: [kindFilter] }),
+          limit: 100
+        };
         const [next, all] = await Promise.all([
-          service.searchMemories(query, { lifecycle, kinds, limit: 100 }),
+          service.searchMemories(query, options),
           service.listMemories({ limit: 100 })
         ]);
         if (!active) return;
@@ -148,8 +155,10 @@ export default function MemoryLibraryPage() {
     setNotice(null);
     try {
       const updated = await operation();
-      await reload();
-      if (updated.lifecycle !== "deleted") setSelectedId(updated.id);
+      const refreshed = await reload();
+      if (updated.lifecycle !== "deleted" && refreshed.some((memory) => memory.id === updated.id)) {
+        setSelectedId(updated.id);
+      }
       setNotice(successMessage);
       setEditing(false);
       setConfirmDelete(false);
