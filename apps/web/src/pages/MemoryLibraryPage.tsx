@@ -59,7 +59,7 @@ function epistemicLabel(status: MemoryItem["epistemicStatus"]): string {
     disputed: "Disputed",
     retracted: "Retracted"
   };
-  return labels[status];
+  return labels[status] ?? status;
 }
 
 function dateLabel(value: string): string {
