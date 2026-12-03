@@ -58,10 +58,11 @@ A two-assistant vertical slice:
 - Initial hosting: Cloudflare Workers + Workers Static Assets.
 - Initial database/storage: Neon Free PostgreSQL + S3-compatible Object Storage; choose Singapore `aws-ap-southeast-1` when available.
 - Cloudflare Hyperdrive connects Workers to Postgres; use standard `DATABASE_URL` for Node deployments.
-- Use a provider-neutral S3 `BlobStore` adapter. Do not depend on R2 initially because its subscription checkout needs a payment method the owner cannot currently verify.
+- Use a provider-neutral S3 `BlobStore` adapter. **Do not use Cloudflare R2 for the initial deployment** because its billing/payment verification is currently blocked. Use Neon S3-compatible Object Storage instead; keep R2 as a possible future adapter only after the owner confirms billing verification is available.
 - No D1 as canonical DB; no cloud vector search; no cloud LLM extraction in E2EE mode.
 - Browser integration: WXT + TypeScript.
 - Future desktop companion: Tauri 2.
+- UI design workflow: Google Stitch. Root `DESIGN.md` and `docs/design/STITCH_PROJECT_BRIEF.md` are the design inputs. Current dashboard is a temporary engineering shell pending Stitch handoff.
 - Auth later: Better Auth with standard PostgreSQL.
 - Tests: Vitest.
 - Database schema: standard PostgreSQL via Drizzle, with accounts, devices, per-device encrypted key envelopes, append-only ciphertext sync events, encrypted object references, and per-device sync cursors.
@@ -88,6 +89,9 @@ Documentation-first foundation. No production implementation, integrations, or s
 - `docs/architecture/HOSTING_AND_SCALING.md`
 - `docs/architecture/DATABASE_SCHEMA.md`
 - `docs/architecture/DEPLOYMENT.md`
+- `DESIGN.md`
+- `docs/design/STITCH_PROJECT_BRIEF.md`
+- `docs/decisions/ADR-0006-STITCH-LED-PRODUCT-UX.md`
 - `docs/decisions/ADR-0003-PORTABLE-TYPESCRIPT-STACK.md`
 - `docs/decisions/ADR-0004-FREE-FIRST-HOSTING-AND-MIGRATION.md`
 - `docs/decisions/ADR-0005-TRUSTED-CLIENT-EXTRACTION.md`
