@@ -163,7 +163,9 @@ export class MemoryManagementService {
         ...changes,
         title: changes.title?.trim() ?? current.title,
         content: changes.content?.trim() ?? current.content,
-        tags: changes.tags?.map((tag) => tag.trim()).filter(Boolean) ?? current.tags,
+        tags: changes.tags
+          ? [...new Set(changes.tags.map((tag) => tag.trim()).filter(Boolean))]
+          : current.tags,
         updatedAt: this.clock().toISOString(),
         version: current.version + 1
       });
