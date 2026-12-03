@@ -1,29 +1,30 @@
 ---
 version: alpha
 name: NEURON
-description: A calm, trustworthy and accessible interface for a personal memory layer shared across AI assistants.
+description: A calm, trustworthy and accessible personal memory layer with a warm neutral foundation and a confident yellow signature accent.
 colors:
-  ink: "#17202A"
-  text: "#202A35"
-  text-muted: "#667085"
-  text-subtle: "#98A2B3"
-  canvas: "#F6F7F9"
+  ink: "#171717"
+  text: "#242424"
+  text-muted: "#626262"
+  text-subtle: "#858585"
+  canvas: "#F7F7F5"
   surface: "#FFFFFF"
-  surface-soft: "#F0F2F5"
-  border: "#E4E7EC"
-  border-strong: "#D0D5DD"
-  primary: "#405BD8"
-  primary-hover: "#334CC0"
-  primary-soft: "#EEF1FF"
-  primary-contrast: "#FFFFFF"
-  success: "#16845B"
-  success-soft: "#EAF7F0"
-  warning: "#A96512"
-  warning-soft: "#FFF5E5"
-  danger: "#C13B42"
-  danger-soft: "#FFF0F0"
-  info: "#3566A8"
-  info-soft: "#EFF6FF"
+  surface-soft: "#F1F1ED"
+  border: "#E5E5DF"
+  border-strong: "#D4D4CC"
+  primary: "#FACC15"
+  primary-hover: "#EAB308"
+  primary-soft: "#FFF7CC"
+  primary-contrast: "#171717"
+  focus: "#8A6A00"
+  success: "#16734A"
+  success-soft: "#EAF6EF"
+  warning: "#92520B"
+  warning-soft: "#FFF3E0"
+  danger: "#B93838"
+  danger-soft: "#FDECEC"
+  info: "#315F91"
+  info-soft: "#EAF2FB"
 typography:
   display:
     fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
@@ -110,11 +111,11 @@ components:
 
 ## Overview
 
-NEURON should feel like a dependable personal productivity tool, not a futuristic AI demo. Its interface should communicate calm control, clarity, ownership and trust. It serves everyday users first while retaining the information density developers need.
+NEURON should feel like a thoughtful, dependable personal productivity product: quietly confident, warm, precise, and easy to understand. It is not a futuristic AI demo or a generic enterprise admin panel. The interface serves everyday users first while retaining the depth developers need for complex project memory.
 
-Use a restrained neutral foundation with a clear blue primary action color. Use semantic green, amber and red only for statuses and consequences. The UI must feel polished through typography, alignment, spacing, consistent component behavior and precise responsive layouts—not gradients, glowing effects or decoration.
+The product promise is **One memory. Every intelligence.**
 
-The product promise is One memory. Every intelligence.
+The visual identity is built on a warm off-white canvas, clean white surfaces, near-black typography, fine neutral borders, and a distinctive yellow accent. Yellow gives NEURON recognition and energy; it must be used deliberately rather than spread across every surface.
 
 Use plain language. Prefer "Connect an assistant", "What NEURON remembers", "Pause capture", "Choose what gets shared", "Export your memory" and "Your memory stays yours". Explain security choices in user language before exposing technical detail. Do not use unexplained jargon such as ciphertext, envelope key or MCP in consumer-facing onboarding.
 
@@ -124,13 +125,24 @@ Use descriptive empty states that explain the next useful step. Use specific but
 
 ## Colors
 
-Use the semantic tokens above consistently. Main application surfaces use canvas; content surfaces use surface; text uses text and text-muted. Use primary for the current action or selected navigation state. Status colors must always include text or an icon; never communicate state with color alone.
+Use the semantic tokens above consistently.
 
-Keep contrast at WCAG 2.2 AA targets: 4.5:1 for ordinary text and 3:1 for large text and meaningful UI boundaries. Do not use low-contrast muted text for critical instructions, controls or status information.
+- **Canvas and surfaces:** Use the warm neutral canvas for the application background, white for primary content surfaces, and the soft neutral surface for grouped areas and secondary controls.
+- **Yellow signature accent:** Use primary yellow for the main call to action, important selected states, active navigation indicators, key highlights, and a small number of meaningful emphasis points. Pair yellow fills with near-black text and icons.
+- **Soft yellow:** Use the pale yellow token for selected navigation backgrounds, selected filters, gentle highlights, and non-critical emphasis.
+- **Neutral structure:** Use near-black text, muted supporting text, and restrained borders to establish hierarchy. Do not use yellow as body text on white.
+- **Semantic states:** Keep success, warning, danger, and informational colors distinct from the brand accent. A yellow brand button must not be mistaken for a warning state.
+- **Focus:** Use the darker focus token or another clearly visible outline for keyboard focus; do not rely on a pale yellow glow.
+
+Do not use large saturated yellow panels as default backgrounds. Avoid using yellow for every icon, border, badge, or decorative shape. Yellow should be recognizable because it is intentional and relatively scarce.
+
+Keep contrast at WCAG 2.2 AA targets: 4.5:1 for ordinary text and 3:1 for large text and meaningful UI boundaries. Never place white text on the primary yellow token. Status colors must always include text or an icon; never communicate state with color alone.
 
 ## Typography
 
 Use Inter or the platform system sans-serif stack. Prefer a small, clear typographic scale. Headings are confident but not oversized. Body text is readable and concise. Avoid all-caps labels for large quantities of UI; small uppercase metadata may be used sparingly.
+
+Use strong near-black typography for primary headings. Reserve accent-colored text for short emphasis, not long paragraphs.
 
 ## Layout
 
@@ -142,6 +154,8 @@ Mobile: design at 390px first-class, not as a squeezed desktop layout. Use a cle
 
 Prefer a small number of clearly grouped cards over a dashboard packed with vanity metrics. Use whitespace to clarify hierarchy, not to make empty screens appear unfinished.
 
+Marketing pages are a separate public experience. They may use more expressive editorial composition, dark cinematic scenes, and scroll-driven storytelling, while retaining NEURON's warm neutral and yellow identity. Do not let marketing-page effects leak into the authenticated application's calm productivity interface.
+
 ## Elevation & Depth
 
 Use surface contrast and thin borders for most separation. Shadows are subtle and reserved for overlays, menus and dialogs. Avoid frosted glass, excessive blur, neumorphism and deep floating card stacks.
@@ -152,9 +166,9 @@ Use 8–16px corner radii for controls and cards. Reserve pill shapes for compac
 
 ## Components
 
-- Buttons: primary action, secondary action, quiet text action and destructive action. One dominant primary action per view.
-- Navigation: four primary destinations: Overview, Memory, Connections and Privacy. Settings may sit under the account menu.
-- Status: text label plus semantic color/icon; never rely on color alone.
+- Buttons: primary action uses a yellow fill with near-black text; also provide secondary, quiet text, and destructive actions. One dominant primary action per view.
+- Navigation: four primary destinations: Overview, Memory, Connections and Privacy. Use a restrained pale-yellow selection treatment and a clear active indicator, not a large solid-yellow sidebar.
+- Status: text label plus semantic color/icon; never rely on color alone. Do not use brand yellow as a generic warning state.
 - Cards: consistent padding, border, title, description and optional trailing action.
 - Forms: labels above fields, concise help, inline validation and clear error recovery.
 - Dialogs: use only for consequential decisions such as deleting memory, revoking a device or changing a privacy permission.
@@ -171,12 +185,14 @@ Do:
 - Show the next useful action and the system's current state.
 - Let users inspect, correct, export and delete memories.
 - Provide responsive layouts and keyboard-accessible controls.
-- Use a consistent spacing, typography and component system.
+- Use yellow to identify important actions and selected states, balanced by generous neutral space.
+- Keep the authenticated app calm and the public marketing site expressive.
 
 Don't:
-- Use sci-fi motifs, glowing neon, brain/network stock illustrations, excessive gradients or glassmorphism.
+- Use sci-fi motifs, glowing neon, brain/network stock illustrations, excessive gradients or glassmorphism in the app.
 - Fill the overview with fake counts, charts or empty placeholder metrics.
 - Hide capture and sharing permissions behind a generic "connected" indicator.
 - Send all memories to every assistant.
 - Make every memory require manual approval; use risk-based review.
+- Use yellow for long text, every icon, every border, or semantic warning messages.
 - Use tiny grey helper text, icon-only navigation without accessible names, or controls smaller than comfortable touch targets.

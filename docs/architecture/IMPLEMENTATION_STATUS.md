@@ -13,16 +13,18 @@ This page distinguishes code that exists from product intentions and planned wor
 | Memory core | Initial code committed | Source-validated ingestion engine, safe auto-accept/proposal policy, atomic idempotency contract, project dossier, lexical retrieval, context packing |
 | Database schema | Initial code committed | Drizzle schema for accounts/devices/encrypted key envelopes/append-only ciphertext events/object refs/sync cursors |
 | API | Initial code committed | Hono routes, Worker and Node entry points; health and capability endpoints only |
-| Dashboard | Temporary development shell | React/Vite preview; production UX is awaiting Stitch design and approval |
+| Frontend | Design direction approved; implementation pending | Full production frontend will use the NEURON-owned yellow identity in `DESIGN.md`; existing React/Vite shell still needs replacement with the complete app |
 | Tests | Passing | 14 unit tests across 4 test files: ingestion policy/evidence/idempotency, dossier assembly, retrieval/context packing, API health/capability behavior |
 | CI | Passing on latest tested code commit | Typecheck, 14 unit tests, production build; GitHub Actions run #36 succeeded |
 
-## Design workflow
+## Design and frontend direction
 
-- Google Stitch is the selected UI design/prototyping workflow.
-- Root `DESIGN.md` defines the semantic visual system starter.
-- `docs/design/STITCH_PROJECT_BRIEF.md` defines onboarding, dashboard, memory, project dossier, connections, privacy and responsive screens.
-- The current dashboard shell is not the approved product UI. Implement the final visual system only after the Stitch handoff is reviewed.
+- The approved product visual system is the warm-neutral, yellow-accent direction in root `DESIGN.md`.
+- The complete Stitch handoff is preserved under `docs/design/STITCH_HANDOFF_V1/` as a reference for screen coverage, UX structure, and selected interactions only.
+- Stitch-generated visual styling and HTML are not the source of truth and must not be copied wholesale into production.
+- The production frontend will be implemented in the existing React/Vite TypeScript app.
+- Required scope: welcome/setup, Overview (populated and empty), Memory Library/detail/review, Project Dossier, Connections, Privacy/ownership, responsive mobile screens, and a separate public marketing landing page.
+- None of these production frontend flows should be marked complete until they are implemented, connected to real state where supported, and validated.
 
 ## Not implemented
 
@@ -43,14 +45,15 @@ This page distinguishes code that exists from product intentions and planned wor
 
 ## Immediate engineering sequence
 
-1. Add an encrypted local persistence adapter and versioned local memory repository.
-2. Design and review the E2EE envelope, device-key hierarchy, recovery, rotation, and revocation before cloud sync.
-3. Build a synthetic multi-turn project dataset and evaluate detailed dossier extraction.
-4. Add a local/test extraction implementation behind the existing `MemoryExtractor` port; keep hosted inference opt-in.
-5. Add portable PostgreSQL and S3 object-store adapters for opaque encrypted sync events.
-6. Build a trusted companion path and test one real capture integration.
-7. Add the second assistant and prove cross-provider context continuity.
-8. Connect onboarding and dashboard to actual local memory state.
+1. Establish the production frontend foundation in the existing React/Vite app: design tokens, accessible component primitives, routing, responsive app shell, and distinct public/app surfaces.
+2. In parallel, review the local vault threat model and E2EE key hierarchy before implementing durable local persistence. Define the storage interface and versioned repository without prematurely storing plaintext personal memory.
+3. Implement memory library workflows against the existing memory-core contracts: list, search, inspect provenance, edit/correct, archive/delete, and proposed-memory review.
+4. Build a synthetic multi-turn project dataset and evaluate detailed dossier extraction; connect the Project Dossier to structured memory state.
+5. Add a local/test extraction implementation behind the existing `MemoryExtractor` port; keep hosted inference opt-in.
+6. Implement onboarding, Overview, Connections, and Privacy states from real capabilities; clearly mark unavailable capabilities rather than simulating success.
+7. Add portable PostgreSQL and S3 object-store adapters for opaque encrypted sync events after cryptographic review.
+8. Build a trusted companion path and test a real capture integration, then add a second assistant and prove cross-provider context continuity.
+9. Implement and optimize the separate public marketing landing page, including reduced-motion and mobile fallbacks.
 
 ## Completion standard
 
