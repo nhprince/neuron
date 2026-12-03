@@ -70,16 +70,16 @@ rounded:
   xl: 20px
   pill: 999px
 spacing:
-  1: 4px
-  2: 8px
-  3: 12px
-  4: 16px
-  5: 20px
-  6: 24px
-  8: 32px
-  10: 40px
-  12: 48px
-  16: 64px
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  xl: 20px
+  2xl: 24px
+  3xl: 32px
+  4xl: 40px
+  5xl: 48px
+  6xl: 64px
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
@@ -116,6 +116,12 @@ Use a restrained neutral foundation with a clear blue primary action color. Use 
 
 The product promise is One memory. Every intelligence.
 
+Use plain language. Prefer "Connect an assistant", "What NEURON remembers", "Pause capture", "Choose what gets shared", "Export your memory" and "Your memory stays yours". Explain security choices in user language before exposing technical detail. Do not use unexplained jargon such as ciphertext, envelope key or MCP in consumer-facing onboarding.
+
+Be honest about connector capability: distinguish "Connected", "Capturing", "Can provide context", "Paused" and "Needs attention". Do not suggest that connecting means every message is captured automatically.
+
+Use descriptive empty states that explain the next useful step. Use specific button labels, not "Continue" or "Submit" when a more informative action label fits.
+
 ## Colors
 
 Use the semantic tokens above consistently. Main application surfaces use canvas; content surfaces use surface; text uses text and text-muted. Use primary for the current action or selected navigation state. Status colors must always include text or an icon; never communicate state with color alone.
@@ -143,14 +149,6 @@ Use surface contrast and thin borders for most separation. Shadows are subtle an
 ## Shapes
 
 Use 8–16px corner radii for controls and cards. Reserve pill shapes for compact state labels and segmented status treatments. Keep iconography simple, consistent and paired with clear text labels when meaning is not universal.
-
-## Voice & Content Strategy
-
-Use plain language. Prefer "Connect an assistant", "What NEURON remembers", "Pause capture", "Choose what gets shared", "Export your memory" and "Your memory stays yours". Explain security choices in user language before exposing technical detail. Do not use unexplained jargon such as ciphertext, envelope key or MCP in consumer-facing onboarding.
-
-Be honest about connector capability: distinguish "Connected", "Capturing", "Can provide context", "Paused" and "Needs attention". Do not suggest that connecting means every message is captured automatically.
-
-Use descriptive empty states that explain the next useful step. Use specific button labels, not "Continue" or "Submit" when a more informative action label fits.
 
 ## Components
 
