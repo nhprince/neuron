@@ -56,6 +56,27 @@ describe("rankMemories", () => {
 });
 
 describe("buildContextPacket", () => {
+  it("filters records outside their validFrom and validUntil windows", () => {
+    const now = "2026-12-03T12:00:00.000Z";
+    const validNow = memory({ id: "valid-now", validFrom: now });
+    const startsLater = memory({
+      id: "starts-later",
+      validFrom: "2026-12-03T12:00:00.001Z"
+    });
+    const endedNow = memory({ id: "ended-now", validUntil: now });
+
+    const results = rankMemories("How is the NEURON API built?", [
+      startsLater,
+      endedNow,
+      validNow
+    ], {
+      projectId: "neuron",
+      now
+    });
+
+    expect(results.map((result) => result.item.id)).toEqual(["valid-now"]);
+  });
+
   it("includes matching project and global memories but excludes other projects", () => {
     const relevant = memory();
     const global = memory({
