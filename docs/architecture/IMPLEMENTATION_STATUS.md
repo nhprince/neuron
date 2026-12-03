@@ -10,14 +10,15 @@ This page distinguishes code that exists from product intentions and planned wor
 |---|---|---|
 | pnpm monorepo | Initial code committed | Workspace manifests and strict TypeScript base |
 | Shared contracts | Initial code committed | Zod memory/source/context schemas |
-| Memory core | Initial domain operations implemented | Source-validated ingestion, proposal/approval policy, project dossier, lexical retrieval/context packing, versioned memory edits, lifecycle transitions, tombstones, optimistic concurrency and repository port |
+| Memory core | Initial domain operations implemented | Source-validated ingestion with provider/integration-scoped event idempotency, proposal/approval policy, project dossier, lexical retrieval/context packing, versioned memory edits, lifecycle transitions, tombstones, optimistic concurrency and repository port |
 | Database schema | Initial code committed | Drizzle schema for accounts/devices/encrypted key envelopes/append-only ciphertext events/object refs/sync cursors |
 | API | Initial code committed | Hono routes, Worker and Node entry points; health and capability endpoints only |
 | Frontend | Implemented in PRs #2, #5, and #6 | Responsive shell; interactive Memory Library wired to `MemoryManagementService`; Project Dossier wired to `buildProjectDossier` and `buildContextPacket`; separate public landing page. Memory/project pages still use synthetic in-memory data only |
 | Local vault adapter | Repository boundary in PR #7; IndexedDB store merged in PR #8 | The repository adapter implements ingestion and management ports; the IndexedDB adapter stores opaque ciphertext envelopes and event tokens atomically. It is not wired to the web app, and the production cipher is still not implemented |
 | Cryptographic architecture | Direction selected in ADR-0007 | Separate index/epoch keys, per-version DEKs, AES-256-GCM, HKDF-SHA-256, HMAC-SHA-256, random recovery secret; implementation and independent review are still pending |
-| Tests | Passing | 44 unit tests across 8 test files, including seven IndexedDB adapter tests for persistence, atomic idempotency, compare-and-swap, tombstone retention, malformed envelopes, and missing IndexedDB |
-| CI | Passing | Typecheck, 44 unit tests, and production build; [GitHub Actions run #97](https://github.com/nhprince/neuron/actions/runs/47058886563) succeeded on `main` |
+| Vault protocol specification | Draft V1 documented | Binary NVM1/NVK1/NVR1 layouts, AAD, token derivation, canonical payload rules, and synthetic RFC/NIST/integrated vectors; independent review and cross-implementation verification pending |
+| Tests | Passing | 45 unit tests across 8 test files, including provider/integration-scoped source-event idempotency and seven IndexedDB adapter tests for persistence, atomic idempotency, compare-and-swap, tombstone retention, malformed envelopes, and missing IndexedDB |
+| CI | Passing | Typecheck, 45 unit tests, and production build; [GitHub Actions run #104](https://github.com/nhprince/neuron/actions/runs/47076124226) succeeded for PR #10 |
 
 ## Design and frontend direction
 
@@ -50,9 +51,9 @@ This page distinguishes code that exists from product intentions and planned wor
 
 ## Immediate engineering sequence
 
-1. Obtain independent specialist review of ADR-0007 and docs/security/LOCAL_VAULT_ARCHITECTURE.md. Resolve the envelope/AAD encoding, key lifecycle, recovery, nonce, and metadata questions before writing production crypto.
-2. Freeze the binary envelope schema and publish deterministic test vectors for HKDF labels, lookup tokens, content encryption, DEK wrapping, and recovery.
-3. Implement the production VaultCipher using reviewed Web Crypto primitives behind the existing boundary; test authentication failures, key/nonce freshness, version and epoch binding, and recovery.
+1. Obtain independent specialist review of ADR-0007, LOCAL_VAULT_ARCHITECTURE.md, and the draft LOCAL_VAULT_PROTOCOL_V1.md. Resolve any cryptographic or encoding concerns before implementation.
+2. Reproduce every primitive and integrated fixture in both Web Crypto and a second maintained implementation; fix any mismatch and freeze the approved protocol/test-vector version.
+3. Select the reviewed dependencies, then implement the production VaultCipher behind the existing boundary with authentication-failure, key/nonce freshness, version/epoch binding, and recovery tests.
 4. Build the browser unlock/lock and recovery ceremony without persisting plaintext keys or recovery material. Keep the app single-device until enrollment and rollback protections are reviewed.
 5. Review IndexedDB transaction and metadata behavior, then connect the reviewed cipher and encrypted store to memory-management operations.
 6. Replace synthetic Memory Library and Project Dossier fixtures only after encrypted persistence and failure handling have passed browser-level tests.

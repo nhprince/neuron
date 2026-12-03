@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { MemoryCandidateRecord, MemoryItem, SourceEvent } from "@neuron/contracts";
-import { MemoryEngine, MemoryEvidenceError } from "./engine";
+import { MemoryEngine, MemoryEvidenceError, sourceEventStorageKey } from "./engine";
 import type { MemoryExtractor } from "./extraction";
 import type { IngestionCommit, MemoryStore } from "./store";
 
@@ -136,7 +136,46 @@ describe("MemoryEngine", () => {
 
     await expect(engine.ingest([event()])).rejects.toBeInstanceOf(MemoryEvidenceError);
     expect(await store.listMemories()).toHaveLength(0);
-    expect(await store.hasProcessedEvent(event().idempotencyKey)).toBe(false);
+    expect(await store.hasProcessedEvent(sourceEventStorageKey(event()))).toBe(false);
+  });
+
+  it("namespaces identical provider-local idempotency keys by provider and integration", async () => {
+    const committedKeys: string[] = [];
+    const store: MemoryStore = {
+      async listMemories() {
+        return [];
+      },
+      async hasProcessedEvent(eventKey) {
+        return committedKeys.includes(eventKey);
+      },
+      async commitIngestion(commit) {
+        committedKeys.push(...commit.eventKeys);
+        return true;
+      }
+    };
+    const engine = new MemoryEngine(store, createExtractor([]));
+    const first = event({
+      id: "source-a",
+      providerId: "assistant-a",
+      integrationId: "connector-a",
+      idempotencyKey: "message-1"
+    });
+    const second = event({
+      id: "source-b",
+      providerId: "assistant-b",
+      integrationId: "connector-b",
+      idempotencyKey: "message-1"
+    });
+
+    const result = await engine.ingest([first, second]);
+
+    expect(result.duplicateEventCount).toBe(0);
+    expect(result.conflict).toBe(false);
+    expect(committedKeys).toEqual([
+      sourceEventStorageKey(first),
+      sourceEventStorageKey(second)
+    ]);
+    expect(new Set(committedKeys).size).toBe(2);
   });
 
   it("reports a concurrent idempotency conflict without claiming records were saved", async () => {

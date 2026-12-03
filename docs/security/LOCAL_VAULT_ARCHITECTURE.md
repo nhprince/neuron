@@ -2,6 +2,7 @@
 
 - **Status:** Architecture direction selected; protocol implementation blocked pending independent review
 - **Decision:** See [ADR-0007](../decisions/ADR-0007-LOCAL-VAULT-KEY-HIERARCHY.md)
+- **Protocol V1 draft:** [Byte format and test plan](LOCAL_VAULT_PROTOCOL_V1.md); [machine-readable vectors](vectors/local-vault-v1.json)
 - **Scope:** Browser-first local vault, future desktop companion, optional encrypted synchronization
 
 > This is an architecture decision and implementation specification outline, not a security audit or proof that NEURON currently encrypts user data. The existing IndexedDB adapter stores opaque ciphertext bytes but does not encrypt them. Do not connect real user memories until the release gates below are met.
@@ -107,6 +108,8 @@ The recovery secret unlocks the Vault Key Bundle; it does not reconstruct lost c
 ### Rotate and revoke
 
 A normal epoch rotation creates a new epoch key and re-wraps the record DEKs. The record ciphertext need not be re-encrypted. Keep the index key stable so lookup tokens survive ordinary rotations. An index-key rotation is a separate full migration.
+
+If the recovery secret and its recovery envelope are compromised, treat the complete Vault Key Bundle as compromised. Reissuing the recovery envelope alone does not revoke copies of the old secret/envelope. A full recovery requires fresh index and epoch keys, new recovery material, re-indexing event and memory tokens, fresh DEKs and re-encryption of retained records, and a reviewed device-revocation process. Previously copied plaintext, keys, ciphertext, and backups cannot be made secret again.
 
 Device revocation and cloud synchronization are not part of the first browser MVP. The service must reject revoked devices and old-epoch writes once multi-device sync is introduced. A device may retain anything it previously downloaded.
 

@@ -73,7 +73,7 @@ The Cloudflare Worker is a replaceable deployment adapter. The same Hono API sho
 
 ## Security architecture decision
 
-ADR-0007 selects the local-first vault key hierarchy: an independent stable vault index key, a rotatable epoch encryption key, one-time per-version DEKs, AES-256-GCM authenticated encryption, HKDF-SHA-256 purpose separation, HMAC-SHA-256 lookup tokens, and a separate random 256-bit recovery secret. The first browser vault is single-device and recovery-unlocked per new session. Multi-device HPKE enrollment and cloud sync remain deferred. This is architecture only: no production cipher, key recovery, or security audit exists. Read ADR-0007 and docs/security/LOCAL_VAULT_ARCHITECTURE.md before changing local-vault code.
+ADR-0007 selects the local-first vault key hierarchy: an independent stable vault index key, a rotatable epoch encryption key, one-time per-version DEKs, AES-256-GCM authenticated encryption, HKDF-SHA-256 purpose separation, HMAC-SHA-256 lookup tokens, and a separate random 256-bit recovery secret. The first browser vault is single-device and recovery-unlocked per new session. Multi-device HPKE enrollment and cloud sync remain deferred. This is architecture only: no production cipher, key recovery, or security audit exists. Read ADR-0007, docs/security/LOCAL_VAULT_ARCHITECTURE.md, and the draft docs/security/LOCAL_VAULT_PROTOCOL_V1.md plus its vectors before changing local-vault code. Protocol V1 is not independently reviewed or implemented.
 
 ## Initial code foundation
 

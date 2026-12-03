@@ -31,6 +31,24 @@ function defaultIdFactory(): string {
   return globalThis.crypto.randomUUID();
 }
 
+/**
+ * Returns the vault-wide idempotency key for a provider event.
+ *
+ * Provider-local idempotency keys are not necessarily globally unique. Bind
+ * them to the provider and integration using a stable JSON tuple before they
+ * reach any MemoryStore or encrypted lookup-token implementation.
+ */
+export function sourceEventStorageKey(
+  event: Pick<SourceEvent, "providerId" | "integrationId" | "idempotencyKey">
+): string {
+  return JSON.stringify([
+    "neuron-source-event-v1",
+    event.providerId,
+    event.integrationId,
+    event.idempotencyKey
+  ]);
+}
+
 function shouldAutoAccept(candidate: MemoryCandidate, threshold: number): boolean {
   if (candidate.sensitivity === "sensitive" || candidate.sensitivity === "restricted") {
     return false;
@@ -97,15 +115,19 @@ export class MemoryEngine {
     const validatedEvents = inputEvents.map((event) => sourceEventSchema.parse(event));
     const seenKeys = new Set<string>();
     const uniqueEvents = validatedEvents.filter((event) => {
-      if (seenKeys.has(event.idempotencyKey)) return false;
-      seenKeys.add(event.idempotencyKey);
+      const eventKey = sourceEventStorageKey(event);
+      if (seenKeys.has(eventKey)) return false;
+      seenKeys.add(eventKey);
       return true;
     });
 
     const freshEvents: SourceEvent[] = [];
+    const freshEventKeys: string[] = [];
     for (const event of uniqueEvents) {
-      if (await this.store.hasProcessedEvent(event.idempotencyKey)) continue;
+      const eventKey = sourceEventStorageKey(event);
+      if (await this.store.hasProcessedEvent(eventKey)) continue;
       freshEvents.push(event);
+      freshEventKeys.push(eventKey);
     }
 
     const duplicateEventCount = validatedEvents.length - freshEvents.length;
@@ -127,7 +149,7 @@ export class MemoryEngine {
     );
 
     const committed = await this.store.commitIngestion({
-      eventKeys: freshEvents.map((event) => event.idempotencyKey),
+      eventKeys: freshEventKeys,
       memories: records
     });
 

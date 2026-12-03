@@ -1,8 +1,11 @@
 # ADR-0007: Local Vault Key Hierarchy and Recovery
 
-- **Status:** Accepted architecture direction; implementation blocked pending independent security review
+- **Status:** Accepted architecture direction; Protocol V1 is drafted for independent review; implementation remains blocked
 - **Date:** 2026-12-03
 - **Scope:** Browser-first local vault, future desktop companion, optional encrypted synchronization
+
+**Protocol specification:** [LOCAL_VAULT_PROTOCOL_V1.md](../security/LOCAL_VAULT_PROTOCOL_V1.md)  
+**Reference vectors:** [local-vault-v1.json](../security/vectors/local-vault-v1.json)
 
 ## Context
 
@@ -64,7 +67,7 @@ If the index key itself is compromised, token rotation requires a complete, test
 
 ### 4. Recovery
 
-Generate a separate, independent 256-bit recovery secret using the trusted client's CSPRNG. Present it as a versioned 24-word mnemonic representing 256 bits of random entropy plus a checksum, using a maintained implementation of the established mnemonic format. Never create this secret from user-chosen words or an account password.
+Generate a separate, independent 256-bit recovery secret using the trusted client's CSPRNG. Present it as a BIP-39 English 24-word mnemonic representing 256 bits of random entropy plus the 8-bit checksum, using a maintained implementation. Decode the mnemonic to its 32-byte entropy and feed that entropy directly to the reviewed HKDF recovery derivation; do not use BIP-39 mnemonic-to-seed PBKDF2. Never create this secret from user-chosen words or an account password.
 
 Derive a recovery wrapping key with HKDF-SHA-256 using:
 - the decoded 256-bit recovery entropy as input key material;
@@ -78,6 +81,8 @@ The user sees and confirms the recovery secret during setup, then stores it outs
 The recovery secret unlocks the Vault Key Bundle; it is **not a backup of encrypted memory data**. In the first local-only browser milestone, the recovery envelope and encrypted records live in IndexedDB. Clearing or losing that browser profile destroys those ciphertext copies. Restoring on a clean profile therefore also requires a separately exported encrypted vault backup containing the ciphertext records and recovery envelope. Backup export/import is a separate feature and must be implemented and tested before the product promises clean-device restore. Future cloud sync may provide another ciphertext copy, but it is not part of this milestone.
 
 Account login and vault recovery are separate systems. An account-password reset must never silently restore or reset memory keys. If every ciphertext copy is lost, the memories are lost even if the recovery secret remains. If every enrolled device/ciphertext copy and the recovery secret are lost, the vault is unrecoverable.
+
+If the recovery secret and its recovery envelope are compromised, treat the entire Vault Key Bundle as compromised. Merely issuing a new recovery envelope does not revoke the old secret from copies. Recovery requires a full key migration: new independent index and epoch keys, new recovery secret, token/index rebuild, fresh DEKs and re-encryption of retained records, plus a reviewed device-revocation process. Previously copied plaintext, keys, ciphertext, or backups cannot be made secret again.
 
 A later optional passphrase recovery mode would require a separately reviewed password-based KDF such as Argon2id with explicit parameters. It must not replace the random recovery secret or be implemented by treating a normal account password as key material.
 
