@@ -68,6 +68,12 @@ This document is the active list of assumptions that still require validation. R
 - Multimodal memories for image/audio/document context.
 - Cross-device local inference coordination.
 
+## Resolved UX and infrastructure constraints
+
+- Google Stitch is the chosen tool to design the production UI. See root `DESIGN.md` and `docs/design/STITCH_PROJECT_BRIEF.md`.
+- Current React dashboard is only a temporary preview, not the approved production UX.
+- Cloudflare R2 is unavailable for initial hosting because billing verification is blocked. Use Neon Object Storage behind the S3-compatible abstraction. Do not configure R2 until explicitly approved.
+
 ## Resolved stack decisions
 
 - TypeScript-first monorepo with pnpm workspaces.
