@@ -48,8 +48,7 @@ app.notFound((context) =>
 app.onError((error, context) => {
   // Do not log request bodies, memory content, credentials, or headers here.
   console.error("Unhandled API error", {
-    name: error.name,
-    message: error.message
+    name: error.name
   });
 
   return context.json(
