@@ -1,0 +1,54 @@
+name: Feature request
+description: Propose a product or technical capability for NEURON
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the user problem first. Please review the PRD and open questions before proposing a solution.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem are you trying to solve?
+      placeholder: As a user, I need...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: What should NEURON do?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and trade-offs
+      description: What alternatives have you considered?
+  - type: dropdown
+    id: area
+    attributes:
+      label: Product area
+      options:
+        - Memory capture and extraction
+        - Memory retrieval and context
+        - Provider integrations
+        - Encryption and privacy
+        - Synchronization
+        - Dashboard and onboarding
+        - SDK and open protocol
+        - Self-hosting
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I reviewed the existing PRD and open questions.
+          required: true
+        - label: I considered privacy and user-ownership implications.
+          required: true
