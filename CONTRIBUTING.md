@@ -39,3 +39,55 @@ Changes involving encryption, keys, authentication, device registration, permiss
 ## Development status
 
 No production stack has been selected yet. Do not introduce a framework or infrastructure dependency as if it were already approved. Propose material stack choices with a short ADR or technical spike first.
+
+
+---
+
+# Development Setup
+
+## Requirements
+
+- Node.js 22.14 or newer (Node 24 LTS recommended).
+- pnpm 10 or newer.
+
+## Install
+
+```bash
+corepack enable
+pnpm install
+```
+
+## Run locally
+
+Start the API and dashboard together:
+
+```bash
+pnpm dev
+```
+
+Or start them individually:
+
+```bash
+pnpm dev:api
+pnpm dev:web
+```
+
+The API listens on `http://localhost:8787` by default. The Vite dashboard uses `http://localhost:5173` and proxies `/health` to the API.
+
+## Validate
+
+```bash
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm format:check
+```
+
+## Workspace layout
+
+- `apps/api`: portable Hono API; Node and Workers entry points.
+- `apps/web`: React/Vite dashboard shell.
+- `packages/contracts`: shared Zod schemas and types.
+- `packages/memory-core`: provider-neutral memory domain logic.
+
+Do not add Cloudflare-specific imports to `packages/*`. Runtime/platform adapters belong in `apps/*` or a dedicated adapter package.
