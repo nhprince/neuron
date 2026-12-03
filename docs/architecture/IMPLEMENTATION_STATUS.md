@@ -14,7 +14,7 @@ This page distinguishes code that exists from product intentions and planned wor
 | Database schema | Initial code committed | Drizzle schema for accounts/devices/encrypted key envelopes/append-only ciphertext events/object refs/sync cursors |
 | API | Initial code committed | Hono routes, Worker and Node entry points; health and capability endpoints only |
 | Frontend | Implemented in PRs #2, #5, and #6 | Responsive shell; interactive Memory Library wired to `MemoryManagementService`; Project Dossier wired to `buildProjectDossier` and `buildContextPacket`; separate public landing page. Memory/project pages still use synthetic in-memory data only |
-| Local vault adapter | Boundary implemented in PR #7 | Storage-agnostic encrypted repository adapter implements ingestion and management ports; production cipher and durable store are still not implemented |\
+| Local vault adapter | Boundary implemented in PR #7 | Storage-agnostic encrypted repository adapter implements ingestion and management ports; production cipher and durable store are still not implemented |
 | Tests | Passing in PR #7 CI | 37 unit tests across 7 test files, including encrypted-envelope adapter integrity and atomicity tests |
 | CI | Passing | Typecheck, 37 unit tests, and production build; [GitHub Actions run #89](https://github.com/nhprince/neuron/actions/runs/47055663754) succeeded |
 
