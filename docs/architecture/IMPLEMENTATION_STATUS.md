@@ -14,9 +14,9 @@ This page distinguishes code that exists from product intentions and planned wor
 | Database schema | Initial code committed | Drizzle schema for accounts/devices/encrypted key envelopes/append-only ciphertext events/object refs/sync cursors |
 | API | Initial code committed | Hono routes, Worker and Node entry points; health and capability endpoints only |
 | Frontend | Implemented in PRs #2, #5, and #6 | Responsive shell; interactive Memory Library wired to `MemoryManagementService`; Project Dossier wired to `buildProjectDossier` and `buildContextPacket`; separate public landing page. Memory/project pages still use synthetic in-memory data only |
-| Local vault adapter | Repository boundary in PR #7; ciphertext-only IndexedDB store added in this PR | The repository adapter implements ingestion and management ports; the IndexedDB adapter stores opaque ciphertext envelopes and event tokens atomically. It is not wired to the web app, and the production cipher is still not implemented |
-| Tests | IndexedDB adapter tests added; CI pending | Seven additional tests cover persistence across reopen, atomic idempotency, compare-and-swap, tombstone retention, malformed envelopes, and missing IndexedDB |
-| CI | Last baseline passing; current changes pending | The previous baseline passed typecheck, 37 unit tests, and production build in [GitHub Actions run #89](https://github.com/nhprince/neuron/actions/runs/47055663754); this PR's new tests await validation |
+| Local vault adapter | Repository boundary in PR #7; IndexedDB store merged in PR #8 | The repository adapter implements ingestion and management ports; the IndexedDB adapter stores opaque ciphertext envelopes and event tokens atomically. It is not wired to the web app, and the production cipher is still not implemented |
+| Tests | Passing | 44 unit tests across 8 test files, including seven IndexedDB adapter tests for persistence, atomic idempotency, compare-and-swap, tombstone retention, malformed envelopes, and missing IndexedDB |
+| CI | Passing | Typecheck, 44 unit tests, and production build; [GitHub Actions run #97](https://github.com/nhprince/neuron/actions/runs/47058886563) succeeded on `main` |
 
 ## Design and frontend direction
 
