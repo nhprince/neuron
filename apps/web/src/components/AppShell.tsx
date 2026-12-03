@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { AppSidebar, MobileNav } from "./AppNavigation";
 import { Icon, navItems, StatusDot, type ApiState, type Page } from "./ui";
-import { ConnectionsPage, MemoryPage, OverviewPage, PrivacyPage } from "../pages/WorkspacePages";
+import { ConnectionsPage, OverviewPage, PrivacyPage } from "../pages/WorkspacePages";
+import MemoryLibraryPage from "../pages/MemoryLibraryPage";
 
 function pageFromPath(path: string): Page {
   if (path.startsWith("/app/memory")) return "memory";
@@ -40,7 +41,7 @@ export default function AppShell() {
         </header>
         <main className="page-content">
           {activePage === "overview" ? <OverviewPage apiState={apiState} /> : null}
-          {activePage === "memory" ? <MemoryPage /> : null}
+          {activePage === "memory" ? <MemoryLibraryPage /> : null}
           {activePage === "connections" ? <ConnectionsPage /> : null}
           {activePage === "privacy" ? <PrivacyPage /> : null}
           <footer className="app-footer">

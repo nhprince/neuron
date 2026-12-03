@@ -97,44 +97,6 @@ function OverviewPage({ apiState }: { apiState: ApiState }) {
   );
 }
 
-function MemoryPage() {
-  return (
-    <>
-      <PageHeading
-        eyebrow="YOUR KNOWLEDGE"
-        title="Memory"
-        description="A structured home for the details, decisions, and context you choose to keep."
-        action={<button className="button button-primary" type="button" disabled title="Memory capture will be enabled after local storage is implemented"><Icon name="plus" size={16} /> Add memory</button>}
-      />
-      <div className="memory-toolbar">
-        <label className="search-field">
-          <Icon name="search" size={17} />
-          <input type="search" placeholder="Search your memories" disabled aria-label="Search memories (not available yet)" />
-        </label>
-        <button className="button button-secondary" type="button" disabled>All categories <span className="chevron-down">⌄</span></button>
-      </div>
-      <div className="page-notice">
-        <span className="notice-icon"><Icon name="info" size={17} /></span>
-        <p><strong>Memory storage is the next implementation milestone.</strong> This screen is the production UI foundation; memory records, search, editing, and review will be connected to the local repository as it is implemented.</p>
-      </div>
-      <div className="memory-empty-panel">
-        <EmptyState
-          icon="layers"
-          title="Your memory library is ready"
-          description="When local memory storage is connected, your saved preferences, project knowledge, decisions, and other useful context will appear here."
-          note="No memories are stored by this preview screen."
-        />
-      </div>
-      <div className="memory-type-grid">
-        <div className="memory-type"><span className="type-swatch swatch-yellow" /><div><strong>Preferences</strong><p>How you like to work and communicate</p></div></div>
-        <div className="memory-type"><span className="type-swatch swatch-lilac" /><div><strong>Projects</strong><p>Architecture, decisions, and next steps</p></div></div>
-        <div className="memory-type"><span className="type-swatch swatch-green" /><div><strong>Knowledge</strong><p>Useful facts and information</p></div></div>
-        <div className="memory-type"><span className="type-swatch swatch-blue" /><div><strong>People & context</strong><p>Relationships and relevant details</p></div></div>
-      </div>
-    </>
-  );
-}
-
 function ConnectionsPage() {
   return (
     <>
@@ -204,4 +166,4 @@ function PrivacyPage() {
   );
 }
 
-export { OverviewPage, MemoryPage, ConnectionsPage, PrivacyPage };
+export { OverviewPage, ConnectionsPage, PrivacyPage };

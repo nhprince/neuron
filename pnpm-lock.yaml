@@ -48,6 +48,12 @@ importers:
 
   apps/web:
     dependencies:
+      '@neuron/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@neuron/memory-core':
+        specifier: workspace:*
+        version: link:../../packages/memory-core
       react:
         specifier: ^19.2.0
         version: 19.3.1
