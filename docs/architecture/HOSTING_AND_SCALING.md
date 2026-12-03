@@ -73,7 +73,24 @@ Move to paid service before hard limits are reached:
 - Configure spending notifications/limits and operational alerts.
 - Maintain a separate staging environment and test restore/migration procedures.
 
-## 4. Alternative Node hosting
+## 4. Paid hosting path
+
+### First paid step
+Keep the Workers architecture and upgrade only the services that are approaching limits:
+- Cloudflare Workers Standard starts at a $5/month account minimum and includes 10 million requests/month and 30 million CPU milliseconds/month. Additional usage is metered.
+- Neon Launch is usage-based with no monthly minimum; use its published rates and set spending controls.
+- Enable longer restore history and independent encrypted backups before real production data is stored.
+
+### When a Node container becomes useful
+Move the Hono API to a container only when we need always-running processes, longer execution, custom runtimes, or predictable CPU/memory allocation.
+
+- Railway Hobby: $5/month minimum usage; resource-based billing and up to 5 replicas; 99.9% published availability target.
+- Railway Pro: $20/month minimum; 99.99% published availability target.
+- DigitalOcean Basic 1 GiB Droplet in Singapore: currently listed at $6/month, but we manage OS patching, firewall, monitoring, failover and backups.
+
+These are different operational models: managed container convenience versus VPS control. Keep PostgreSQL managed and use object storage independently in either case.
+
+## 5. Alternative Node hosting
 
 The same Hono application should run through `@hono/node-server` and a Docker image.
 
@@ -86,7 +103,7 @@ Use this for:
 
 Free Render and Railway services are not production-equivalent to Workers: they may sleep when idle, have resource/credit limits, or use ephemeral local filesystems. Use a managed external database and object store; never persist NEURON data to the API container filesystem.
 
-## 5. Storage abstractions
+## 6. Storage abstractions
 
 ### PostgreSQL
 Use generic SQL and Drizzle migrations. Keep the Postgres schema portable. Avoid provider-specific auth, functions, extensions, and custom SQL in core flows unless introduced through a documented optional adapter.
@@ -104,7 +121,7 @@ Use a tested S3-compatible subset. Migration targets include Neon Object Storage
 ### Background jobs
 Do not add a cloud queue until a cloud-side asynchronous workload exists. The first capture and extraction pipeline runs on the trusted client. If later needed, define a `JobQueue` port and add Cloudflare Queues or another provider adapter. Keep queue messages opaque/non-sensitive.
 
-## 6. Regional design
+## 7. Regional design
 
 For a Bangladesh-first initial beta:
 - Prefer Singapore (`ap-southeast-1`) for the database and object store if supported by the chosen plan.
@@ -113,7 +130,7 @@ For a Bangladesh-first initial beta:
 - Measure actual p95 latency from Bangladesh before making performance claims.
 - Future users can be served globally; add regional data residency or database replicas only when user demand and compliance requirements justify them.
 
-## 7. Quota and cost monitoring
+## 8. Quota and cost monitoring
 
 Track without inspecting memory contents:
 - Worker requests, CPU time, error rate, and 429 responses.
@@ -124,7 +141,7 @@ Track without inspecting memory contents:
 
 Alert before thresholds. A free-tier quota is a hard cap, not a guaranteed burst pool.
 
-## 8. Scaling path
+## 9. Scaling path
 
 1. **Prototype:** Cloudflare Free + Neon Free; synthetic/user-authorized test data.
 2. **Private beta:** Cloudflare Free/paid depending usage; Neon Free/Launch; S3-compatible encrypted blob storage.
@@ -132,6 +149,6 @@ Alert before thresholds. A free-tier quota is a hard cap, not a guaranteed burst
 4. **Growth:** Add a dedicated Node worker/container for non-edge workloads if needed; keep short APIs at the edge. Introduce queue/worker pools only for measured workloads.
 5. **Large scale:** Evaluate separate regions, replicas, partitioning, larger managed Postgres, dedicated object storage, and enterprise identity requirements based on real usage.
 
-## 9. Important operational truth
+## 10. Important operational truth
 
 When a free quota is exhausted, a vendor generally rejects or suspends the affected workload; it does not automatically migrate NEURON to another provider. Portability makes a planned migration possible, but reliable continuity requires alerts, budget, tested backups, and an explicit deployment change before the cap is hit.
