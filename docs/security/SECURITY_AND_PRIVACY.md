@@ -59,7 +59,7 @@ Do not market this as "zero knowledge" until the complete implementation, metada
 
 ## 4. Cryptographic architecture direction
 
-The selected architecture direction is recorded in [ADR-0007](../decisions/ADR-0007-LOCAL-VAULT-KEY-HIERARCHY.md) and specified in [LOCAL_VAULT_ARCHITECTURE.md](LOCAL_VAULT_ARCHITECTURE.md). This is a design decision, not an implemented cipher, independent audit, or permission to store real user data.
+The selected architecture direction is recorded in [ADR-0007](../decisions/ADR-0007-LOCAL-VAULT-KEY-HIERARCHY.md) and specified in [LOCAL_VAULT_ARCHITECTURE.md](LOCAL_VAULT_ARCHITECTURE.md). This is a design decision, not an implemented cipher, independent audit, or permission to store real user data. The proposed byte-level format and synthetic reference vectors are in [LOCAL_VAULT_PROTOCOL_V1.md](LOCAL_VAULT_PROTOCOL_V1.md) and [vectors/local-vault-v1.json](vectors/local-vault-v1.json); both still require independent review and cross-implementation verification.
 
 Selected direction:
 - Independently random 256-bit vault index and epoch keys.
