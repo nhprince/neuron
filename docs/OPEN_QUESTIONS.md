@@ -27,12 +27,15 @@ This document is the active list of assumptions that still require validation. R
 - Can extraction be asynchronous without a cloud service receiving plaintext?
 - What is the policy when an integration is remote and only exposes provider-side tool calls?
 
-### 5. Encryption and key recovery
-- Select a vetted cryptographic library and envelope format.
-- Choose device-key enrollment, account root key handling, recovery phrase/key, and key rotation.
-- Define multi-device trust and revocation.
-- Decide whether encrypted local backup is mandatory.
-- Have the protocol reviewed by a security specialist before implementation.
+### 5. Vault implementation and security review
+The key hierarchy and recovery direction are selected in ADR-0007. The following remain open before production implementation:
+- Complete independent review of the key hierarchy, AAD/binary envelope framing, nonce/key lifecycle, recovery ceremony, and epoch rotation.
+- Select and review the maintained mnemonic implementation and lock its exact format/version.
+- Confirm Web Crypto support and behavior across the target browser matrix; define an approved fallback only if required.
+- Specify and review device enrollment, authenticated HPKE key delivery, local device unlock, and revocation before multi-device sync.
+- Define anti-rollback checkpoints, backup/restore, tombstone retention, and stale/offline device behavior.
+- Decide encrypted local backup format, retention, export, and recovery UX.
+- Implement fixed test vectors and the full failure-path test suite before connecting real user data.
 
 ### 6. Memory retention and deletion
 - Are raw source transcripts retained by default, retained briefly, or not retained unless configured?
@@ -97,6 +100,7 @@ This document is the active list of assumptions that still require validation. R
 | UX | One concise setup, automatic operation where supported | Product target |
 | Deployment | Hybrid with cloud-first experience | Recommended direction |
 | Cloud storage | Ciphertext-only under intended E2EE model | Security target, not implemented |
+| Vault key hierarchy | Separate index/epoch keys, per-version DEKs, AES-256-GCM, random recovery secret | Architecture selected in ADR-0007; no production crypto or audit yet |
 | Capture | Automatic for supported/authorized integrations | Product target; provider-specific |
 | Memory detail | Detailed project dossiers plus profile, semantic, episodic, and temporary layers | Direction selected |
 | Ownership | Exportable, portable, self-hostable; no vendor lock-in | Product principle |
