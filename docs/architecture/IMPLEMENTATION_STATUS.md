@@ -10,11 +10,11 @@ This page distinguishes code that exists from product intentions and planned wor
 |---|---|---|
 | pnpm monorepo | Initial code committed | Workspace manifests and strict TypeScript base |
 | Shared contracts | Initial code committed | Zod memory/source/context schemas |
-| Memory core | Initial code committed | Source-validated ingestion engine, safe auto-accept/proposal policy, atomic idempotency contract, project dossier, lexical retrieval, context packing |
+| Memory core | Initial domain operations implemented | Source-validated ingestion, proposal/approval policy, project dossier, lexical retrieval/context packing, versioned memory edits, lifecycle transitions, tombstones, optimistic concurrency and repository port |
 | Database schema | Initial code committed | Drizzle schema for accounts/devices/encrypted key envelopes/append-only ciphertext events/object refs/sync cursors |
 | API | Initial code committed | Hono routes, Worker and Node entry points; health and capability endpoints only |
 | Frontend foundation | Implemented and merged in PR #2 | Responsive React/Vite shell, four workspace routes, public landing entry, reusable UI/navigation/page modules, honest unavailable states; no data operations are wired yet |
-| Tests | Passing | 14 unit tests across 4 test files: ingestion policy/evidence/idempotency, dossier assembly, retrieval/context packing, API health/capability behavior |
+| Tests | Passing in PR #3 | 24 unit tests across 5 test files, including memory lifecycle, version conflicts, provenance preservation, tombstone deletion and library search |
 | CI | Passing on latest tested code commit | Typecheck, 14 unit tests, production build; GitHub Actions run #36 succeeded |
 
 ## Design and frontend direction
@@ -47,7 +47,7 @@ This page distinguishes code that exists from product intentions and planned wor
 
 1. Establish the production frontend foundation in the existing React/Vite app: design tokens, accessible component primitives, routing, responsive app shell, and distinct public/app surfaces.
 2. In parallel, review the local vault threat model and E2EE key hierarchy before implementing durable local persistence. Define the storage interface and versioned repository without prematurely storing plaintext personal memory.
-3. Implement memory library workflows against the existing memory-core contracts: list, search, inspect provenance, edit/correct, archive/delete, and proposed-memory review.
+3. Implement an encrypted local repository that satisfies both ingestion and management ports; preserve atomic ingestion, compare-and-swap versioning, and tombstone behavior.\n4. Connect Memory Library workflows to that repository: list, search, inspect provenance, edit/correct, archive/delete, and proposed-memory review.
 4. Build a synthetic multi-turn project dataset and evaluate detailed dossier extraction; connect the Project Dossier to structured memory state.
 5. Add a local/test extraction implementation behind the existing `MemoryExtractor` port; keep hosted inference opt-in.
 6. Implement onboarding, Overview, Connections, and Privacy states from real capabilities; clearly mark unavailable capabilities rather than simulating success.
