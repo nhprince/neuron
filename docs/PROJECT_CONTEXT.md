@@ -67,6 +67,10 @@ A two-assistant vertical slice:
 
 The Cloudflare Worker is a replaceable deployment adapter. The same Hono API should run on Node containers. Database, blob storage, and background jobs must stay behind portable interfaces.
 
+## Initial code foundation
+
+The repository now contains a pnpm/TypeScript workspace, shared Zod contracts for memory/source events/context requests, pure TypeScript memory-core operations (project dossier building, lexical ranking, context packing), a Hono API with Node and Worker entry points, a minimal React/Vite dashboard, and initial Vitest tests/CI. This is not yet persistent storage, encryption, automatic capture, or provider integration.
+
 ## Current repository status
 
 Documentation-first foundation. No production implementation, integrations, or security audit exists. Architecture and stack choices remain provisional unless recorded as accepted ADRs.
