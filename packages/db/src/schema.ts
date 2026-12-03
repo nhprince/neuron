@@ -1,7 +1,7 @@
 import {
   bigint,
   bigserial,
-  bytea,
+  customType,
   foreignKey,
   index,
   integer,
@@ -12,6 +12,12 @@ import {
   timestamp,
   uniqueIndex
 } from "drizzle-orm/pg-core";
+
+const binary = customType<{ data: Uint8Array; driverData: Uint8Array }>({
+  dataType() {
+    return "bytea";
+  }
+});
 
 /**
  * Application-owned account identity.
@@ -37,7 +43,7 @@ export const devices = pgTable(
       .notNull()
       .references(() => accounts.id, { onDelete: "cascade" }),
     label: text("label"),
-    publicKey: bytea("public_key").notNull(),
+    publicKey: binary("public_key").notNull(),
     keyAgreementVersion: smallint("key_agreement_version").notNull(),
     enrolledAt: timestamp("enrolled_at", { withTimezone: true }).notNull().defaultNow(),
     lastSeenAt: timestamp("last_seen_at", { withTimezone: true }),
@@ -61,7 +67,7 @@ export const vaultKeyEnvelopes = pgTable(
     recipientDeviceId: text("recipient_device_id").notNull(),
     keyEpoch: integer("key_epoch").notNull(),
     envelopeVersion: smallint("envelope_version").notNull(),
-    ciphertext: bytea("ciphertext").notNull(),
+    ciphertext: binary("ciphertext").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
   },
   (table) => ({
