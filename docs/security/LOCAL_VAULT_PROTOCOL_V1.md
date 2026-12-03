@@ -5,6 +5,7 @@
 - **Related decision:** [ADR-0007 — Local Vault Key Hierarchy and Recovery](../decisions/ADR-0007-LOCAL-VAULT-KEY-HIERARCHY.md)
 - **Canonical architecture:** [Local Vault Security Architecture](LOCAL_VAULT_ARCHITECTURE.md)
 - **Test vectors:** [local-vault-v1.json](vectors/local-vault-v1.json)
+- **Independent review checklist:** [PROTOCOL_V1_REVIEW_CHECKLIST.md](PROTOCOL_V1_REVIEW_CHECKLIST.md)
 
 > This document freezes a proposed byte-level format for review. It is not an implementation, a security certification, or permission to persist real user data. Do not treat the integrated vector as independently audited.
 

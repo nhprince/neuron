@@ -18,7 +18,7 @@ The current protocol draft is documented in ../../docs/security/LOCAL_VAULT_PROT
 
 Under that draft, the existing EncryptedMemoryPayload.ciphertext byte array contains a complete packed NVM1 envelope (visible version/suite/vault/record/token metadata, encrypted canonical payload, and wrapped per-version DEK). The adapter still treats these bytes as opaque and makes no cryptographic decisions.
 
-Protocol V1 is not independently reviewed or implemented. Do not implement a production cipher or connect real user data merely from this draft; reproduce the vectors in two maintained implementations and complete specialist review first.\n\nThe test file protocol-v1-vectors.test.ts exercises the RFC and integrated vectors through Node's Web Crypto API. It is a deterministic API/vector regression test, not a browser compatibility run or independent security review. Chrome, Firefox, Safari and a second cryptographic implementation still require dedicated verification.
+Protocol V1 is not independently reviewed or implemented. Do not implement a production cipher or connect real user data merely from this draft; reproduce the vectors in two maintained implementations and complete specialist review first.\n\nThe test file protocol-v1-vectors.test.ts exercises the RFC and integrated vectors through Node's Web Crypto API. The CI browser-vectors job runs the same shared harness inside Playwright-pinned Chromium, Firefox and WebKit builds. These are browser-engine compatibility checks, not tests of the branded Chrome, Firefox distribution or Safari application, and they are not an independent security review.
 
 ## Transaction guarantees
 

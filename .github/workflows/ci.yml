@@ -38,3 +38,26 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+  browser-vectors:
+    name: Protocol vectors in Chromium, Firefox and WebKit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install pinned Playwright runner
+        run: npm install --prefix "$RUNNER_TEMP/neuron-browser-tests" --no-save --no-package-lock playwright@1.65.2
+
+      - name: Install browser engines and system dependencies
+        run: $RUNNER_TEMP/neuron-browser-tests/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+
+      - name: Run Protocol V1 vectors in browser engines
+        run: node scripts/verify-local-vault-v1-browsers.mjs
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/neuron-browser-tests/node_modules/playwright/index.mjs
