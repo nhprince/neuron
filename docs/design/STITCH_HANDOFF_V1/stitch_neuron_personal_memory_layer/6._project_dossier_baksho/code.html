@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Dossier: Baksho — NEURON</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#17202A',
+        'text': '#202A35',
+        'text-muted': '#556070',
+        'text-subtle': '#667085',
+        'canvas': '#F6F7F9',
+        'surface': '#FFFFFF',
+        'surface-soft': '#F0F2F5',
+        'border': '#E4E7EC',
+        'border-strong': '#D0D5DD',
+        'primary': '#405BD8',
+        'primary-hover': '#334CC0',
+        'primary-soft': '#EEF1FF',
+        'primary-contrast': '#FFFFFF',
+        'success': '#126E4B',
+        'success-soft': '#EAF7F0',
+        'warning': '#8F530B',
+        'warning-soft': '#FFF5E5',
+        'danger': '#C13B42',
+        'danger-soft': '#FFF0F0',
+        'info': '#3566A8',
+        'info-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '40px',
+        '5xl': '48px',
+        '6xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['36px', { lineHeight: '1.12', letterSpacing: '-0.035em', fontWeight: '650' }],
+        'display-mobile': ['28px', { lineHeight: '1.18', letterSpacing: '-0.025em', fontWeight: '650' }],
+        'heading-lg': ['24px', { lineHeight: '1.25', letterSpacing: '-0.025em', fontWeight: '650' }],
+        'heading-md': ['18px', { lineHeight: '1.35', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body': ['14px', { lineHeight: '1.55', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label': ['12px', { lineHeight: '1.4', fontWeight: '550' }],
+        'caption': ['12px', { lineHeight: '1.45', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-text font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar (248px) -->
+    <aside class="w-[248px] shrink-0 bg-surface border-r border-border min-h-[1024px] flex flex-col justify-between p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <div class="px-sm py-xs flex items-center justify-between">
+          <a href="../overview-populated/OverviewPopulated.html" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <span class="w-2xl h-2xl rounded-sm bg-primary text-primary-contrast inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
+            </span>
+            <span data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">NEURON</span>
+          </a>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-xs">
+          <a href="../overview-populated/OverviewPopulated.html" class="flex items-center gap-md px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label">Overview</span>
+          </a>
+          <a href="../memory-library/MemoryLibrary.html" aria-current="page" class="flex items-center justify-between px-md h-[40px] rounded-md bg-primary-soft text-primary font-label text-label">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label">Memory</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-xs rounded-pill bg-warning-soft text-warning font-label text-caption tabular-nums">2</span>
+          </a>
+          <a href="../connections/Connections.html" class="flex items-center gap-md px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+            <span data-design-text-token="label">Connections</span>
+          </a>
+          <a href="../privacy-ownership/PrivacyOwnership.html" class="flex items-center gap-md px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+            <span data-design-text-token="label">Privacy</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-lg border-t border-border flex flex-col gap-xs">
+        <a href="../privacy-ownership/PrivacyOwnership.html" class="w-full flex items-center justify-between p-sm rounded-md hover:bg-surface-soft text-left">
+          <div class="flex items-center gap-sm">
+            <span class="w-3xl h-3xl rounded-pill bg-primary-soft text-primary font-label text-label inline-flex items-center justify-center">ML</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-ink">Maya Lin</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Personal Vault</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true">settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0">
+      <div class="max-w-[1040px] mx-auto px-3xl py-3xl flex flex-col gap-2xl">
+        <!-- Contextual Back Header -->
+        <header class="flex flex-col gap-md">
+          <a href="../memory-library/MemoryLibrary.html" class="inline-flex items-center gap-xs text-label text-text-muted hover:text-ink w-fit">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label">Back to Memory Library</span>
+          </a>
+
+          <div class="flex flex-wrap items-start justify-between gap-lg">
+            <div class="flex flex-col gap-xs max-w-prose">
+              <div class="flex flex-wrap items-center gap-sm">
+                <h1 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Baksho — File Sharing Platform</h1>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-soft text-success font-label text-label">Active project</span>
+              </div>
+              <p data-design-text-token="body" class="font-body text-body text-text-muted">
+                Privacy-first browser file transfer platform with client-side chunked encryption, expiring download links, and zero-knowledge storage.
+              </p>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-subtle tabular-nums">18 connected memories · Last updated 2 hours ago</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <button type="button" onclick="toggleAllSections(true)" class="h-[40px] px-md rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label">Expand all</button>
+              <a href="#context-preview" class="inline-flex items-center gap-sm h-[40px] px-lg rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">package_2</span>
+                <span data-design-text-token="label">Preview context package</span>
+              </a>
+            </div>
+          </div>
+        </header>
+
+        <!-- Main Grid: Structured Project Knowledge + Timeline/Related -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+          <!-- Left 8 cols: Structured Progressive-Disclosure Knowledge Sections -->
+          <div class="lg:col-span-8 flex flex-col gap-md">
+            <!-- Section 1: Overview & Features (Expanded by default) -->
+            <details open class="dossier-section bg-surface border border-border rounded-lg p-xl">
+              <summary class="flex items-center justify-between cursor-pointer list-none">
+                <div>
+                  <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Overview &amp; Features</h2>
+                  <p data-design-text-token="caption" class="font-caption text-caption text-text-muted">Core product goals and functional requirements</p>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-text-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-lg mt-lg border-t border-border flex flex-col gap-md">
+                <p data-design-text-token="body" class="font-body text-body text-text">
+                  Baksho lets users share large files up to 2 GB without creating an account. Encryption keys stay in the URL fragment so the server never sees plaintext file contents or decryption keys.
+                </p>
+                <ul class="list-disc pl-xl flex flex-col gap-xs text-body-sm text-text">
+                  <li>Client-side AES-GCM encryption in 4 MB chunks before upload.</li>
+                  <li>Configurable link expiry (1 hour, 24 hours, 7 days) and download-count limits.</li>
+                  <li>Resumable multipart uploads to object storage via presigned URLs.</li>
+                </ul>
+                <span data-design-text-token="caption" class="font-caption text-caption text-text-subtle">Source: Claude Desktop &amp; Cursor · Verified Nov 24, 2026</span>
+              </div>
+            </details>
+
+            <!-- Section 2: Architecture, Stack & Data Flow -->
+            <details open class="dossier-section bg-surface border border-border rounded-lg p-xl">
+              <summary class="flex items-center justify-between cursor-pointer list-none">
+                <div>
+                  <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Architecture, Stack &amp; Data Flow</h2>
+                  <p data-design-text-token="caption" class="font-caption text-caption text-text-muted">System boundaries, technologies, and upload/download path</p>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-text-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-lg mt-lg border-t border-border flex flex-col gap-lg">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm">
+                  <div class="bg-canvas border border-border rounded-md p-md">
+                    <span class="font-caption text-caption text-text-muted">Frontend</span>
+                    <p class="font-label text-label text-ink">React + TypeScript</p>
+                  </div>
+                  <div class="bg-canvas border border-border rounded-md p-md">
+                    <span class="font-caption text-caption text-text-muted">API</span>
+                    <p class="font-label text-label text-ink">Hono on Node</p>
+                  </div>
+                  <div class="bg-canvas border border-border rounded-md p-md">
+                    <span class="font-caption text-caption text-text-muted">Database</span>
+                    <p class="font-label text-label text-ink">PostgreSQL + Drizzle</p>
+                  </div>
+                  <div class="bg-canvas border border-border rounded-md p-md">
+                    <span class="font-caption text-caption text-text-muted">Storage</span>
+                    <p class="font-label text-label text-ink">S3-compatible R2</p>
+                  </div>
+                </div>
+                <div class="bg-surface-soft border border-border rounded-md p-md">
+                  <span class="font-label text-label text-ink">Data flow</span>
+                  <p class="font-body-sm text-body-sm text-text-muted pt-xs">
+                    Browser generates random 256-bit key → encrypts 4 MB chunks via Web Crypto API → requests presigned PUT URLs from Hono API → uploads encrypted chunks directly to R2 → appends key to share URL fragment (#key=...).
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <!-- Section 3: Important Decisions & Constraints -->
+            <details class="dossier-section bg-surface border border-border rounded-lg p-xl">
+              <summary class="flex items-center justify-between cursor-pointer list-none">
+                <div>
+                  <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Important Decisions &amp; Constraints</h2>
+                  <p data-design-text-token="caption" class="font-caption text-caption text-text-muted">Agreed architectural choices and hard limits</p>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-text-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-lg mt-lg border-t border-border flex flex-col gap-md">
+                <div>
+                  <span class="font-label text-label text-ink">Decisions</span>
+                  <ul class="list-disc pl-xl pt-xs flex flex-col gap-xs text-body-sm text-text-muted">
+                    <li>Use Drizzle ORM with explicit SQL migrations rather than automatic schema push.</li>
+                    <li>Store share key exclusively in URL fragment (#) so servers never log it.</li>
+                  </ul>
+                </div>
+                <div>
+                  <span class="font-label text-label text-ink">Constraints</span>
+                  <ul class="list-disc pl-xl pt-xs flex flex-col gap-xs text-body-sm text-text-muted">
+                    <li>Maximum single-file size capped at 2 GB to avoid browser memory pressure on mobile Safari.</li>
+                    <li>No server-side virus scanning possible because uploads are client-encrypted.</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <!-- Section 4: Status, Milestones, Risks, Open Questions & Next Steps -->
+            <details class="dossier-section bg-surface border border-border rounded-lg p-xl">
+              <summary class="flex items-center justify-between cursor-pointer list-none">
+                <div>
+                  <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Status, Milestones, Risks &amp; Next Steps</h2>
+                  <p data-design-text-token="caption" class="font-caption text-caption text-text-muted">Implementation progress, unresolved questions, and immediate tasks</p>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-text-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-lg mt-lg border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-lg">
+                <div>
+                  <span class="font-label text-label text-ink">Current status &amp; milestones</span>
+                  <ul class="list-disc pl-xl pt-xs flex flex-col gap-xs text-body-sm text-text-muted">
+                    <li>Chunked AES-GCM uploader complete (M1).</li>
+                    <li>Expiry cleanup cron job in testing (M2).</li>
+                  </ul>
+                </div>
+                <div>
+                  <span class="font-label text-label text-ink">Risks</span>
+                  <ul class="list-disc pl-xl pt-xs flex flex-col gap-xs text-body-sm text-text-muted">
+                    <li>iOS Safari background tab throttling during large downloads.</li>
+                  </ul>
+                </div>
+                <div>
+                  <span class="font-label text-label text-ink">Open questions</span>
+                  <ul class="list-disc pl-xl pt-xs flex flex-col gap-xs text-body-sm text-text-muted">
+                    <li>Should multi-file bundles zip in browser or download sequentially?</li>
+                  </ul>
+                </div>
+                <div>
+                  <span class="font-label text-label text-ink">Next steps</span>
+                  <ul class="list-disc pl-xl pt-xs flex flex-col gap-xs text-body-sm text-text-muted">
+                    <li>Verify presigned URL CORS headers on staging R2 bucket.</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <!-- Context Preview Section -->
+            <section id="context-preview" class="bg-surface border border-border-strong rounded-lg p-xl flex flex-col gap-lg">
+              <div class="flex flex-wrap items-center justify-between gap-md">
+                <div>
+                  <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Context preview for assistants</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Preview of the permission-filtered package NEURON would assemble if you ask an assistant about Baksho.</p>
+                </div>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-primary-soft text-primary font-label text-label tabular-nums">~640 tokens · 4 memories</span>
+              </div>
+
+              <div class="bg-canvas border border-border rounded-md p-lg flex flex-col gap-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label text-ink">Included context</span>
+                  <span class="font-caption text-caption text-text-muted">No retrieval has occurred yet</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-text">
+                  • Project: Baksho (React + TypeScript, Hono API, PostgreSQL + Drizzle, R2 storage)<br>
+                  • Security model: 4 MB chunked AES-GCM browser encryption; key stays in URL fragment<br>
+                  • Constraint: 2 GB file cap; explicit SQL migrations preferred<br>
+                  • Open task: Verify presigned URL CORS headers on staging R2 bucket
+                </p>
+                <span class="font-caption text-caption text-text-subtle">Why relevant: Matches active project scope and coding preferences without exposing personal/study memories.</span>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right 4 cols: Timeline & Related Memories -->
+          <div class="lg:col-span-4 flex flex-col gap-xl">
+            <section class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
+              <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Project timeline</h2>
+              <ol class="flex flex-col gap-md border-l border-border pl-lg">
+                <li class="flex flex-col gap-xs">
+                  <span class="font-caption text-caption text-text-muted tabular-nums">Today · 2h ago</span>
+                  <p class="font-body-sm text-body-sm text-ink">Added Drizzle explicit migration preference</p>
+                  <span class="font-caption text-caption text-text-subtle">From Cursor</span>
+                </li>
+                <li class="flex flex-col gap-xs">
+                  <span class="font-caption text-caption text-text-muted tabular-nums">Nov 24, 2026</span>
+                  <p class="font-body-sm text-body-sm text-ink">Finalized 4 MB chunked AES-GCM flow</p>
+                  <span class="font-caption text-caption text-text-subtle">From Claude Desktop</span>
+                </li>
+                <li class="flex flex-col gap-xs">
+                  <span class="font-caption text-caption text-text-muted tabular-nums">Nov 18, 2026</span>
+                  <p class="font-body-sm text-body-sm text-ink">Created Baksho project dossier</p>
+                  <span class="font-caption text-caption text-text-subtle">Added manually</span>
+                </li>
+              </ol>
+            </section>
+
+            <section class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Related memories</h2>
+                <a href="../memory-library/MemoryLibrary.html" class="font-label text-label text-primary hover:underline">View all</a>
+              </div>
+              <div class="flex flex-col gap-sm">
+                <a href="../memory-library/MemoryLibrary.html" class="border border-border rounded-md p-md hover:bg-surface-soft/50">
+                  <p class="font-label text-label text-ink">Prefers TypeScript for web apps</p>
+                  <span class="font-caption text-caption text-text-muted">Preferences · Active</span>
+                </a>
+                <a href="../memory-library/MemoryLibrary.html" class="border border-border rounded-md p-md hover:bg-surface-soft/50">
+                  <p class="font-label text-label text-ink">Chunked browser encryption</p>
+                  <span class="font-caption text-caption text-text-muted">Projects · Active</span>
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleAllSections(openState) {
+      document.querySelectorAll('.dossier-section').forEach((d) => {
+        d.open = openState;
+      });
+    }
+  </script>
+
+
+</body></html>

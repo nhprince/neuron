@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guided Setup — NEURON</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#17202A',
+        'text': '#202A35',
+        'text-muted': '#556070',
+        'text-subtle': '#667085',
+        'canvas': '#F6F7F9',
+        'surface': '#FFFFFF',
+        'surface-soft': '#F0F2F5',
+        'border': '#E4E7EC',
+        'border-strong': '#D0D5DD',
+        'primary': '#405BD8',
+        'primary-hover': '#334CC0',
+        'primary-soft': '#EEF1FF',
+        'primary-contrast': '#FFFFFF',
+        'success': '#126E4B',
+        'success-soft': '#EAF7F0',
+        'warning': '#8F530B',
+        'warning-soft': '#FFF5E5',
+        'danger': '#C13B42',
+        'danger-soft': '#FFF0F0',
+        'info': '#3566A8',
+        'info-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '40px',
+        '5xl': '48px',
+        '6xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['36px', { lineHeight: '1.12', letterSpacing: '-0.035em', fontWeight: '650' }],
+        'display-mobile': ['28px', { lineHeight: '1.18', letterSpacing: '-0.025em', fontWeight: '650' }],
+        'heading-lg': ['24px', { lineHeight: '1.25', letterSpacing: '-0.025em', fontWeight: '650' }],
+        'heading-md': ['18px', { lineHeight: '1.35', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body': ['14px', { lineHeight: '1.55', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label': ['12px', { lineHeight: '1.4', fontWeight: '550' }],
+        'caption': ['12px', { lineHeight: '1.45', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-text font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Setup Header -->
+    <header class="w-full border-b border-border bg-surface">
+      <div class="max-w-[960px] mx-auto px-2xl py-lg flex items-center justify-between">
+        <a href="../welcome/Welcome.html" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="w-2xl h-2xl rounded-sm bg-primary text-primary-contrast inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
+          </span>
+          <span data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">NEURON</span>
+        </a>
+        <a href="../overview-empty/OverviewEmpty.html" data-design-text-token="label" class="font-label text-label text-text-muted hover:text-ink px-md py-sm rounded-md hover:bg-surface-soft transition-colors duration-state-change">
+          Finish setup later
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Setup Container -->
+    <main class="flex-1 w-full max-w-[760px] mx-auto px-2xl py-3xl flex flex-col gap-2xl">
+      <!-- Progress Stepper -->
+      <nav aria-label="Setup progress" class="grid grid-cols-4 gap-sm">
+        <button type="button" onclick="goToStep(1)" id="step-tab-1" class="text-left flex flex-col gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm p-xs">
+          <span id="step-bar-1" class="h-xs w-full rounded-pill bg-primary"></span>
+          <span data-design-text-token="label" class="font-label text-label text-ink">1. Private space</span>
+        </button>
+        <button type="button" onclick="goToStep(2)" id="step-tab-2" class="text-left flex flex-col gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm p-xs">
+          <span id="step-bar-2" class="h-xs w-full rounded-pill bg-border"></span>
+          <span data-design-text-token="label" class="font-label text-label text-text-muted">2. Connect assistant</span>
+        </button>
+        <button type="button" onclick="goToStep(3)" id="step-tab-3" class="text-left flex flex-col gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm p-xs">
+          <span id="step-bar-3" class="h-xs w-full rounded-pill bg-border"></span>
+          <span data-design-text-token="label" class="font-label text-label text-text-muted">3. Privacy defaults</span>
+        </button>
+        <button type="button" onclick="goToStep(4)" id="step-tab-4" class="text-left flex flex-col gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm p-xs">
+          <span id="step-bar-4" class="h-xs w-full rounded-pill bg-border"></span>
+          <span data-design-text-token="label" class="font-label text-label text-text-muted">4. Ready</span>
+        </button>
+      </nav>
+
+      <!-- Step 1: Create your private space -->
+      <section id="step-panel-1" class="bg-surface border border-border rounded-lg p-3xl flex flex-col gap-2xl">
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label" class="font-label text-label text-primary">Step 1 of 4</span>
+          <h1 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Create your private memory space</h1>
+          <p data-design-text-token="body" class="font-body text-body text-text-muted max-w-prose">
+            Your vault is where NEURON stores and organizes your preferences, projects, and decisions. Information is encrypted on your device before syncing across devices.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-lg">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+            <span data-design-text-token="label" class="font-label text-label text-ink">Vault name</span>
+            <input type="text" value="Personal Memory Vault" class="h-[44px] px-md rounded-md bg-surface text-text border border-border-strong font-body text-body focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">You can rename your vault anytime in Privacy &amp; Ownership.</span>
+          </label>
+
+          <div class="bg-surface-soft border border-border rounded-md p-lg flex items-start gap-md">
+            <span class="material-symbols-outlined text-[20px] text-info shrink-0 mt-xs" aria-hidden="true">info</span>
+            <div class="flex flex-col gap-xs">
+              <p data-design-text-token="label" class="font-label text-label text-ink">About recovery</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">
+                Because your vault is encrypted on your trusted device, losing your recovery key means stored memories cannot be recovered. You can set up a recovery key right after onboarding.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-md border-t border-border">
+          <a href="../welcome/Welcome.html" class="inline-flex items-center justify-center h-[40px] px-md rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+            <span data-design-text-token="label">Back to welcome</span>
+          </a>
+          <button type="button" onclick="goToStep(2)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm h-[40px] px-xl rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label">Create private space</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 2: Connect an AI assistant -->
+      <section id="step-panel-2" class="hidden bg-surface border border-border rounded-lg p-3xl flex flex-col gap-2xl">
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label" class="font-label text-label text-primary">Step 2 of 4</span>
+          <h1 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Connect an AI assistant</h1>
+          <p data-design-text-token="body" class="font-body text-body text-text-muted max-w-prose">
+            Each assistant supports different capabilities. Connect one now, or skip and connect tools later from Connections.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-md">
+          <!-- Claude Desktop -->
+          <div class="border border-border rounded-md p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+            <div class="flex items-start gap-md">
+              <span class="w-4xl h-4xl rounded-md bg-surface-soft border border-border inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-ink" aria-hidden="true">chat_bubble_outline</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Claude Desktop</span>
+                  <span id="claude-status" data-design-text-token="label" class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-surface-soft text-text-muted font-label text-label">Not connected</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Supports importing history, explicit capture, and context retrieval.</p>
+                <div class="flex flex-wrap gap-sm pt-xs">
+                  <span data-design-text-token="caption" class="font-caption text-caption px-sm py-xs rounded-sm bg-canvas border border-border text-text">Import: Supported</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption px-sm py-xs rounded-sm bg-canvas border border-border text-text">Capture: Explicit action</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption px-sm py-xs rounded-sm bg-canvas border border-border text-text">Retrieve: Supported</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" id="claude-btn" onclick="toggleConnect(&#39;claude&#39;)" class="shrink-0 inline-flex items-center justify-center h-[40px] px-lg rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+              <span data-design-text-token="label">Connect Claude</span>
+            </button>
+          </div>
+
+          <!-- Cursor -->
+          <div class="border border-border rounded-md p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+            <div class="flex items-start gap-md">
+              <span class="w-4xl h-4xl rounded-md bg-surface-soft border border-border inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-ink" aria-hidden="true">code</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Cursor</span>
+                  <span id="cursor-status" data-design-text-token="label" class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-surface-soft text-text-muted font-label text-label">Not connected</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Captures project decisions and retrieves architecture context in your workspace.</p>
+                <div class="flex flex-wrap gap-sm pt-xs">
+                  <span data-design-text-token="caption" class="font-caption text-caption px-sm py-xs rounded-sm bg-canvas border border-border text-text-muted">Import: Not supported</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption px-sm py-xs rounded-sm bg-canvas border border-border text-text">Capture: Supported</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption px-sm py-xs rounded-sm bg-canvas border border-border text-text">Retrieve: Supported</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" id="cursor-btn" onclick="toggleConnect(&#39;cursor&#39;)" class="shrink-0 inline-flex items-center justify-center h-[40px] px-lg rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+              <span data-design-text-token="label">Connect Cursor</span>
+            </button>
+          </div>
+
+          <!-- ChatGPT -->
+          <div class="border border-border rounded-md p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+            <div class="flex items-start gap-md">
+              <span class="w-4xl h-4xl rounded-md bg-surface-soft border border-border inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-ink" aria-hidden="true">forum</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span data-design-text-token="body" class="font-heading text-body font-semibold text-ink">ChatGPT</span>
+                  <span data-design-text-token="label" class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-warning-soft text-warning font-label text-label">Limited support</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Supports importing exported archive files. Automatic background retrieval is not available.</p>
+                <div class="flex flex-wrap gap-sm pt-xs">
+                  <span data-design-text-token="caption" class="font-caption text-caption px-sm py-xs rounded-sm bg-canvas border border-border text-text">Import: Archive file</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption px-sm py-xs rounded-sm bg-canvas border border-border text-text-muted">Retrieve: Manual copy</span>
+                </div>
+              </div>
+            </div>
+            <a href="../connections/Connections.html" class="shrink-0 inline-flex items-center justify-center h-[40px] px-lg rounded-md bg-surface text-text-muted border border-border hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+              <span data-design-text-token="label">Import archive</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-md border-t border-border">
+          <button type="button" onclick="goToStep(1)" class="inline-flex items-center justify-center h-[40px] px-md rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+            <span data-design-text-token="label">Back</span>
+          </button>
+          <div class="flex items-center gap-sm">
+            <button type="button" onclick="goToStep(3)" class="inline-flex items-center justify-center h-[40px] px-md rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+              <span data-design-text-token="label">Skip for now</span>
+            </button>
+            <button type="button" onclick="goToStep(3)" class="inline-flex items-center justify-center gap-sm h-[40px] px-xl rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label transition-colors duration-state-change">
+              <span data-design-text-token="label">Set privacy defaults</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: Choose privacy defaults -->
+      <section id="step-panel-3" class="hidden bg-surface border border-border rounded-lg p-3xl flex flex-col gap-2xl">
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label" class="font-label text-label text-primary">Step 3 of 4</span>
+          <h1 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Choose your privacy defaults</h1>
+          <p data-design-text-token="body" class="font-body text-body text-text-muted max-w-prose">
+            Decide how NEURON handles new information. Ordinary preferences can save automatically, while uncertain or sensitive details wait for your approval.
+          </p>
+        </div>
+
+        <div class="flex flex-col divide-y divide-border border border-border rounded-md">
+          <label class="p-lg flex items-start justify-between gap-lg cursor-pointer hover:bg-surface-soft/40">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Save ordinary preferences automatically</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Low-risk facts like coding language or formatting style become active without interrupting you.</span>
+            </div>
+            <input type="checkbox" checked class="mt-xs w-xl h-xl rounded-xs border-border-strong text-primary focus:ring-primary">
+          </label>
+
+          <label class="p-lg flex items-start justify-between gap-lg cursor-pointer hover:bg-surface-soft/40">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Ask before saving uncertain information</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">If NEURON detects conflicting project details or low-confidence facts, hold them in your review queue.</span>
+            </div>
+            <input type="checkbox" checked class="mt-xs w-xl h-xl rounded-xs border-border-strong text-primary focus:ring-primary">
+          </label>
+
+          <label class="p-lg flex items-start justify-between gap-lg cursor-pointer hover:bg-surface-soft/40">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Require explicit permission for sensitive details</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Health, financial, or personal identity details are never shared with an assistant unless you approve.</span>
+            </div>
+            <input type="checkbox" checked class="mt-xs w-xl h-xl rounded-xs border-border-strong text-primary focus:ring-primary">
+          </label>
+
+          <label class="p-lg flex items-start justify-between gap-lg cursor-pointer hover:bg-surface-soft/40">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Show weekly review digest</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Highlight proposed memories on your Overview screen so nothing is stored silently.</span>
+            </div>
+            <input type="checkbox" checked class="mt-xs w-xl h-xl rounded-xs border-border-strong text-primary focus:ring-primary">
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between pt-md border-t border-border">
+          <button type="button" onclick="goToStep(2)" class="inline-flex items-center justify-center h-[40px] px-md rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+            <span data-design-text-token="label">Back</span>
+          </button>
+          <button type="button" onclick="goToStep(4)" class="inline-flex items-center justify-center gap-sm h-[40px] px-xl rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label transition-colors duration-state-change">
+            <span data-design-text-token="label">Save privacy defaults</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 4: Setup complete -->
+      <section id="step-panel-4" class="hidden bg-surface border border-border rounded-lg p-3xl flex flex-col gap-2xl">
+        <div class="flex items-start gap-lg">
+          <span class="w-5xl h-5xl rounded-lg bg-success-soft text-success inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">check_circle</span>
+          </span>
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label" class="font-label text-label text-success">Setup complete</span>
+            <h1 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Your memory vault is ready</h1>
+            <p data-design-text-token="body" class="font-body text-body text-text-muted max-w-prose">
+              Your private space is active with risk-based review enabled. You can add your first memory, connect more assistants, or configure a recovery key anytime.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+          <div class="bg-canvas border border-border rounded-md p-lg flex flex-col gap-xs">
+            <span data-design-text-token="label" class="font-label text-label text-ink">Vault status</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">Active &amp; encrypted</span>
+          </div>
+          <div class="bg-canvas border border-border rounded-md p-lg flex flex-col gap-xs">
+            <span data-design-text-token="label" class="font-label text-label text-ink">Assistants</span>
+            <span id="summary-assistants" data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Ready to connect</span>
+          </div>
+          <div class="bg-canvas border border-border rounded-md p-lg flex flex-col gap-xs">
+            <span data-design-text-token="label" class="font-label text-label text-ink">Privacy mode</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Approval for sensitive items</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-md pt-md border-t border-border">
+          <a href="../overview-empty/OverviewEmpty.html" class="inline-flex items-center justify-center h-[40px] px-lg rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+            <span data-design-text-token="label">Open empty vault</span>
+          </a>
+          <a href="../overview-populated/OverviewPopulated.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm h-[40px] px-xl rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label transition-colors duration-state-change">
+            <span data-design-text-token="label">Go to Overview</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const connected = { claude: false, cursor: false };
+
+    function goToStep(step) {
+      for (let i = 1; i <= 4; i++) {
+        const panel = document.getElementById('step-panel-' + i);
+        const bar = document.getElementById('step-bar-' + i);
+        const tab = document.getElementById('step-tab-' + i).querySelector('span:last-child');
+        if (i === step) {
+          panel.classList.remove('hidden');
+          bar.classList.remove('bg-border');
+          bar.classList.add('bg-primary');
+          tab.classList.remove('text-text-muted');
+          tab.classList.add('text-ink');
+        } else {
+          panel.classList.add('hidden');
+          bar.classList.remove('bg-primary');
+          bar.classList.add(i < step ? 'bg-primary' : 'bg-border');
+          tab.classList.remove('text-ink');
+          tab.classList.add('text-text-muted');
+        }
+      }
+      const count = Object.values(connected).filter(Boolean).length;
+      const summary = document.getElementById('summary-assistants');
+      if (summary) {
+        summary.textContent = count > 0 ? count + ' connected' : 'None connected yet';
+      }
+    }
+
+    function toggleConnect(key) {
+      connected[key] = !connected[key];
+      const badge = document.getElementById(key + '-status');
+      const btn = document.getElementById(key + '-btn');
+      if (connected[key]) {
+        badge.textContent = 'Connected';
+        badge.className = 'inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-soft text-success font-label text-label';
+        btn.querySelector('span').textContent = 'Disconnect';
+      } else {
+        badge.textContent = 'Not connected';
+        badge.className = 'inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-surface-soft text-text-muted font-label text-label';
+        btn.querySelector('span').textContent = key === 'claude' ? 'Connect Claude' : 'Connect Cursor';
+      }
+    }
+  </script>
+
+
+</body></html>

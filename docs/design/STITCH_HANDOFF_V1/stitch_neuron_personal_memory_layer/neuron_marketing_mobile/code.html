@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEURON — One memory. Every intelligence. (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#17202A',
+        'text': '#202A35',
+        'text-muted': '#556070',
+        'text-subtle': '#667085',
+        'canvas': '#F6F7F9',
+        'surface': '#FFFFFF',
+        'surface-soft': '#F0F2F5',
+        'border': '#E4E7EC',
+        'border-strong': '#D0D5DD',
+        'primary': '#405BD8',
+        'primary-hover': '#334CC0',
+        'primary-soft': '#EEF1FF',
+        'primary-contrast': '#FFFFFF',
+        'success': '#126E4B',
+        'success-soft': '#EAF7F0',
+        'warning': '#8F530B',
+        'warning-soft': '#FFF5E5',
+        'danger': '#C13B42',
+        'danger-soft': '#FFF0F0',
+        'info': '#3566A8',
+        'info-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '40px',
+        '5xl': '48px',
+        '6xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['36px', { lineHeight: '1.12', letterSpacing: '-0.035em', fontWeight: '650' }],
+        'display-mobile': ['28px', { lineHeight: '1.18', letterSpacing: '-0.025em', fontWeight: '650' }],
+        'heading-lg': ['24px', { lineHeight: '1.25', letterSpacing: '-0.025em', fontWeight: '650' }],
+        'heading-md': ['18px', { lineHeight: '1.35', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body': ['14px', { lineHeight: '1.55', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label': ['12px', { lineHeight: '1.4', fontWeight: '550' }],
+        'caption': ['12px', { lineHeight: '1.45', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .hero-glow { background: radial-gradient(80% 50% at 50% 30%, rgba(64, 91, 216, 0.24) 0%, rgba(23, 32, 42, 0) 100%); }
+  </style>
+</head>
+<body class="bg-ink text-text font-body antialiased">
+  <!-- 01. Mobile Cinematic Hero -->
+  <section class="min-h-[884px] bg-ink text-primary-contrast flex flex-col justify-between hero-glow px-lg pb-3xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="h-[60px] flex items-center justify-between">
+      <a href="#top" class="inline-flex items-center gap-sm">
+        <span class="w-2xl h-2xl rounded-sm bg-primary text-primary-contrast inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
+        </span>
+        <span class="font-heading text-heading-md text-primary-contrast">NEURON</span>
+      </a>
+      <a href="../overview-mobile/OverviewMobile.html" class="h-[36px] px-md rounded-md bg-primary text-primary-contrast inline-flex items-center font-label text-caption">Get started</a>
+    </header>
+
+    <div class="flex flex-col gap-lg py-xl">
+      <p class="font-label text-caption tracking-widest uppercase text-primary-soft">One memory. Every intelligence.</p>
+      <h1 class="font-display text-display-mobile text-primary-contrast text-balance">You shouldn&#39;t have to start from zero.</h1>
+      <p class="font-body text-body text-surface-soft/80">
+        Your knowledge, preferences, and projects deserve to travel with you. NEURON brings your memory together, ready for the AI tools you choose.
+      </p>
+      <div class="flex flex-col gap-sm pt-xs">
+        <a href="#m-transform" class="h-[44px] rounded-md bg-primary text-primary-contrast inline-flex items-center justify-center font-label text-label">Discover NEURON</a>
+        <a href="#m-how" class="h-[44px] rounded-md bg-surface/10 text-primary-contrast border border-surface/20 inline-flex items-center justify-center font-label text-label">See how it works ↓</a>
+      </div>
+    </div>
+
+    <!-- Compact Mobile Fragment Preview -->
+    <div class="grid grid-cols-2 gap-sm">
+      <div class="bg-surface/10 border border-surface/15 rounded-md p-md">
+        <span class="font-caption text-caption text-primary-soft">Preference</span>
+        <p class="font-caption text-caption text-primary-contrast pt-xs">Strict TypeScript</p>
+      </div>
+      <div class="bg-surface/10 border border-surface/15 rounded-md p-md">
+        <span class="font-caption text-caption text-primary-soft">Project</span>
+        <p class="font-caption text-caption text-primary-contrast pt-xs">Baksho encryption</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. The Problem -->
+  <section class="bg-canvas px-lg py-4xl border-b border-border flex flex-col gap-lg">
+    <span class="font-label text-label text-primary">The problem</span>
+    <h2 class="font-display text-display-mobile text-ink">Every AI conversation starts with a blank slate.</h2>
+    <p class="font-body-sm text-body-sm text-text-muted">Your preferences, decisions, and constraints stay trapped in separate chats.</p>
+    <div class="flex flex-col gap-sm">
+      <div class="bg-surface border border-border rounded-md p-lg"><span class="font-caption text-caption text-danger">Disconnected</span><p class="font-label text-label text-ink pt-xs">TypeScript preference left in old chat</p></div>
+      <div class="bg-surface border border-border rounded-md p-lg"><span class="font-caption text-caption text-danger">Isolated</span><p class="font-label text-label text-ink pt-xs">Baksho 2 GB limit repeated across tools</p></div>
+    </div>
+  </section>
+
+  <!-- 03. The Transformation -->
+  <section id="m-transform" class="bg-surface px-lg py-4xl border-b border-border flex flex-col gap-lg">
+    <span class="font-label text-label text-primary">The transformation</span>
+    <h2 class="font-display text-display-mobile text-ink">What if your knowledge could travel with you?</h2>
+    <div class="bg-canvas border border-border rounded-lg p-lg flex flex-col gap-md">
+      <span class="px-sm py-xs rounded-pill bg-success-soft text-success font-label text-caption w-fit">One memory. Every intelligence.</span>
+      <p class="font-body-sm text-body-sm text-ink">Preferences, projects, and decisions organized in one vault you own.</p>
+    </div>
+  </section>
+
+  <!-- 04. How It Works (Touch Stepper) -->
+  <section id="m-how" class="bg-canvas px-lg py-4xl border-b border-border flex flex-col gap-lg">
+    <span class="font-label text-label text-primary">How NEURON works</span>
+    <h2 class="font-heading text-heading-lg text-ink">Capture. Organize. Retrieve.</h2>
+    <div class="flex flex-col gap-sm">
+      <div class="bg-surface border border-border rounded-md p-lg"><span class="font-label text-label text-primary">01 · Capture</span><p class="font-body-sm text-body-sm text-text-muted pt-xs">Bring context from supported sources into your vault.</p></div>
+      <div class="bg-surface border border-border rounded-md p-lg"><span class="font-label text-label text-primary">02 · Organize</span><p class="font-body-sm text-body-sm text-text-muted pt-xs">Structure projects, preferences, and decisions.</p></div>
+      <div class="bg-surface border border-border rounded-md p-lg"><span class="font-label text-label text-primary">03 · Retrieve</span><p class="font-body-sm text-body-sm text-text-muted pt-xs">Share only relevant context with authorized tools.</p></div>
+    </div>
+  </section>
+
+  <!-- 05–07. Portability, Projects & Privacy -->
+  <section class="bg-surface px-lg py-4xl border-b border-border flex flex-col gap-xl">
+    <div class="flex flex-col gap-sm">
+      <span class="font-label text-label text-primary">Portability &amp; Privacy</span>
+      <h2 class="font-heading text-heading-lg text-ink">Your memory belongs to you.</h2>
+      <p class="font-body-sm text-body-sm text-text-muted">Encrypted storage protects information at rest. When you explicitly send context to an AI provider, that provider receives what is needed to respond.</p>
+    </div>
+    <a href="../project-dossier-mobile/ProjectDossierMobile.html" class="bg-canvas border border-border rounded-md p-lg flex items-center justify-between">
+      <div><p class="font-label text-label text-ink">Baksho Project Dossier</p><p class="font-caption text-caption text-text-muted">Explore 10 structured layers</p></div>
+      <span class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true">chevron_right</span>
+    </a>
+  </section>
+
+  <!-- 08–10. Closing CTA & Footer -->
+  <section class="bg-ink text-primary-contrast px-lg py-4xl flex flex-col gap-lg text-center items-center">
+    <h2 class="font-display text-display-mobile text-primary-contrast">Stop starting over.</h2>
+    <p class="font-body-sm text-body-sm text-surface-soft/80">Give your knowledge a home that moves with you.</p>
+    <a href="../overview-mobile/OverviewMobile.html" class="w-full h-[44px] rounded-md bg-primary text-primary-contrast inline-flex items-center justify-center font-label text-label">Get started with NEURON</a>
+    <p class="font-caption text-caption text-surface-soft/50 pt-lg">NEURON · One memory. Every intelligence.</p>
+  </section>
+
+
+</body></html>

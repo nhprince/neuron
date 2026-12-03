@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview (Empty State) — NEURON</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#17202A',
+        'text': '#202A35',
+        'text-muted': '#556070',
+        'text-subtle': '#667085',
+        'canvas': '#F6F7F9',
+        'surface': '#FFFFFF',
+        'surface-soft': '#F0F2F5',
+        'border': '#E4E7EC',
+        'border-strong': '#D0D5DD',
+        'primary': '#405BD8',
+        'primary-hover': '#334CC0',
+        'primary-soft': '#EEF1FF',
+        'primary-contrast': '#FFFFFF',
+        'success': '#126E4B',
+        'success-soft': '#EAF7F0',
+        'warning': '#8F530B',
+        'warning-soft': '#FFF5E5',
+        'danger': '#C13B42',
+        'danger-soft': '#FFF0F0',
+        'info': '#3566A8',
+        'info-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '40px',
+        '5xl': '48px',
+        '6xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['36px', { lineHeight: '1.12', letterSpacing: '-0.035em', fontWeight: '650' }],
+        'display-mobile': ['28px', { lineHeight: '1.18', letterSpacing: '-0.025em', fontWeight: '650' }],
+        'heading-lg': ['24px', { lineHeight: '1.25', letterSpacing: '-0.025em', fontWeight: '650' }],
+        'heading-md': ['18px', { lineHeight: '1.35', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body': ['14px', { lineHeight: '1.55', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label': ['12px', { lineHeight: '1.4', fontWeight: '550' }],
+        'caption': ['12px', { lineHeight: '1.45', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-text font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar (248px) -->
+    <aside class="w-[248px] shrink-0 bg-surface border-r border-border min-h-[1024px] flex flex-col justify-between p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <div class="px-sm py-xs flex items-center justify-between">
+          <a href="../overview-empty/OverviewEmpty.html" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <span class="w-2xl h-2xl rounded-sm bg-primary text-primary-contrast inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
+            </span>
+            <span data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">NEURON</span>
+          </a>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-xs">
+          <a href="../overview-empty/OverviewEmpty.html" aria-current="page" class="flex items-center gap-md px-md h-[40px] rounded-md bg-primary-soft text-primary font-label text-label">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label">Overview</span>
+          </a>
+          <a href="../memory-library/MemoryLibrary.html" class="flex items-center gap-md px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label">Memory</span>
+          </a>
+          <a href="../connections/Connections.html" class="flex items-center gap-md px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+            <span data-design-text-token="label">Connections</span>
+          </a>
+          <a href="../privacy-ownership/PrivacyOwnership.html" class="flex items-center gap-md px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+            <span data-design-text-token="label">Privacy</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-lg border-t border-border flex flex-col gap-xs">
+        <a href="../overview-populated/OverviewPopulated.html" class="w-full flex items-center justify-between p-sm rounded-md hover:bg-surface-soft text-left">
+          <div class="flex items-center gap-sm">
+            <span class="w-3xl h-3xl rounded-pill bg-primary-soft text-primary font-label text-label inline-flex items-center justify-center">ML</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-ink">Maya Lin</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Switch to populated</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Empty-State Content -->
+    <main class="flex-1 min-w-0">
+      <div class="max-w-[920px] mx-auto px-3xl py-4xl flex flex-col gap-3xl">
+        <!-- Hero Empty Card -->
+        <section class="bg-surface border border-border rounded-xl p-3xl flex flex-col gap-xl">
+          <div class="flex flex-col gap-sm max-w-prose">
+            <span data-design-text-token="label" class="inline-flex items-center gap-xs w-fit px-sm py-xs rounded-pill bg-success-soft text-success font-label text-label">Vault active &amp; encrypted</span>
+            <h1 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Your memory starts here.</h1>
+            <p data-design-text-token="body" class="font-body text-body text-text-muted">
+              Connect an assistant or add your first memory to begin building your personal knowledge space.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-md">
+            <a href="../connections/Connections.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm h-[40px] px-xl rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+              <span data-design-text-token="label">Connect an assistant</span>
+            </a>
+            <button type="button" onclick="openAddMemoryModal()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm h-[40px] px-xl rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label">Add a memory</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Three simple steps explaining how NEURON works -->
+        <section aria-label="How NEURON works" class="flex flex-col gap-lg">
+          <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">How NEURON works</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+            <div class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-sm">
+              <span class="w-3xl h-3xl rounded-sm bg-primary-soft text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cable</span>
+              </span>
+              <h3 data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Connect a supported source</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Link tools like Claude Desktop or Cursor, or import an archive from ChatGPT.</p>
+            </div>
+            <div class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-sm">
+              <span class="w-3xl h-3xl rounded-sm bg-primary-soft text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_managed</span>
+              </span>
+              <h3 data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Build your personal memory</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">NEURON organizes preferences, facts, and project decisions with clear source labels.</p>
+            </div>
+            <div class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-sm">
+              <span class="w-3xl h-3xl rounded-sm bg-primary-soft text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search_check</span>
+              </span>
+              <h3 data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Retrieve relevant context</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Authorized assistants receive only the context relevant to your current question.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quiet privacy reminder -->
+        <section class="bg-surface-soft border border-border rounded-lg p-xl flex flex-wrap items-center justify-between gap-md">
+          <div class="flex items-start gap-md">
+            <span class="material-symbols-outlined text-[20px] text-text-muted mt-xs" aria-hidden="true">shield</span>
+            <div>
+              <p data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Recovery key not configured yet</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Set up a recovery key in Privacy &amp; Ownership so you never lose access to your vault.</p>
+            </div>
+          </div>
+          <a href="../privacy-ownership/PrivacyOwnership.html" class="inline-flex items-center justify-center h-[36px] px-md rounded-md bg-surface text-text border border-border-strong hover:bg-canvas font-label text-label transition-colors duration-state-change">
+            <span data-design-text-token="label">Review privacy</span>
+          </a>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add First Memory Modal -->
+  <div id="add-memory-modal" class="hidden fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-lg" role="dialog" aria-modal="true" aria-labelledby="add-memory-title">
+    <div class="bg-surface border border-border rounded-xl max-w-lg w-full p-2xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between">
+        <h2 id="add-memory-title" data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Add your first memory</h2>
+        <button type="button" onclick="closeAddMemoryModal()" aria-label="Close dialog" class="w-3xl h-3xl rounded-md inline-flex items-center justify-center text-text-muted hover:bg-surface-soft">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-ink">Category</span>
+          <select class="h-[44px] px-md rounded-md bg-surface text-text border border-border-strong font-body text-body">
+            <option>Preferences</option>
+            <option>Personal information</option>
+            <option>Projects</option>
+            <option>Decisions</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-ink">What should NEURON remember?</span>
+          <textarea rows="3" placeholder="e.g., Prefer TypeScript and concise practical examples." class="p-md rounded-md bg-surface text-text border border-border-strong font-body text-body"></textarea>
+        </label>
+      </div>
+      <div class="flex items-center justify-end gap-sm pt-sm border-t border-border">
+        <button type="button" onclick="closeAddMemoryModal()" class="h-[40px] px-lg rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label">Cancel</button>
+        <a href="../overview-populated/OverviewPopulated.html" class="inline-flex items-center justify-center h-[40px] px-lg rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label">Save memory</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openAddMemoryModal() {
+      document.getElementById('add-memory-modal').classList.remove('hidden');
+    }
+    function closeAddMemoryModal() {
+      document.getElementById('add-memory-modal').classList.add('hidden');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Library — NEURON</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#17202A',
+        'text': '#202A35',
+        'text-muted': '#556070',
+        'text-subtle': '#667085',
+        'canvas': '#F6F7F9',
+        'surface': '#FFFFFF',
+        'surface-soft': '#F0F2F5',
+        'border': '#E4E7EC',
+        'border-strong': '#D0D5DD',
+        'primary': '#405BD8',
+        'primary-hover': '#334CC0',
+        'primary-soft': '#EEF1FF',
+        'primary-contrast': '#FFFFFF',
+        'success': '#126E4B',
+        'success-soft': '#EAF7F0',
+        'warning': '#8F530B',
+        'warning-soft': '#FFF5E5',
+        'danger': '#C13B42',
+        'danger-soft': '#FFF0F0',
+        'info': '#3566A8',
+        'info-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '40px',
+        '5xl': '48px',
+        '6xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['36px', { lineHeight: '1.12', letterSpacing: '-0.035em', fontWeight: '650' }],
+        'display-mobile': ['28px', { lineHeight: '1.18', letterSpacing: '-0.025em', fontWeight: '650' }],
+        'heading-lg': ['24px', { lineHeight: '1.25', letterSpacing: '-0.025em', fontWeight: '650' }],
+        'heading-md': ['18px', { lineHeight: '1.35', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body': ['14px', { lineHeight: '1.55', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label': ['12px', { lineHeight: '1.4', fontWeight: '550' }],
+        'caption': ['12px', { lineHeight: '1.45', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-text font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar (248px) -->
+    <aside class="w-[248px] shrink-0 bg-surface border-r border-border min-h-[1024px] flex flex-col justify-between p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <div class="px-sm py-xs flex items-center justify-between">
+          <a href="../overview-populated/OverviewPopulated.html" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <span class="w-2xl h-2xl rounded-sm bg-primary text-primary-contrast inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
+            </span>
+            <span data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">NEURON</span>
+          </a>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-xs">
+          <a href="../overview-populated/OverviewPopulated.html" class="flex items-center gap-md px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label">Overview</span>
+          </a>
+          <a href="../memory-library/MemoryLibrary.html" aria-current="page" class="flex items-center justify-between px-md h-[40px] rounded-md bg-primary-soft text-primary font-label text-label">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label">Memory</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-xs rounded-pill bg-warning-soft text-warning font-label text-caption tabular-nums">2</span>
+          </a>
+          <a href="../connections/Connections.html" class="flex items-center gap-md px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+            <span data-design-text-token="label">Connections</span>
+          </a>
+          <a href="../privacy-ownership/PrivacyOwnership.html" class="flex items-center gap-md px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+            <span data-design-text-token="label">Privacy</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-lg border-t border-border flex flex-col gap-xs">
+        <a href="../privacy-ownership/PrivacyOwnership.html" class="w-full flex items-center justify-between p-sm rounded-md hover:bg-surface-soft text-left">
+          <div class="flex items-center gap-sm">
+            <span class="w-3xl h-3xl rounded-pill bg-primary-soft text-primary font-label text-label inline-flex items-center justify-center">ML</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-ink">Maya Lin</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Personal Vault</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true">settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 flex">
+      <div class="flex-1 min-w-0 max-w-[1040px] mx-auto px-3xl py-3xl flex flex-col gap-xl">
+        <!-- Header -->
+        <header class="flex flex-wrap items-start justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <h1 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Your Memory</h1>
+            <p data-design-text-token="body" class="font-body text-body text-text-muted">Everything NEURON remembers, organized in one place.</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <a href="../project-dossier/ProjectDossier.html" class="inline-flex items-center gap-sm h-[40px] px-lg rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true">folder_open</span>
+              <span data-design-text-token="label">Baksho Dossier</span>
+            </a>
+            <button type="button" onclick="alert(&#39;New memory form ready&#39;)" class="inline-flex items-center gap-sm h-[40px] px-lg rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label">Add memory</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Search & Filter Bar -->
+        <section aria-label="Search and filter memories" class="flex flex-wrap items-center gap-md relative">
+          <div class="flex-1 min-w-[260px] relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-text-muted absolute left-md pointer-events-none">search</span>
+            <input id="memory-search" type="search" oninput="filterMemories()" placeholder="Search your memories..." aria-label="Search your memories" class="w-full h-[44px] pl-4xl pr-md rounded-md bg-surface text-text border border-border-strong placeholder:text-text-subtle font-body text-body focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </div>
+
+          <!-- Category Quick Select -->
+          <select id="category-filter" onchange="filterMemories()" aria-label="Filter by category" class="h-[44px] px-md rounded-md bg-surface text-text border border-border-strong font-label text-label focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all">All categories</option>
+            <option value="Preferences">Preferences</option>
+            <option value="Personal information">Personal information</option>
+            <option value="Projects">Projects</option>
+            <option value="People">People</option>
+            <option value="Decisions">Decisions</option>
+            <option value="Skills and knowledge">Skills and knowledge</option>
+          </select>
+
+          <!-- Filter Popover Trigger -->
+          <button type="button" onclick="toggleFilterPopover()" class="inline-flex items-center gap-sm h-[44px] px-lg rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label">
+            <span class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true">tune</span>
+            <span data-design-text-token="label">Filters</span>
+          </button>
+
+          <!-- Filter Popover -->
+          <div id="filter-popover" class="hidden absolute right-0 top-12 z-30 w-[280px] bg-surface border border-border rounded-lg p-lg shadow-sm flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label" class="font-label text-label text-ink">Status</span>
+              <button type="button" onclick="resetFilters()" class="font-caption text-caption text-primary hover:underline">Reset</button>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label class="flex items-center gap-sm text-body-sm text-text cursor-pointer">
+                <input type="radio" name="statusFilter" value="all" checked onchange="filterMemories()" class="text-primary focus:ring-primary">
+                <span>All statuses</span>
+              </label>
+              <label class="flex items-center gap-sm text-body-sm text-text cursor-pointer">
+                <input type="radio" name="statusFilter" value="Active" onchange="filterMemories()" class="text-primary focus:ring-primary">
+                <span>Active</span>
+              </label>
+              <label class="flex items-center gap-sm text-body-sm text-text cursor-pointer">
+                <input type="radio" name="statusFilter" value="Proposed" onchange="filterMemories()" class="text-primary focus:ring-primary">
+                <span>Proposed (needs review)</span>
+              </label>
+              <label class="flex items-center gap-sm text-body-sm text-text cursor-pointer">
+                <input type="radio" name="statusFilter" value="Archived" onchange="filterMemories()" class="text-primary focus:ring-primary">
+                <span>Archived</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Memory List -->
+        <section aria-label="Stored memories" class="bg-surface border border-border rounded-lg divide-y divide-border" id="memory-list">
+          <!-- Row 1 -->
+          <article class="memory-row p-lg flex items-start justify-between gap-lg hover:bg-surface-soft/40 cursor-pointer transition-colors duration-state-change" data-category="Decisions" data-status="Proposed" onclick="openDetail(&#39;Prefers Drizzle ORM with explicit SQL migrations&#39;, &#39;Uses Drizzle ORM with explicit SQL migration files rather than automatic schema push in production environments.&#39;, &#39;Decisions&#39;, &#39;Proposed&#39;, &#39;Cursor (Baksho workspace)&#39;, &#39;Nov 30, 2026 · 14m ago&#39;, &#39;Medium confidence — inferred from recent code review&#39;, &#39;Baksho — File Sharing Platform&#39;)">
+            <div class="flex flex-col gap-xs min-w-0">
+              <div class="flex flex-wrap items-center gap-sm">
+                <h2 data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Prefers Drizzle ORM with explicit SQL migrations</h2>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-warning-soft text-warning font-label text-caption">Proposed</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Uses Drizzle ORM with explicit SQL migration files rather than automatic schema push in production.</p>
+              <div class="flex flex-wrap items-center gap-md text-caption text-text-subtle pt-xs">
+                <span>Decisions</span>
+                <span>·</span>
+                <span>From Cursor</span>
+                <span>·</span>
+                <span class="tabular-nums">Updated 14m ago</span>
+              </div>
+            </div>
+            <button type="button" onclick="event.stopPropagation(); openDetail(&#39;Prefers Drizzle ORM with explicit SQL migrations&#39;, &#39;Uses Drizzle ORM with explicit SQL migration files rather than automatic schema push in production environments.&#39;, &#39;Decisions&#39;, &#39;Proposed&#39;, &#39;Cursor (Baksho workspace)&#39;, &#39;Nov 30, 2026 · 14m ago&#39;, &#39;Medium confidence — inferred from recent code review&#39;, &#39;Baksho — File Sharing Platform&#39;)" aria-label="Inspect memory" class="shrink-0 w-3xl h-3xl rounded-md inline-flex items-center justify-center text-text-muted hover:text-ink hover:bg-surface-soft">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </article>
+
+          <!-- Row 2 -->
+          <article class="memory-row p-lg flex items-start justify-between gap-lg hover:bg-surface-soft/40 cursor-pointer transition-colors duration-state-change" data-category="Preferences" data-status="Active" onclick="openDetail(&#39;Prefers TypeScript for web application development&#39;, &#39;Uses strict TypeScript across React frontends and Hono APIs, avoiding untyped JavaScript when starting new modules.&#39;, &#39;Preferences&#39;, &#39;Active&#39;, &#39;Claude Desktop (Direct statement)&#39;, &#39;Nov 19, 2026 · 2h ago&#39;, &#39;Confirmed by you&#39;, &#39;NEURON, Baksho&#39;)">
+            <div class="flex flex-col gap-xs min-w-0">
+              <div class="flex flex-wrap items-center gap-sm">
+                <h2 data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Prefers TypeScript for web application development</h2>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-soft text-success font-label text-caption">Active</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Uses strict TypeScript across React frontends and Hono APIs, avoiding untyped JavaScript when starting new modules.</p>
+              <div class="flex flex-wrap items-center gap-md text-caption text-text-subtle pt-xs">
+                <span>Preferences</span>
+                <span>·</span>
+                <span>From Claude Desktop</span>
+                <span>·</span>
+                <span class="tabular-nums">Updated 2h ago</span>
+              </div>
+            </div>
+            <button type="button" aria-label="Inspect memory" class="shrink-0 w-3xl h-3xl rounded-md inline-flex items-center justify-center text-text-muted hover:text-ink hover:bg-surface-soft">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </article>
+
+          <!-- Row 3 -->
+          <article class="memory-row p-lg flex items-start justify-between gap-lg hover:bg-surface-soft/40 cursor-pointer transition-colors duration-state-change" data-category="Personal information" data-status="Proposed" onclick="openDetail(&#39;Studying for higher secondary examinations&#39;, &#39;Currently preparing for higher secondary examinations scheduled for March 2027, focusing on mathematics and physics.&#39;, &#39;Personal information&#39;, &#39;Proposed&#39;, &#39;Claude Desktop (Study conversation)&#39;, &#39;Dec 2, 2026 · 3h ago&#39;, &#39;Needs confirmation — inferred from study plan&#39;, &#39;None&#39;)">
+            <div class="flex flex-col gap-xs min-w-0">
+              <div class="flex flex-wrap items-center gap-sm">
+                <h2 data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Currently studying for higher secondary examinations</h2>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-warning-soft text-warning font-label text-caption">Proposed</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Preparing for higher secondary examinations in March 2027, focusing on mathematics and physics.</p>
+              <div class="flex flex-wrap items-center gap-md text-caption text-text-subtle pt-xs">
+                <span>Personal information</span>
+                <span>·</span>
+                <span>From Claude Desktop</span>
+                <span>·</span>
+                <span class="tabular-nums">Updated 3h ago</span>
+              </div>
+            </div>
+            <button type="button" aria-label="Inspect memory" class="shrink-0 w-3xl h-3xl rounded-md inline-flex items-center justify-center text-text-muted hover:text-ink hover:bg-surface-soft">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </article>
+
+          <!-- Row 4 -->
+          <article class="memory-row p-lg flex items-start justify-between gap-lg hover:bg-surface-soft/40 cursor-pointer transition-colors duration-state-change" data-category="Projects" data-status="Active" onclick="openDetail(&#39;Baksho uses chunked browser encryption before upload&#39;, &#39;Files are encrypted in 4 MB chunks using Web Crypto API (AES-GCM) in the browser prior to S3 presigned URL upload.&#39;, &#39;Projects&#39;, &#39;Active&#39;, &#39;Cursor (Baksho architecture)&#39;, &#39;Nov 24, 2026 · 4h ago&#39;, &#39;Confirmed by you&#39;, &#39;Baksho — File Sharing Platform&#39;)">
+            <div class="flex flex-col gap-xs min-w-0">
+              <div class="flex flex-wrap items-center gap-sm">
+                <h2 data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Baksho uses chunked browser encryption before upload</h2>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-soft text-success font-label text-caption">Active</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Files are encrypted in 4 MB chunks using Web Crypto API prior to S3 presigned upload.</p>
+              <div class="flex flex-wrap items-center gap-md text-caption text-text-subtle pt-xs">
+                <span>Projects</span>
+                <span>·</span>
+                <span>From Cursor</span>
+                <span>·</span>
+                <span class="tabular-nums">Updated 4h ago</span>
+              </div>
+            </div>
+            <button type="button" aria-label="Inspect memory" class="shrink-0 w-3xl h-3xl rounded-md inline-flex items-center justify-center text-text-muted hover:text-ink hover:bg-surface-soft">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </article>
+
+          <!-- Row 5 -->
+          <article class="memory-row p-lg flex items-start justify-between gap-lg hover:bg-surface-soft/40 cursor-pointer transition-colors duration-state-change" data-category="Preferences" data-status="Active" onclick="openDetail(&#39;Prefers concise technical explanations with practical examples&#39;, &#39;Avoid long theoretical preambles; lead with working code, concrete file paths, and key trade-offs.&#39;, &#39;Preferences&#39;, &#39;Active&#39;, &#39;Added manually by Maya&#39;, &#39;Nov 18, 2026 · Yesterday&#39;, &#39;Confirmed by you&#39;, &#39;Global preference&#39;)">
+            <div class="flex flex-col gap-xs min-w-0">
+              <div class="flex flex-wrap items-center gap-sm">
+                <h2 data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Prefers concise technical explanations with practical examples</h2>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-soft text-success font-label text-caption">Active</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Avoid long theoretical preambles; lead with working code and key trade-offs.</p>
+              <div class="flex flex-wrap items-center gap-md text-caption text-text-subtle pt-xs">
+                <span>Preferences</span>
+                <span>·</span>
+                <span>Added manually</span>
+                <span>·</span>
+                <span class="tabular-nums">Updated yesterday</span>
+              </div>
+            </div>
+            <button type="button" aria-label="Inspect memory" class="shrink-0 w-3xl h-3xl rounded-md inline-flex items-center justify-center text-text-muted hover:text-ink hover:bg-surface-soft">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </article>
+
+          <!-- Row 6 -->
+          <article class="memory-row p-lg flex items-start justify-between gap-lg hover:bg-surface-soft/40 cursor-pointer transition-colors duration-state-change" data-category="People" data-status="Archived" onclick="openDetail(&#39;Design review partner: Ariful Islam&#39;, &#39;Collaborated on Baksho initial wireframes during Q3 2026.&#39;, &#39;People&#39;, &#39;Archived&#39;, &#39;ChatGPT archive import&#39;, &#39;Oct 12, 2026 · 1mo ago&#39;, &#39;Archived by you&#39;, &#39;Baksho — File Sharing Platform&#39;)">
+            <div class="flex flex-col gap-xs min-w-0">
+              <div class="flex flex-wrap items-center gap-sm">
+                <h2 data-design-text-token="body" class="font-heading text-body font-semibold text-text-muted">Design review partner: Ariful Islam</h2>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-surface-soft text-text-muted font-label text-caption">Archived</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Collaborated on Baksho initial wireframes during Q3 2026.</p>
+              <div class="flex flex-wrap items-center gap-md text-caption text-text-subtle pt-xs">
+                <span>People</span>
+                <span>·</span>
+                <span>From ChatGPT import</span>
+                <span>·</span>
+                <span class="tabular-nums">Updated 1mo ago</span>
+              </div>
+            </div>
+            <button type="button" aria-label="Inspect memory" class="shrink-0 w-3xl h-3xl rounded-md inline-flex items-center justify-center text-text-muted hover:text-ink hover:bg-surface-soft">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </article>
+        </section>
+      </div>
+
+      <!-- D. Memory Detail Side Panel (Visible by default for clarity, closable/updatable) -->
+      <aside id="memory-detail-panel" aria-label="Memory details" class="w-[380px] shrink-0 bg-surface border-l border-border min-h-[1024px] p-2xl flex flex-col justify-between gap-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-xl">
+          <div class="flex items-center justify-between pb-md border-b border-border">
+            <span data-design-text-token="label" class="font-label text-label text-text-muted">Memory detail</span>
+            <button type="button" onclick="closeDetail()" aria-label="Close memory detail" class="w-3xl h-3xl rounded-md inline-flex items-center justify-center text-text-muted hover:text-ink hover:bg-surface-soft">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-md">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span id="detail-status" class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-warning-soft text-warning font-label text-label">Proposed</span>
+              <span id="detail-category" class="inline-flex items-center px-sm py-xs rounded-pill bg-surface-soft text-text-muted font-label text-label">Decisions</span>
+            </div>
+            <h2 id="detail-title" data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Prefers Drizzle ORM with explicit SQL migrations</h2>
+            <p id="detail-content" data-design-text-token="body" class="font-body text-body text-text">
+              Uses Drizzle ORM with explicit SQL migration files rather than automatic schema push in production environments.
+            </p>
+          </div>
+
+          <!-- Provenance & Metadata -->
+          <div class="bg-canvas border border-border rounded-md p-lg flex flex-col gap-md">
+            <div>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Source &amp; provenance</span>
+              <p id="detail-source" data-design-text-token="body-sm" class="font-body text-body-sm text-ink">Cursor (Baksho workspace)</p>
+            </div>
+            <div>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Confidence / review state</span>
+              <p id="detail-confidence" data-design-text-token="body-sm" class="font-body text-body-sm text-warning">Medium confidence — inferred from recent code review</p>
+            </div>
+            <div>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Created &amp; updated</span>
+              <p id="detail-dates" data-design-text-token="body-sm" class="font-body text-body-sm text-ink tabular-nums">Nov 30, 2026 · 14m ago</p>
+            </div>
+            <div>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Associated project</span>
+              <a href="../project-dossier/ProjectDossier.html" id="detail-project" data-design-text-token="body-sm" class="font-body text-body-sm text-primary hover:underline">Baksho — File Sharing Platform</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail Actions -->
+        <div class="pt-lg border-t border-border flex flex-col gap-sm">
+          <div class="grid grid-cols-2 gap-sm">
+            <button type="button" onclick="confirmMemory()" class="h-[40px] px-md rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label transition-colors duration-state-change">Confirm memory</button>
+            <button type="button" onclick="alert(&#39;Inline editor opened&#39;)" class="h-[40px] px-md rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label transition-colors duration-state-change">Edit</button>
+          </div>
+          <div class="grid grid-cols-2 gap-sm">
+            <button type="button" onclick="alert(&#39;Memory archived&#39;)" class="h-[36px] px-md rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">Archive</button>
+            <button type="button" onclick="openDeleteModal()" class="h-[36px] px-md rounded-md text-danger hover:bg-danger-soft font-label text-label transition-colors duration-state-change">Delete</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-lg" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+    <div class="bg-surface border border-border rounded-xl max-w-md w-full p-2xl flex flex-col gap-lg">
+      <div class="flex flex-col gap-xs">
+        <h2 id="delete-title" data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Delete this memory?</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">This permanently removes the memory from your vault. Assistants will no longer receive it.</p>
+      </div>
+      <div class="flex items-center justify-end gap-sm pt-sm border-t border-border">
+        <button type="button" onclick="closeDeleteModal()" class="h-[40px] px-lg rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label">Cancel</button>
+        <button type="button" onclick="closeDeleteModal(); closeDetail();" class="h-[40px] px-lg rounded-md bg-danger text-primary-contrast hover:opacity-90 font-label text-label">Delete permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleFilterPopover() {
+      document.getElementById('filter-popover').classList.toggle('hidden');
+    }
+
+    function resetFilters() {
+      document.getElementById('memory-search').value = '';
+      document.getElementById('category-filter').value = 'all';
+      document.querySelector('input[name="statusFilter"][value="all"]').checked = true;
+      filterMemories();
+    }
+
+    function filterMemories() {
+      const q = document.getElementById('memory-search').value.toLowerCase();
+      const cat = document.getElementById('category-filter').value;
+      const status = document.querySelector('input[name="statusFilter"]:checked').value;
+      document.querySelectorAll('.memory-row').forEach((row) => {
+        const text = row.textContent.toLowerCase();
+        const matchQ = !q || text.includes(q);
+        const matchCat = cat === 'all' || row.dataset.category === cat;
+        const matchStatus = status === 'all' || row.dataset.status === status;
+        row.classList.toggle('hidden', !(matchQ && matchCat && matchStatus));
+      });
+    }
+
+    function openDetail(title, content, category, status, source, dates, confidence, project) {
+      document.getElementById('memory-detail-panel').classList.remove('hidden');
+      document.getElementById('detail-title').textContent = title;
+      document.getElementById('detail-content').textContent = content;
+      document.getElementById('detail-category').textContent = category;
+      document.getElementById('detail-status').textContent = status;
+      document.getElementById('detail-source').textContent = source;
+      document.getElementById('detail-dates').textContent = dates;
+      document.getElementById('detail-confidence').textContent = confidence;
+      document.getElementById('detail-project').textContent = project;
+    }
+
+    function closeDetail() {
+      document.getElementById('memory-detail-panel').classList.add('hidden');
+    }
+
+    function confirmMemory() {
+      const s = document.getElementById('detail-status');
+      s.textContent = 'Active';
+      s.className = 'inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-soft text-success font-label text-label';
+      document.getElementById('detail-confidence').textContent = 'Confirmed by you';
+    }
+
+    function openDeleteModal() {
+      document.getElementById('delete-modal').classList.remove('hidden');
+    }
+    function closeDeleteModal() {
+      document.getElementById('delete-modal').classList.add('hidden');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — NEURON</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#17202A',
+        'text': '#202A35',
+        'text-muted': '#556070',
+        'text-subtle': '#667085',
+        'canvas': '#F6F7F9',
+        'surface': '#FFFFFF',
+        'surface-soft': '#F0F2F5',
+        'border': '#E4E7EC',
+        'border-strong': '#D0D5DD',
+        'primary': '#405BD8',
+        'primary-hover': '#334CC0',
+        'primary-soft': '#EEF1FF',
+        'primary-contrast': '#FFFFFF',
+        'success': '#126E4B',
+        'success-soft': '#EAF7F0',
+        'warning': '#8F530B',
+        'warning-soft': '#FFF5E5',
+        'danger': '#C13B42',
+        'danger-soft': '#FFF0F0',
+        'info': '#3566A8',
+        'info-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '40px',
+        '5xl': '48px',
+        '6xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['36px', { lineHeight: '1.12', letterSpacing: '-0.035em', fontWeight: '650' }],
+        'display-mobile': ['28px', { lineHeight: '1.18', letterSpacing: '-0.025em', fontWeight: '650' }],
+        'heading-lg': ['24px', { lineHeight: '1.25', letterSpacing: '-0.025em', fontWeight: '650' }],
+        'heading-md': ['18px', { lineHeight: '1.35', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body': ['14px', { lineHeight: '1.55', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label': ['12px', { lineHeight: '1.4', fontWeight: '550' }],
+        'caption': ['12px', { lineHeight: '1.45', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-text font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar (248px) -->
+    <aside class="w-[248px] shrink-0 bg-surface border-r border-border min-h-[1024px] flex flex-col justify-between p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <!-- Brand -->
+        <div class="px-sm py-xs flex items-center justify-between">
+          <a href="../overview-populated/OverviewPopulated.html" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <span class="w-2xl h-2xl rounded-sm bg-primary text-primary-contrast inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
+            </span>
+            <span data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">NEURON</span>
+          </a>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-xs">
+          <a href="../overview-populated/OverviewPopulated.html" aria-current="page" class="flex items-center gap-md px-md h-[40px] rounded-md bg-primary-soft text-primary font-label text-label">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label">Overview</span>
+          </a>
+          <a href="../memory-library/MemoryLibrary.html" class="flex items-center justify-between px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label">Memory</span>
+            </span>
+            <span id="nav-review-badge" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-xs rounded-pill bg-warning-soft text-warning font-label text-caption tabular-nums">2</span>
+          </a>
+          <a href="../connections/Connections.html" class="flex items-center gap-md px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+            <span data-design-text-token="label">Connections</span>
+          </a>
+          <a href="../privacy-ownership/PrivacyOwnership.html" class="flex items-center gap-md px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+            <span data-design-text-token="label">Privacy</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Subtle Account Section -->
+      <div class="pt-lg border-t border-border flex flex-col gap-xs">
+        <button type="button" onclick="toggleAccountMenu()" class="w-full flex items-center justify-between p-sm rounded-md hover:bg-surface-soft text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="flex items-center gap-sm">
+            <span class="w-3xl h-3xl rounded-pill bg-primary-soft text-primary font-label text-label inline-flex items-center justify-center">ML</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-ink">Maya Lin</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Personal Vault</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true">unfold_more</span>
+        </button>
+        <div id="account-menu" class="hidden bg-surface border border-border rounded-md p-xs flex flex-col gap-xs">
+          <a href="../overview-empty/OverviewEmpty.html" class="px-sm py-xs rounded-xs text-body-sm text-text hover:bg-surface-soft">View empty state</a>
+          <a href="../guided-setup/GuidedSetup.html" class="px-sm py-xs rounded-xs text-body-sm text-text hover:bg-surface-soft">Replay guided setup</a>
+          <a href="../welcome/Welcome.html" class="px-sm py-xs rounded-xs text-body-sm text-text-muted hover:bg-surface-soft">Sign out to welcome</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0">
+      <div class="max-w-[1040px] mx-auto px-3xl py-3xl flex flex-col gap-2xl">
+        <!-- Page Header with Capture Pause Control -->
+        <header class="flex flex-wrap items-start justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <h1 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Good morning, Maya.</h1>
+            <p data-design-text-token="body" class="font-body text-body text-text-muted">Here&#39;s what&#39;s happening with your memory.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <button type="button" id="pause-capture-btn" onclick="toggleCapture()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-sm h-[40px] px-lg rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label whitespace-nowrap transition-colors duration-state-change">
+              <span id="pause-capture-icon" class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true">pause_circle</span>
+              <span id="pause-capture-label" data-design-text-token="label">Pause capture</span>
+            </button>
+            <a href="../memory-library/MemoryLibrary.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-sm h-[40px] px-lg rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label">Add memory</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- Capture paused banner (hidden by default) -->
+        <div id="capture-paused-banner" class="hidden bg-warning-soft border border-warning/20 rounded-md px-lg py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm text-warning">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pause_circle</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Memory capture is paused. Connected assistants can still retrieve approved context if permitted.</span>
+          </div>
+          <button type="button" onclick="toggleCapture()" class="font-label text-label text-warning underline hover:no-underline">Resume capture</button>
+        </div>
+
+        <!-- A. Compact Memory Summary -->
+        <section aria-label="Memory summary" class="grid grid-cols-2 lg:grid-cols-4 gap-lg">
+          <div class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-xs">
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Active memories</span>
+            <span data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink tabular-nums">24</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Last updated 14m ago</span>
+          </div>
+          <a href="../project-dossier/ProjectDossier.html" class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-xs hover:border-border-strong transition-colors duration-state-change">
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Tracked projects</span>
+            <span data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink tabular-nums">3</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-primary">Open Baksho dossier</span>
+          </a>
+          <a href="../connections/Connections.html" class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-xs hover:border-border-strong transition-colors duration-state-change">
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Connected assistants</span>
+            <span data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink tabular-nums">2 of 4</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-warning">1 needs attention</span>
+          </a>
+          <div class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-xs">
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Awaiting review</span>
+            <span id="summary-review-count" data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink tabular-nums">2</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Proposed items below</span>
+          </div>
+        </section>
+
+        <!-- E. Pending Review (Unobtrusive, actionable) -->
+        <section id="pending-review-section" class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">rate_review</span>
+              <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Needs your attention</h2>
+            </div>
+            <span id="review-count-label" data-design-text-token="label" class="font-label text-label text-text-muted tabular-nums">2 items awaiting review</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <!-- Review Item 1 -->
+            <article id="review-item-1" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-canvas border border-border rounded-md p-lg flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Decisions · From Cursor · 14m ago</span>
+                  <span data-design-text-token="label" class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-warning-soft text-warning font-label text-label">Needs review</span>
+                </div>
+                <p data-design-text-token="body" class="font-body text-body text-ink">Prefers Drizzle ORM with explicit SQL migrations over automatic schema push in production.</p>
+              </div>
+              <div class="flex items-center gap-sm pt-sm border-t border-border">
+                <button type="button" onclick="resolveReview(&#39;review-item-1&#39;, &#39;Approved&#39;)" class="inline-flex items-center justify-center h-[36px] px-md rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label transition-colors duration-state-change">Approve</button>
+                <a href="../memory-library/MemoryLibrary.html" class="inline-flex items-center justify-center h-[36px] px-md rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label transition-colors duration-state-change">Edit</a>
+                <button type="button" onclick="resolveReview(&#39;review-item-1&#39;, &#39;Rejected&#39;)" class="inline-flex items-center justify-center h-[36px] px-md rounded-md text-text-muted hover:text-danger hover:bg-danger-soft font-label text-label transition-colors duration-state-change">Reject</button>
+              </div>
+            </article>
+
+            <!-- Review Item 2 -->
+            <article id="review-item-2" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-canvas border border-border rounded-md p-lg flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Personal · From Claude Desktop · 3h ago</span>
+                  <span data-design-text-token="label" class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-warning-soft text-warning font-label text-label">Confirm date</span>
+                </div>
+                <p data-design-text-token="body" class="font-body text-body text-ink">Preparing higher secondary examination schedule for March 2027.</p>
+              </div>
+              <div class="flex items-center gap-sm pt-sm border-t border-border">
+                <button type="button" onclick="resolveReview(&#39;review-item-2&#39;, &#39;Approved&#39;)" class="inline-flex items-center justify-center h-[36px] px-md rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label transition-colors duration-state-change">Approve</button>
+                <a href="../memory-library/MemoryLibrary.html" class="inline-flex items-center justify-center h-[36px] px-md rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label transition-colors duration-state-change">Edit</a>
+                <button type="button" onclick="resolveReview(&#39;review-item-2&#39;, &#39;Rejected&#39;)" class="inline-flex items-center justify-center h-[36px] px-md rounded-md text-text-muted hover:text-danger hover:bg-danger-soft font-label text-label transition-colors duration-state-change">Reject</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Two-column body: Recent Memories & Recent Activity + Connected Assistants -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+          <!-- Left 7 cols: Recent Memories & Active Projects -->
+          <div class="lg:col-span-7 flex flex-col gap-2xl">
+            <!-- C. Recent Memories -->
+            <section class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Recent memories</h2>
+                <a href="../memory-library/MemoryLibrary.html" data-design-text-token="label" class="font-label text-label text-primary hover:underline">View all</a>
+              </div>
+
+              <div class="flex flex-col divide-y divide-border">
+                <a href="../memory-library/MemoryLibrary.html" class="py-md flex flex-col gap-xs hover:bg-surface-soft/40 rounded-sm px-xs -mx-xs transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Prefers TypeScript for web application development</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-text-muted tabular-nums shrink-0">2h ago</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Uses strict TypeScript across React frontends and Hono APIs.</p>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-text-subtle">Preferences · From Claude Desktop</span>
+                </a>
+
+                <a href="../project-dossier/ProjectDossier.html" class="py-md flex flex-col gap-xs hover:bg-surface-soft/40 rounded-sm px-xs -mx-xs transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Baksho uses chunked browser encryption before upload</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-text-muted tabular-nums shrink-0">4h ago</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Files are encrypted in 4 MB chunks using Web Crypto API prior to S3 presigned upload.</p>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-text-subtle">Baksho — File Sharing Platform · From Cursor</span>
+                </a>
+
+                <a href="../memory-library/MemoryLibrary.html" class="py-md flex flex-col gap-xs hover:bg-surface-soft/40 rounded-sm px-xs -mx-xs transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Prefers concise technical explanations with practical examples</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-text-muted tabular-nums shrink-0">Yesterday</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Avoid long theoretical preambles; lead with working code and key trade-offs.</p>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-text-subtle">Preferences · Added manually</span>
+                </a>
+              </div>
+            </section>
+
+            <!-- B. Recent Activity -->
+            <section class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
+              <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Recent activity</h2>
+              <ul class="flex flex-col gap-md">
+                <li class="flex items-start justify-between gap-md">
+                  <div class="flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[18px] text-warning mt-xs" aria-hidden="true">schedule</span>
+                    <div>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink">A proposed decision is waiting for review</p>
+                      <p data-design-text-token="caption" class="font-caption text-caption text-text-muted">Cursor · Decisions</p>
+                    </div>
+                  </div>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-text-muted tabular-nums shrink-0">14m ago</span>
+                </li>
+                <li class="flex items-start justify-between gap-md">
+                  <div class="flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[18px] text-info mt-xs" aria-hidden="true">sync</span>
+                    <div>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink">Claude Desktop retrieved Baksho architecture context</p>
+                      <p data-design-text-token="caption" class="font-caption text-caption text-text-muted">Claude Desktop · Project Dossier</p>
+                    </div>
+                  </div>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-text-muted tabular-nums shrink-0">18m ago</span>
+                </li>
+                <li class="flex items-start justify-between gap-md">
+                  <div class="flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[18px] text-success mt-xs" aria-hidden="true">check_circle</span>
+                    <div>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink">A new project decision was saved to Baksho</p>
+                      <p data-design-text-token="caption" class="font-caption text-caption text-text-muted">Cursor · Baksho</p>
+                    </div>
+                  </div>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-text-muted tabular-nums shrink-0">2h ago</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- Right 5 cols: D. Connected Assistants & Active Project -->
+          <div class="lg:col-span-5 flex flex-col gap-2xl">
+            <section class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Connected assistants</h2>
+                <a href="../connections/Connections.html" data-design-text-token="label" class="font-label text-label text-primary hover:underline">Manage</a>
+              </div>
+
+              <div class="flex flex-col gap-md">
+                <!-- Claude Desktop -->
+                <div class="border border-border rounded-md p-md flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Claude Desktop</span>
+                    <span data-design-text-token="label" class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-soft text-success font-label text-label">Connected</span>
+                  </div>
+                  <div class="flex flex-wrap gap-xs">
+                    <span data-design-text-token="caption" class="font-caption text-caption px-sm py-xs rounded-sm bg-canvas text-text-muted">Capture: Explicit</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption px-sm py-xs rounded-sm bg-canvas text-text-muted">Retrieve: Active</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption px-sm py-xs rounded-sm bg-canvas text-text-muted">Sync: Manual</span>
+                  </div>
+                </div>
+
+                <!-- Cursor -->
+                <div class="border border-border rounded-md p-md flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Cursor</span>
+                    <span data-design-text-token="label" class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-soft text-success font-label text-label">Connected</span>
+                  </div>
+                  <div class="flex flex-wrap gap-xs">
+                    <span data-design-text-token="caption" class="font-caption text-caption px-sm py-xs rounded-sm bg-canvas text-text-muted">Capture: Active</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption px-sm py-xs rounded-sm bg-canvas text-text-muted">Retrieve: Active</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption px-sm py-xs rounded-sm bg-canvas text-text-muted">Sync: Workspace</span>
+                  </div>
+                </div>
+
+                <!-- ChatGPT -->
+                <div class="border border-border rounded-md p-md flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="body" class="font-heading text-body font-semibold text-ink">ChatGPT</span>
+                    <span data-design-text-token="label" class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-danger-soft text-danger font-label text-label">Needs attention</span>
+                  </div>
+                  <p data-design-text-token="caption" class="font-caption text-caption text-text-muted">Session expired 3 days ago. Reconnect to resume archive import.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Active Project Dossier shortcut -->
+            <section class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Active project</h2>
+                <span data-design-text-token="label" class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-primary-soft text-primary font-label text-label">18 memories</span>
+              </div>
+              <a href="../project-dossier/ProjectDossier.html" class="border border-border rounded-md p-md hover:border-border-strong hover:bg-surface-soft/40 transition-colors duration-state-change flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body" class="font-heading text-body font-semibold text-ink">Baksho — File Sharing Platform</span>
+                  <span class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true">arrow_forward</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Encrypted browser file transfer with expiring links and chunked uploads.</p>
+              </a>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let capturePaused = false;
+    let remainingReviews = 2;
+
+    function toggleAccountMenu() {
+      document.getElementById('account-menu').classList.toggle('hidden');
+    }
+
+    function toggleCapture() {
+      capturePaused = !capturePaused;
+      const banner = document.getElementById('capture-paused-banner');
+      const icon = document.getElementById('pause-capture-icon');
+      const label = document.getElementById('pause-capture-label');
+      if (capturePaused) {
+        banner.classList.remove('hidden');
+        icon.textContent = 'play_circle';
+        label.textContent = 'Resume capture';
+      } else {
+        banner.classList.add('hidden');
+        icon.textContent = 'pause_circle';
+        label.textContent = 'Pause capture';
+      }
+    }
+
+    function resolveReview(id, action) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.innerHTML = '<div class="flex items-center justify-between text-text-muted"><span class="font-body text-body-sm">' + action + '</span><span class="material-symbols-outlined text-[18px] text-success">check</span></div>';
+      remainingReviews = Math.max(0, remainingReviews - 1);
+      document.getElementById('summary-review-count').textContent = remainingReviews;
+      document.getElementById('review-count-label').textContent = remainingReviews + ' items awaiting review';
+      const badge = document.getElementById('nav-review-badge');
+      if (remainingReviews === 0) {
+        badge.classList.add('hidden');
+      } else {
+        badge.textContent = remainingReviews;
+      }
+    }
+  </script>
+
+
+</body></html>

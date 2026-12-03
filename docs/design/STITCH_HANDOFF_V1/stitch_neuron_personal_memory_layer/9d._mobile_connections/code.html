@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connections (Mobile) — NEURON</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#17202A',
+        'text': '#202A35',
+        'text-muted': '#556070',
+        'text-subtle': '#667085',
+        'canvas': '#F6F7F9',
+        'surface': '#FFFFFF',
+        'surface-soft': '#F0F2F5',
+        'border': '#E4E7EC',
+        'border-strong': '#D0D5DD',
+        'primary': '#405BD8',
+        'primary-hover': '#334CC0',
+        'primary-soft': '#EEF1FF',
+        'primary-contrast': '#FFFFFF',
+        'success': '#126E4B',
+        'success-soft': '#EAF7F0',
+        'warning': '#8F530B',
+        'warning-soft': '#FFF5E5',
+        'danger': '#C13B42',
+        'danger-soft': '#FFF0F0',
+        'info': '#3566A8',
+        'info-soft': '#EFF6FF',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '40px',
+        '5xl': '48px',
+        '6xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['36px', { lineHeight: '1.12', letterSpacing: '-0.035em', fontWeight: '650' }],
+        'display-mobile': ['28px', { lineHeight: '1.18', letterSpacing: '-0.025em', fontWeight: '650' }],
+        'heading-lg': ['24px', { lineHeight: '1.25', letterSpacing: '-0.025em', fontWeight: '650' }],
+        'heading-md': ['18px', { lineHeight: '1.35', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body': ['14px', { lineHeight: '1.55', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label': ['12px', { lineHeight: '1.4', fontWeight: '550' }],
+        'caption': ['12px', { lineHeight: '1.45', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-text font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-20 bg-surface border-b border-border px-lg h-[56px] flex items-center justify-between">
+      <a href="../overview-mobile/OverviewMobile.html" class="inline-flex items-center gap-sm">
+        <span class="w-2xl h-2xl rounded-sm bg-primary text-primary-contrast inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
+        </span>
+        <span class="font-heading text-heading-md text-ink">NEURON</span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-lg py-xl pb-[88px] flex flex-col gap-lg">
+      <div class="flex flex-col gap-xs">
+        <h1 class="font-heading text-heading-lg text-ink">Connections</h1>
+        <p class="font-body-sm text-body-sm text-text-muted">Manage the tools that can contribute to or retrieve your memory.</p>
+      </div>
+
+      <!-- Claude Desktop -->
+      <article class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-heading text-heading-md text-ink">Claude Desktop</h2>
+          <span class="px-sm py-xs rounded-pill bg-success-soft text-success font-label text-caption">Connected</span>
+        </div>
+        <div class="grid grid-cols-2 gap-sm">
+          <div class="bg-canvas rounded-md p-sm"><span class="font-caption text-caption text-text-muted">Import</span><p class="font-label text-caption text-success">Supported</p></div>
+          <div class="bg-canvas rounded-md p-sm"><span class="font-caption text-caption text-text-muted">Capture</span><p class="font-label text-caption text-ink">Explicit</p></div>
+          <div class="bg-canvas rounded-md p-sm"><span class="font-caption text-caption text-text-muted">Retrieve</span><p class="font-label text-caption text-success">Supported</p></div>
+          <div class="bg-canvas rounded-md p-sm"><span class="font-caption text-caption text-text-muted">Sync</span><p class="font-label text-caption text-text-muted">Manual</p></div>
+        </div>
+        <button type="button" onclick="alert(&#39;Manage Claude Desktop permissions&#39;)" class="w-full h-[40px] rounded-md bg-surface text-text border border-border-strong font-label text-label">Manage permissions</button>
+      </article>
+
+      <!-- Cursor -->
+      <article class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-heading text-heading-md text-ink">Cursor</h2>
+          <span class="px-sm py-xs rounded-pill bg-success-soft text-success font-label text-caption">Connected</span>
+        </div>
+        <div class="grid grid-cols-2 gap-sm">
+          <div class="bg-canvas rounded-md p-sm"><span class="font-caption text-caption text-text-muted">Import</span><p class="font-label text-caption text-text-muted">Unsupported</p></div>
+          <div class="bg-canvas rounded-md p-sm"><span class="font-caption text-caption text-text-muted">Capture</span><p class="font-label text-caption text-success">Supported</p></div>
+          <div class="bg-canvas rounded-md p-sm"><span class="font-caption text-caption text-text-muted">Retrieve</span><p class="font-label text-caption text-success">Supported</p></div>
+          <div class="bg-canvas rounded-md p-sm"><span class="font-caption text-caption text-text-muted">Sync</span><p class="font-label text-caption text-info">Workspace</p></div>
+        </div>
+        <button type="button" onclick="alert(&#39;Manage Cursor permissions&#39;)" class="w-full h-[40px] rounded-md bg-surface text-text border border-border-strong font-label text-label">Manage permissions</button>
+      </article>
+
+      <!-- ChatGPT -->
+      <article class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-heading text-heading-md text-ink">ChatGPT</h2>
+          <span class="px-sm py-xs rounded-pill bg-danger-soft text-danger font-label text-caption">Needs attention</span>
+        </div>
+        <p class="font-body-sm text-body-sm text-text-muted">Archive import only. Session expired 3 days ago.</p>
+        <button type="button" onclick="alert(&#39;Reconnect ChatGPT&#39;)" class="w-full h-[40px] rounded-md bg-primary text-primary-contrast font-label text-label">Reconnect</button>
+      </article>
+    </main>
+
+    <!-- Fixed Mobile Bottom Navigation -->
+    <nav aria-label="Mobile navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-border h-[64px] grid grid-cols-4">
+      <a href="../overview-mobile/OverviewMobile.html" class="flex flex-col items-center justify-center gap-xs text-text-muted">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span class="font-label text-caption">Overview</span>
+      </a>
+      <a href="../memory-library-mobile/MemoryLibraryMobile.html" class="flex flex-col items-center justify-center gap-xs text-text-muted">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+        <span class="font-label text-caption">Memory</span>
+      </a>
+      <a href="../connections-mobile/ConnectionsMobile.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs text-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">link</span>
+        <span class="font-label text-caption">Connections</span>
+      </a>
+      <a href="../privacy-mobile/PrivacyMobile.html" class="flex flex-col items-center justify-center gap-xs text-text-muted">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+        <span class="font-label text-caption">Privacy</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>
