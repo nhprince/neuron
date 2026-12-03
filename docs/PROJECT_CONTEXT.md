@@ -77,7 +77,7 @@ The repository contains a pnpm/TypeScript workspace, shared Zod contracts for me
 
 ## Current repository status
 
-Early implementation. The frontend foundation and core memory orchestration contracts exist, but the user-facing memory workflows are not connected to durable local storage. Authentication, encryption, recovery, cloud sync, provider integrations, and security audit are not implemented. Architecture and stack choices remain provisional unless recorded as accepted ADRs.
+Early implementation. The Memory Library and Project Dossier are interactive over synthetic in-memory records, using the real memory-management, dossier-assembly, and context-packing logic. Demo changes reset on refresh. Durable encrypted local storage, authentication, key recovery, cloud sync, provider integrations, and a security audit are not implemented. See PR #4 for the local-vault architecture proposal awaiting review.
 
 ## Read next
 
