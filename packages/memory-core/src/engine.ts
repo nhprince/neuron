@@ -38,15 +38,53 @@ function defaultIdFactory(): string {
  * them to the provider and integration using a stable JSON tuple before they
  * reach any MemoryStore or encrypted lookup-token implementation.
  */
+const MAX_SOURCE_EVENT_IDENTIFIER_BYTES = 4096;
+const sourceEventKeyEncoder = new TextEncoder();
+
+function validateSourceEventKeyPart(value: string, field: string): void {
+  if (value.length === 0) {
+    throw new TypeError(`Source event ${field} cannot be empty.`);
+  }
+
+  // TextEncoder replaces unpaired UTF-16 surrogates with U+FFFD. Reject them
+  // first so different runtimes cannot silently derive different token input.
+  for (let index = 0; index < value.length; index += 1) {
+    const code = value.charCodeAt(index);
+    if (code >= 0xd800 && code <= 0xdbff) {
+      const next = value.charCodeAt(index + 1);
+      if (next < 0xdc00 || next > 0xdfff) {
+        throw new TypeError(`Source event ${field} contains invalid Unicode.`);
+      }
+      index += 1;
+    } else if (code >= 0xdc00 && code <= 0xdfff) {
+      throw new TypeError(`Source event ${field} contains invalid Unicode.`);
+    }
+  }
+
+  if (sourceEventKeyEncoder.encode(value).byteLength > MAX_SOURCE_EVENT_IDENTIFIER_BYTES) {
+    throw new RangeError(`Source event ${field} exceeds the V1 UTF-8 size limit.`);
+  }
+}
+
 export function sourceEventStorageKey(
   event: Pick<SourceEvent, "providerId" | "integrationId" | "idempotencyKey">
 ): string {
-  return JSON.stringify([
+  validateSourceEventKeyPart(event.providerId, "providerId");
+  validateSourceEventKeyPart(event.integrationId, "integrationId");
+  validateSourceEventKeyPart(event.idempotencyKey, "idempotencyKey");
+
+  const key = JSON.stringify([
     "neuron-source-event-v1",
     event.providerId,
     event.integrationId,
     event.idempotencyKey
   ]);
+
+  if (sourceEventKeyEncoder.encode(key).byteLength > MAX_SOURCE_EVENT_IDENTIFIER_BYTES) {
+    throw new RangeError("The namespaced source event key exceeds the V1 UTF-8 size limit.");
+  }
+
+  return key;
 }
 
 function shouldAutoAccept(candidate: MemoryCandidate, threshold: number): boolean {
