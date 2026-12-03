@@ -96,3 +96,14 @@ Free Railway/Render instances are useful for experiments and fallback testing, b
 - No vector database or managed semantic search on the cloud. User memory retrieval and embeddings remain client-side.
 - No raw transcript processing by a NEURON-hosted LLM under the E2EE product promise.
 - No dependence on R2 until its subscription/payment setup is available and migration economics justify it.
+
+
+## Source references
+
+- [Cloudflare Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) — Free and Standard usage allowances; $5/month Paid minimum.
+- [Cloudflare Workers limits](https://developers.cloudflare.com/workers/platform/limits/) — request, CPU, memory, and subrequest limits.
+- [Cloudflare Hyperdrive pricing](https://developers.cloudflare.com/hyperdrive/platform/pricing/) — 100,000 SQL statements/day on Free; unlimited on Paid.
+- [Neon Free Plan update, October 2, 2026](https://neon.com/blog/neon-free-plan-1-gb-per-project) — 1 GB Postgres, 100 CU-hours, 6-hour restore window, and 5 GB Object Storage.
+- [Neon regions](https://neon.com/docs/introduction/regions) — Singapore availability for Postgres and Object Storage.
+- [Railway pricing](https://railway.com/pricing) — Hobby and Pro service limits and availability targets.
+- [DigitalOcean Droplet pricing](https://www.digitalocean.com/pricing/droplets) — Basic 1 GiB plan pricing.
