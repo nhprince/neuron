@@ -26,7 +26,15 @@ export type IconName =
   | "info"
   | "activity"
   | "settings"
-  | "command";
+  | "command"
+  | "edit"
+  | "archive"
+  | "restore"
+  | "trash"
+  | "x"
+  | "tag"
+  | "filter"
+  | "alert";
 
 export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   const common = {
@@ -66,6 +74,14 @@ export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
     activity: <><path d="M3 12h4l2.5-6 5 12 2.5-6H21" /></>,
     settings: <><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.1 1.9-1.8 1.8-2-1.1a7.7 7.7 0 0 1-1.7.7l-.6 2.2h-2.6l-.6-2.2a7.7 7.7 0 0 1-1.7-.7l-2 1.1-1.8-1.8 1.1-2a7.7 7.7 0 0 1-.7-1.7l-2.2-.6v-2.6l2.2-.6a7.7 7.7 0 0 1 .7-1.7l-1.1-2 1.8-1.8 2 1.1a7.7 7.7 0 0 1 1.7-.7l.6-2.2h2.6l.6 2.2a7.7 7.7 0 0 1 1.7.7l2-1.1 1.8 1.8-1.1 2a7.7 7.7 0 0 1 .7 1.7l2.2.6v2.6l-2.2.6a7.7 7.7 0 0 1-.6 1.7Z" /></>,
     command: <><path d="M9 7V5a2 2 0 1 0-2 2h10a2 2 0 1 0-2-2v14a2 2 0 1 0 2-2H7a2 2 0 1 0 2 2V7Z" /></>,
+    edit: <><path d="m14.5 6.5 3 3M4 20l4.5-.8L19 8.7a2.12 2.12 0 0 0-3-3L5.5 16.2 4 20Z" /></>,
+    archive: <><path d="M4 7h16v13H4zM3 4h18v3H3zM9 11h6" /></>,
+    restore: <><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8" /><path d="M3 3v5h5M12 7v5l3 2" /></>,
+    trash: <><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 13h11l1-13M9 7V4h6v3" /></>,
+    x: <path d="m6 6 12 12M18 6 6 18" />,
+    tag: <><path d="m20 13-7 7-10-10V3h7l10 10Z" /><circle cx="7.5" cy="7.5" r="1" /></>,
+    filter: <><path d="M4 6h16M7 12h10M10 18h4" /></>,
+    alert: <><path d="M12 3 22 20H2L12 3Z" /><path d="M12 9v5M12 17.5h.01" /></>,
   };
 
   return <svg {...common}>{paths[name]}</svg>;
