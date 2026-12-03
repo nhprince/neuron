@@ -12,6 +12,14 @@ This package contains the domain-to-vault repository boundary and browser persis
 
 The adapter does not accept a `MemoryItem`, source transcript, raw provider identifier, encryption key, or recovery secret. It does not generate lookup tokens or perform encryption/decryption.
 
+## Draft protocol format
+
+The current protocol draft is documented in ../../docs/security/LOCAL_VAULT_PROTOCOL_V1.md, with synthetic test vectors in ../../docs/security/vectors/local-vault-v1.json.
+
+Under that draft, the existing EncryptedMemoryPayload.ciphertext byte array contains a complete packed NVM1 envelope (visible version/suite/vault/record/token metadata, encrypted canonical payload, and wrapped per-version DEK). The adapter still treats these bytes as opaque and makes no cryptographic decisions.
+
+Protocol V1 is not independently reviewed or implemented. Do not implement a production cipher or connect real user data merely from this draft; reproduce the vectors in two maintained implementations and complete specialist review first.
+
 ## Transaction guarantees
 
 - Ingestion checks all memory and event-token keys inside one IndexedDB read/write transaction before writing either store. A duplicate key returns `false` and writes nothing.
