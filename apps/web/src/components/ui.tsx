@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export type ApiState = "checking" | "online" | "offline";
-export type Page = "overview" | "memory" | "connections" | "privacy";
+export type Page = "overview" | "memory" | "connections" | "privacy" | "project";
 export type IconName =
   | "overview"
   | "memory"
