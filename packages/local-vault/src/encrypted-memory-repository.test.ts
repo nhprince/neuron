@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { MemoryItem } from "@neuron/contracts";
+import { sourceEventStorageKey } from "@neuron/memory-core";
 import {
   EncryptedMemoryRepository,
   VaultIntegrityError,
@@ -8,6 +9,14 @@ import {
   type EncryptedVaultStore,
   type VaultCipher
 } from "./encrypted-memory-repository";
+
+function eventStorageKey(idempotencyKey: string): string {
+  return sourceEventStorageKey({
+    providerId: "provider-a",
+    integrationId: "connector-a",
+    idempotencyKey
+  });
+}
 
 function memory(overrides: Partial<MemoryItem> = {}): MemoryItem {
   return {
@@ -134,7 +143,7 @@ describe("EncryptedMemoryRepository", () => {
     const record = memory();
 
     const committed = await repository.commitIngestion({
-      eventKeys: ["provider-a:conversation-1:message-1"],
+      eventKeys: [eventStorageKey("message-1")],
       memories: [record]
     });
 
@@ -143,14 +152,14 @@ describe("EncryptedMemoryRepository", () => {
     expect(raw).toHaveLength(1);
     expect(new TextDecoder().decode(raw[0]!.ciphertext)).not.toContain(record.title);
     expect(await repository.listMemories()).toEqual([record]);
-    expect(await repository.hasProcessedEvent("provider-a:conversation-1:message-1")).toBe(true);
-    expect(store.rawEventTokens()).not.toContain("provider-a:conversation-1:message-1");
+    expect(await repository.hasProcessedEvent(eventStorageKey("message-1"))).toBe(true);
+    expect(store.rawEventTokens()).not.toContain(eventStorageKey("message-1"));
   });
 
   it("rejects duplicate ingestion atomically without writing additional memory records", async () => {
     const { store, repository } = createRepository();
     const commit = {
-      eventKeys: ["provider-a:conversation-1:message-1"],
+      eventKeys: [eventStorageKey("message-1")],
       memories: [memory()]
     };
 
@@ -163,7 +172,7 @@ describe("EncryptedMemoryRepository", () => {
   it("uses encrypted compare-and-swap updates and rejects stale writers", async () => {
     const { repository } = createRepository();
     await repository.commitIngestion({
-      eventKeys: ["event-1"],
+      eventKeys: [eventStorageKey("event-1")],
       memories: [memory()]
     });
 
@@ -181,7 +190,7 @@ describe("EncryptedMemoryRepository", () => {
   it("preserves tombstone records for future synchronization", async () => {
     const { repository, store } = createRepository();
     await repository.commitIngestion({
-      eventKeys: ["event-1"],
+      eventKeys: [eventStorageKey("event-1")],
       memories: [memory()]
     });
 
