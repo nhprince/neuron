@@ -1,6 +1,8 @@
 import {
+  bigint,
   bigserial,
   bytea,
+  foreignKey,
   index,
   integer,
   pgTable,
@@ -64,7 +66,12 @@ export const vaultKeyEnvelopes = pgTable(
   },
   (table) => ({
     pk: primaryKey({ columns: [table.accountId, table.id] }),
-    recipientDeviceFk: index("vault_key_envelopes_device_idx").on(
+    recipientDeviceFk: foreignKey({
+      name: "vault_key_envelopes_device_fk",
+      columns: [table.accountId, table.recipientDeviceId],
+      foreignColumns: [devices.accountId, devices.id]
+    }),
+    recipientDeviceLookup: index("vault_key_envelopes_device_idx").on(
       table.accountId,
       table.recipientDeviceId
     ),
@@ -106,7 +113,12 @@ export const vaultEvents = pgTable(
       table.accountId,
       table.cursor
     ),
-    deviceFk: index("vault_events_device_idx").on(table.accountId, table.deviceId)
+    deviceFk: foreignKey({
+      name: "vault_events_device_fk",
+      columns: [table.accountId, table.deviceId],
+      foreignColumns: [devices.accountId, devices.id]
+    }),
+    deviceLookup: index("vault_events_device_idx").on(table.accountId, table.deviceId)
   })
 );
 
@@ -141,11 +153,16 @@ export const syncCursors = pgTable(
       .notNull()
       .references(() => accounts.id, { onDelete: "cascade" }),
     deviceId: text("device_id").notNull(),
-    lastAcknowledgedCursor: bigserial("last_acknowledged_cursor", { mode: "number" }).notNull(),
+    lastAcknowledgedCursor: bigint("last_acknowledged_cursor", { mode: "number" }).notNull().default(0),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow()
   },
   (table) => ({
-    pk: primaryKey({ columns: [table.accountId, table.deviceId] })
+    pk: primaryKey({ columns: [table.accountId, table.deviceId] }),
+    deviceFk: foreignKey({
+      name: "sync_cursors_device_fk",
+      columns: [table.accountId, table.deviceId],
+      foreignColumns: [devices.accountId, devices.id]
+    })
   })
 );
 
