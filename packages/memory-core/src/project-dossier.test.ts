@@ -38,6 +38,21 @@ describe("buildProjectDossier", () => {
     expect(dossier.features[0]?.sourceRefs).toEqual(["source-1"]);
   });
 
+  it("honors inclusive validFrom and exclusive validUntil boundaries", () => {
+    const now = "2026-12-03T12:00:00.000Z";
+    const validNow = memory({ id: "valid-now", validFrom: now });
+    const startsLater = memory({
+      id: "starts-later",
+      validFrom: "2026-12-03T12:00:00.001Z"
+    });
+    const endedNow = memory({ id: "ended-now", validUntil: now });
+
+    const dossier = buildProjectDossier("neuron", [validNow, startsLater, endedNow], now);
+
+    expect(dossier.sourceMemoryCount).toBe(1);
+    expect(dossier.features.map((item) => item.id)).toEqual(["valid-now"]);
+  });
+
   it("excludes other projects, archived memories, and expired memories", () => {
     const otherProject = memory({
       id: "other",
