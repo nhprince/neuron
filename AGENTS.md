@@ -33,12 +33,29 @@ NEURON is an open-source, privacy-first, user-owned memory layer intended to pre
 11. Do not log plaintext memories, conversation content, encryption keys, recovery material, or decrypted embeddings.
 12. Keep naming and visual identity simple, restrained, and trustworthy. Product name: **NEURON** (working brand; formal trademark/domain clearance remains necessary).
 
+## Accepted stack and infrastructure constraints
+
+- TypeScript-first pnpm monorepo, React/Vite UI, Hono API, PostgreSQL/Drizzle, WXT browser extension, Tauri desktop companion later.
+- Initial hosted target: Cloudflare Workers for the dashboard/API, Neon PostgreSQL and Neon S3-compatible Object Storage.
+- **Cloudflare R2 is not approved for the initial deployment.** The owner cannot currently complete Cloudflare's R2 payment verification. Do not create an R2 bucket, add an R2 binding, or make it a setup prerequisite unless the owner explicitly confirms the billing restriction is resolved.
+- Use Neon Object Storage behind the portable S3 BlobStore interface for now. Keep the adapter generic so a future move to R2, AWS S3, Backblaze B2 or another provider is possible without rewriting product code.
+- PostgreSQL remains the canonical relational database; do not replace it with D1 just to simplify Cloudflare hosting.
+
+## Design and UX workflow
+
+- The current React/Vite dashboard in apps/web is a temporary development shell, not approved production UI.
+- Google Stitch is the chosen design workflow for the consumer dashboard and onboarding.
+- Before replacing or expanding the current dashboard, review DESIGN.md and docs/design/STITCH_PROJECT_BRIEF.md.
+- Wait for the approved Stitch screen designs and final exported DESIGN.md/code handoff before implementing the full visual system. Do not blindly paste Stitch-exported app code over the existing architecture; adapt components and styles to the current React/Vite TypeScript app.
+- Prioritize a simple one-time onboarding and clear everyday workflows. Use plain language, progressive disclosure and responsive mobile-first layouts.
+- Separate connector statuses for connected, capturing, retrieving context, paused and needs attention. Never imply a provider capability that has not been verified.
+
 ## Current status
 
-- Documentation-first discovery phase.
-- No production application code, cryptographic implementation, or provider integration is complete.
-- The first intended proof is a two-assistant vertical slice that demonstrates detailed capture, encrypted persistence/sync, relevant retrieval, and context continuity.
-- Stack choices are provisional unless accepted in an architecture decision record (ADR).
+- Early implementation foundation: contracts, memory core, initial PostgreSQL schema, Hono API shell, React/Vite placeholder UI and CI exist.
+- Persistent local storage, production cryptography, cloud sync and provider integrations are not complete.
+- The first intended proof is a two-assistant vertical slice that demonstrates detailed capture, encrypted persistence/sync, relevant retrieval and context continuity.
+- Stack and hosting choices are recorded in accepted ADRs.
 
 ## Engineering guidance
 
