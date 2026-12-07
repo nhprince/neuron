@@ -35,7 +35,12 @@ export type IconName =
   | "x"
   | "tag"
   | "filter"
-  | "alert";
+  | "alert"
+  | "key"
+  | "plug"
+  | "eye"
+  | "pause"
+  | "user";
 
 export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   const common = {
@@ -84,6 +89,11 @@ export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
     tag: <><path d="m20 13-7 7-10-10V3h7l10 10Z" /><circle cx="7.5" cy="7.5" r="1" /></>,
     filter: <><path d="M4 6h16M7 12h10M10 18h4" /></>,
     alert: <><path d="M12 3 22 20H2L12 3Z" /><path d="M12 9v5M12 17.5h.01" /></>,
+    key: <><circle cx="7.5" cy="16.5" r="4" /><path d="m10.5 13.5 9-9M17 4l3 3M14.5 6.5 16.5 8.5" /></>,
+    plug: <><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0V8Z" /><path d="M12 16v5" /></>,
+    eye: <><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="3" /></>,
+    pause: <><rect x="6" y="5" width="4" height="14" rx="1.2" /><rect x="14" y="5" width="4" height="14" rx="1.2" /></>,
+    user: <><circle cx="12" cy="8" r="3.8" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" /></>,
   };
 
   return <svg {...common}>{paths[name]}</svg>;
