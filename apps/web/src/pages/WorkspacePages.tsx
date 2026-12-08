@@ -1,6 +1,69 @@
+import { useEffect, useState } from "react";
+import type { MemoryItem } from "@neuron/contracts";
+import { createMemoryPreviewService } from "../dev/memory-preview";
 import { EmptyState, Icon, PageHeading, StatusDot, type ApiState } from "../components/ui";
 
+const kindLabels: Record<string, string> = {
+  profile_fact: "Personal fact",
+  preference: "Preference",
+  goal: "Goal",
+  experience: "Experience",
+  knowledge: "Knowledge",
+  project_overview: "Project overview",
+  feature: "Feature",
+  architecture: "Architecture",
+  technology: "Technology",
+  decision: "Decision",
+  constraint: "Constraint",
+  status: "Status",
+  milestone: "Milestone",
+  risk: "Risk",
+  open_question: "Open question",
+  next_step: "Next step",
+  temporary_context: "Temporary context"
+};
+
+function shortDate(value: string): string {
+  return new Intl.DateTimeFormat(undefined, {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  }).format(new Date(value));
+}
+
 function OverviewPage({ apiState }: { apiState: ApiState }) {
+  // Real domain service over the synthetic preview records, the same one the
+  // Memory Library uses. Counts and activity are computed, never hardcoded.
+  const [service] = useState(() => createMemoryPreviewService());
+  const [total, setTotal] = useState<number | null>(null);
+  const [candidates, setCandidates] = useState(0);
+  const [recent, setRecent] = useState<MemoryItem[]>([]);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    void service
+      .listMemories({ limit: 100 })
+      .then((memories) => {
+        if (!active) return;
+        setTotal(memories.length);
+        setCandidates(memories.filter((memory) => memory.lifecycle === "candidate").length);
+        setRecent(
+          [...memories]
+            .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
+            .slice(0, 4)
+        );
+      })
+      .catch(() => {
+        if (active) setError(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [service]);
+
+  const hasMemories = (total ?? 0) > 0;
+
   return (
     <>
       <PageHeading
@@ -65,12 +128,27 @@ function OverviewPage({ apiState }: { apiState: ApiState }) {
               <span className="workspace-icon workspace-icon-yellow">
                 <Icon name="memory" size={19} />
               </span>
-              <span className="quiet-tag">NOT SET UP</span>
+              <span className="quiet-tag">
+                {total === null ? "LOADING" : `${total} DEMO RECORDS`}
+              </span>
             </div>
             <h3>Memory library</h3>
             <p>A clear, searchable home for the facts and context worth keeping.</p>
             <span className="card-link">
               Explore memory <Icon name="chevron-right" size={15} />
+            </span>
+          </a>
+          <a className="workspace-card" href="/app/setup">
+            <div className="workspace-card-top">
+              <span className="workspace-icon workspace-icon-neutral">
+                <Icon name="plug" size={19} />
+              </span>
+              <span className="quiet-tag">PREVIEW ONLY</span>
+            </div>
+            <h3>Guided setup</h3>
+            <p>The setup flow: your memory space, connecting an assistant, privacy defaults.</p>
+            <span className="card-link">
+              Open setup <Icon name="chevron-right" size={15} />
             </span>
           </a>
           <a className="workspace-card" href="/app/connections">
@@ -113,11 +191,53 @@ function OverviewPage({ apiState }: { apiState: ApiState }) {
               <Icon name="activity" size={17} />
             </span>
           </div>
-          <EmptyState
-            icon="clock"
-            title="Nothing to show just yet"
-            description="When memories are captured or updated, you'll see a clear history here."
-          />
+          {error ? (
+            <EmptyState
+              icon="alert"
+              title="Activity could not be loaded"
+              description="The preview memory repository could not be read."
+              note="Reload the page to try again."
+            />
+          ) : total === null ? (
+            <EmptyState
+              icon="clock"
+              title="Loading activity"
+              description="Reading the preview memory repository."
+            />
+          ) : hasMemories ? (
+            <>
+              <ul className="activity-list">
+                {recent.map((memory) => (
+                  <li key={memory.id}>
+                    <span className="activity-dot" aria-hidden="true" />
+                    <div>
+                      <strong>{memory.title}</strong>
+                      <span>
+                        {kindLabels[memory.kind] ?? memory.kind}
+                        {memory.scope.type === "project"
+                          ? ` · Project · ${memory.scope.projectId}`
+                          : " · Personal memory"}
+                        {" · "}
+                        {shortDate(memory.updatedAt)}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              {candidates > 0 ? (
+                <p className="activity-foot">
+                  {candidates} {candidates === 1 ? "memory" : "memories"} waiting for your review.{" "}
+                  <a href="/app/memory">Review them</a>.
+                </p>
+              ) : null}
+            </>
+          ) : (
+            <EmptyState
+              icon="clock"
+              title="Nothing to show just yet"
+              description="When memories are captured or updated, you'll see a clear history here."
+            />
+          )}
         </article>
         <article className="panel status-panel">
           <div className="panel-heading">
