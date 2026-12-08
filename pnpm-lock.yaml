@@ -38,6 +38,12 @@ importers:
       '@hono/node-server':
         specifier: ^1.19.5
         version: 1.19.19(hono@4.13.23)
+      '@neuron/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@neuron/sync-core':
+        specifier: workspace:*
+        version: link:../../packages/sync-core
       hono:
         specifier: ^4.10.6
         version: 4.13.23
@@ -103,6 +109,12 @@ importers:
         version: link:../memory-core
 
   packages/memory-core:
+    dependencies:
+      '@neuron/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+
+  packages/sync-core:
     dependencies:
       '@neuron/contracts':
         specifier: workspace:*
