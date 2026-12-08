@@ -3857,3 +3857,66 @@ button:disabled {
     font-size: 18px;
   }
 }
+
+/* Overview recent activity ------------------------------------------------- */
+.activity-list {
+  display: grid;
+  gap: 0;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.activity-list li:last-child {
+  border-bottom: 0;
+}
+
+.activity-dot {
+  width: 6px;
+  height: 6px;
+  margin-top: 5px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.activity-list strong {
+  display: block;
+  color: var(--text-strong);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.activity-list span {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-caption);
+  font-size: 11px;
+}
+
+.activity-foot {
+  margin: 13px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-soft);
+  color: var(--text-meta);
+  font-size: 11px;
+}
+
+.activity-foot a {
+  color: var(--focus);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.activity-foot a:hover {
+  color: var(--ink);
+}
