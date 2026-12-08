@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { MemoryItem, ContextRequest } from "@neuron/contracts";
 import { buildContextPacket, buildProjectDossier } from "@neuron/memory-core";
 import { getMemoryPreviewRecords } from "../dev/memory-preview";
@@ -61,7 +62,66 @@ function SectionEntries({
 }
 
 export default function ProjectDossierPage({ projectId }: { projectId: string }) {
-  const records = getMemoryPreviewRecords();
+  // Records are derived by ingesting a synthetic conversation through the real
+  // engine, so the first render has to wait for that work rather than read a
+  // hand-authored list.
+  const [records, setRecords] = useState<MemoryItem[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    void getMemoryPreviewRecords()
+      .then((next) => {
+        if (active) setRecords(next);
+      })
+      .catch(() => {
+        if (active) setLoadError(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (loadError) {
+    return (
+      <>
+        <PageHeading
+          eyebrow="PROJECT KNOWLEDGE"
+          title="Project not found"
+          description="There is no project dossier for this identifier in the current development preview."
+          action={
+            <a className="button button-secondary" href="/app/memory">
+              Back to Memory
+            </a>
+          }
+        />
+        <EmptyState
+          icon="alert"
+          title="The preview dossier could not be loaded"
+          description="The synthetic conversation could not be ingested by the preview engine."
+          note="Reload the page to try again."
+        />
+      </>
+    );
+  }
+
+  if (records === null) {
+    return (
+      <>
+        <PageHeading
+          eyebrow="PROJECT KNOWLEDGE"
+          title="Loading dossier"
+          description="Reading and deriving the project dossier from the preview conversation."
+        />
+        <EmptyState
+          icon="clock"
+          title="Deriving memories"
+          description="Ingesting the synthetic conversation through the extraction pipeline."
+        />
+      </>
+    );
+  }
+
   const dossier = buildProjectDossier(projectId, records);
   const allSections = [
     ...dossier.overview,
