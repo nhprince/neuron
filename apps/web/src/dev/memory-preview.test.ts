@@ -10,7 +10,9 @@ describe("memory development preview", () => {
     expect(all).toHaveLength(15);
     expect(all.some((item) => item.lifecycle === "candidate")).toBe(true);
     expect(all.some((item) => item.lifecycle === "archived")).toBe(true);
-    expect(all.every((item) => item.sourceRefs.every((source) => source.startsWith("demo-source-")))).toBe(true);
+    expect(
+      all.every((item) => item.sourceRefs.every((source) => source.startsWith("demo-source-")))
+    ).toBe(true);
   });
 
   it("searches by memory title and content", async () => {
@@ -32,8 +34,9 @@ describe("memory development preview", () => {
     });
 
     expect(updated.version).toBe(before!.version + 1);
-    expect((await service.getMemory("demo-neuron-004"))?.title)
-      .toBe("PostgreSQL is the canonical database");
+    expect((await service.getMemory("demo-neuron-004"))?.title).toBe(
+      "PostgreSQL is the canonical database"
+    );
   });
 
   it("creates an in-session tombstone for deletion", async () => {

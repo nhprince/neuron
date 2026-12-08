@@ -41,6 +41,7 @@ NEURON must not move plaintext processing to an untrusted backend simply to simp
 ## First proof
 
 A two-assistant vertical slice:
+
 1. User discusses a multi-feature project with Assistant A.
 2. NEURON captures a supported conversation event.
 3. It creates a detailed, source-grounded project dossier.

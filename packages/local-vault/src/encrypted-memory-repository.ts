@@ -1,9 +1,5 @@
 import { memoryItemSchema, type MemoryItem } from "@neuron/contracts";
-import type {
-  IngestionCommit,
-  MemoryRepository,
-  MemoryStore
-} from "@neuron/memory-core";
+import type { IngestionCommit, MemoryRepository, MemoryStore } from "@neuron/memory-core";
 
 /**
  * Opaque encrypted payload returned by a reviewed vault cipher implementation.
@@ -77,7 +73,11 @@ export class VaultIntegrityError extends Error {
 }
 
 function validateEnvelope(envelope: EncryptedMemoryEnvelope): void {
-  if (!envelope.lookupToken || !Number.isSafeInteger(envelope.recordVersion) || envelope.recordVersion < 1) {
+  if (
+    !envelope.lookupToken ||
+    !Number.isSafeInteger(envelope.recordVersion) ||
+    envelope.recordVersion < 1
+  ) {
     throw new VaultIntegrityError("Encrypted memory envelope metadata is invalid.");
   }
   if (!Number.isSafeInteger(envelope.envelopeVersion) || envelope.envelopeVersion < 1) {
@@ -164,26 +164,31 @@ export class EncryptedMemoryRepository implements MemoryStore, MemoryRepository 
     }
 
     const seenMemoryIds = new Set<string>();
-    const encryptedMemories = await Promise.all(commit.memories.map(async (input) => {
-      const memory = memoryItemSchema.parse(input);
-      if (seenMemoryIds.has(memory.id)) {
-        throw new VaultIntegrityError("An ingestion batch contains duplicate memory IDs.");
-      }
-      seenMemoryIds.add(memory.id);
+    const encryptedMemories = await Promise.all(
+      commit.memories.map(async (input) => {
+        const memory = memoryItemSchema.parse(input);
+        if (seenMemoryIds.has(memory.id)) {
+          throw new VaultIntegrityError("An ingestion batch contains duplicate memory IDs.");
+        }
+        seenMemoryIds.add(memory.id);
 
-      const lookupToken = await this.cipher.memoryLookupToken(memory.id);
-      const payload = clonePayload(await this.cipher.encryptMemory(memory));
-      const envelope: EncryptedMemoryEnvelope = {
-        ...payload,
-        lookupToken,
-        recordVersion: memory.version
-      };
-      validateEnvelope(envelope);
-      return envelope;
-    }));
+        const lookupToken = await this.cipher.memoryLookupToken(memory.id);
+        const payload = clonePayload(await this.cipher.encryptMemory(memory));
+        const envelope: EncryptedMemoryEnvelope = {
+          ...payload,
+          lookupToken,
+          recordVersion: memory.version
+        };
+        validateEnvelope(envelope);
+        return envelope;
+      })
+    );
 
     const memoryTokens = encryptedMemories.map((memory) => memory.lookupToken);
-    if (memoryTokens.some((token) => !token) || new Set(memoryTokens).size !== memoryTokens.length) {
+    if (
+      memoryTokens.some((token) => !token) ||
+      new Set(memoryTokens).size !== memoryTokens.length
+    ) {
       throw new VaultIntegrityError("Memory lookup tokens are invalid or collide.");
     }
 
@@ -196,7 +201,9 @@ export class EncryptedMemoryRepository implements MemoryStore, MemoryRepository 
   async compareAndSwap(updatedInput: MemoryItem, expectedVersion: number): Promise<boolean> {
     const updated = memoryItemSchema.parse(updatedInput);
     if (updated.version !== expectedVersion + 1) {
-      throw new VaultIntegrityError("Memory updates must increment the record version exactly once.");
+      throw new VaultIntegrityError(
+        "Memory updates must increment the record version exactly once."
+      );
     }
 
     const lookupToken = await this.cipher.memoryLookupToken(updated.id);
@@ -208,11 +215,7 @@ export class EncryptedMemoryRepository implements MemoryStore, MemoryRepository 
     };
     validateEnvelope(envelope);
 
-    return this.store.compareAndSwapMemory(
-      lookupToken,
-      expectedVersion,
-      cloneEnvelope(envelope)
-    );
+    return this.store.compareAndSwapMemory(lookupToken, expectedVersion, cloneEnvelope(envelope));
   }
 
   private async decryptAndVerify(

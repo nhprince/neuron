@@ -43,17 +43,21 @@ A user's knowledge is fragmented across AI providers. Repeatedly explaining the 
 ## 5. Target users and key jobs
 
 ### Everyday AI user
+
 "I want my assistants to remember my preferences and relevant background so I don't repeat myself."
 
 ### Developer / power user
+
 "I want a new assistant to understand my active projects, stack, architecture, decisions, constraints, prior debugging, and current next steps."
 
 ### AI app developer
+
 "I want a stable, provider-neutral memory API/SDK for my application, without building a complete memory and encryption system myself."
 
 ## 6. Core user journeys
 
 ### Journey A — Initial setup
+
 1. User creates a NEURON account.
 2. Client creates a user-controlled encryption identity and explains recovery.
 3. User installs or activates the supported companion.
@@ -64,6 +68,7 @@ A user's knowledge is fragmented across AI providers. Repeatedly explaining the 
 The target is a single concise setup flow. Provider-specific permission screens and installation steps may still be unavoidable.
 
 ### Journey B — Automatic capture
+
 1. A supported integration observes an authorized conversation/event.
 2. The connector creates a normalized source event.
 3. The memory engine identifies candidate facts, project updates, decisions, preferences, and temporary context.
@@ -74,6 +79,7 @@ The target is a single concise setup flow. Provider-specific permission screens 
 8. The system records a minimal audit event without logging plaintext content.
 
 ### Journey C — Cross-assistant context
+
 1. User starts a relevant task with another connected assistant.
 2. The integration requests context based on current task, project, and provider permissions.
 3. The trusted memory client searches locally and builds a context package.
@@ -82,6 +88,7 @@ The target is a single concise setup flow. Provider-specific permission screens 
 6. The system records which memory IDs were shared, to which provider, and under which policy.
 
 ### Journey D — Memory correction and lifecycle
+
 1. User opens the dashboard or memory manager.
 2. User searches, edits, confirms, merges, expires, exports, or deletes memories.
 3. Changes are versioned and synchronized.
@@ -93,12 +100,14 @@ The target is a single concise setup flow. Provider-specific permission screens 
 Priority notation: **P0** required for first proof/MVP; **P1** important next; **P2** later.
 
 ### Account and device identity
+
 - **P0:** Create a user identity and initialize client-controlled encryption keys.
 - **P0:** Support a documented recovery approach that does not require the service operator to know the user's plaintext key.
 - **P1:** Register multiple devices and revoke a lost device.
 - **P1:** Support safe key rotation and account recovery workflows.
 
 ### Provider integrations
+
 - **P0:** Integrate with two distinct AI clients through available, authorized mechanisms.
 - **P0:** Support explicit memory read, search, and write operations.
 - **P0:** Clearly show integration capabilities and required permissions.
@@ -108,6 +117,7 @@ Priority notation: **P0** required for first proof/MVP; **P1** important next; *
 - **P2:** Broader ecosystem integrations and public SDK.
 
 ### Capture and extraction
+
 - **P0:** Ingest normalized messages/events from a supported source.
 - **P0:** Extract detailed project dossiers: purpose, users, features, architecture, stack, data flow, decisions, constraints, status, milestones, risks, and open questions when present.
 - **P0:** Extract stable preferences, profile facts, decisions, and actionable knowledge.
@@ -118,6 +128,7 @@ Priority notation: **P0** required for first proof/MVP; **P1** important next; *
 - **P2:** Cross-project and personal knowledge graph.
 
 ### Memory management
+
 - **P0:** Store structured, versioned memories locally.
 - **P0:** Search memory by text and metadata locally.
 - **P0:** Build a context package constrained by relevance, permission, and token budget.
@@ -128,6 +139,7 @@ Priority notation: **P0** required for first proof/MVP; **P1** important next; *
 - **P2:** Advanced memory analytics and visual knowledge graph.
 
 ### Synchronization and vault
+
 - **P0:** Encrypt records on the trusted client before remote persistence.
 - **P0:** Sync ciphertext with idempotent versioned operations.
 - **P0:** Handle retries and duplicate delivery safely.
@@ -136,6 +148,7 @@ Priority notation: **P0** required for first proof/MVP; **P1** important next; *
 - **P2:** Self-hosted vault deployment options and admin tooling.
 
 ### User controls and transparency
+
 - **P0:** Export memory in an open documented format.
 - **P0:** View source and confidence for each memory.
 - **P0:** Revoke a provider integration.
@@ -196,6 +209,7 @@ Priority notation: **P0** required for first proof/MVP; **P1** important next; *
 ## 12. MVP acceptance criteria
 
 The first vertical slice is successful when:
+
 1. A user can connect Assistant A through a supported mechanism.
 2. A synthetic or user-authorized conversation about a multi-feature software project is captured.
 3. NEURON extracts a detailed project dossier with architecture, functionality, decisions, constraints, progress, and open items.
@@ -210,6 +224,7 @@ The first vertical slice is successful when:
 ## 13. Success metrics
 
 Measure with opt-in, privacy-preserving telemetry and local evaluation:
+
 - Setup completion rate.
 - Time from install to first successful cross-assistant retrieval.
 - Capture coverage for supported integrations.
@@ -225,17 +240,17 @@ Do not use raw memory content for analytics.
 
 ## 14. Risks and mitigations
 
-| Risk | Mitigation |
-|---|---|
-| Provider does not expose conversation content | Build capability-specific adapters; communicate limitations; do not promise universal capture |
-| MCP tool not invoked automatically | Add explicit auto-capture routes such as supported browser/desktop integrations |
-| Local runtime is unavailable | Queue capture locally and explain degraded behavior; do not silently move plaintext processing to server |
-| Incorrect memory extraction | Provenance, confidence, correction, source retention, evaluation |
-| Sensitive context sent to wrong assistant | Least privilege, scoped retrieval, sensitivity filtering, preview/audit controls |
-| Key loss | Recovery design, device enrollment, user education, encrypted recovery options |
-| Metadata leakage | Minimize, document, and where feasible encrypt metadata |
-| Existing competitors | Differentiate through E2EE, automatic capture, portability, and provider-neutral UX |
-| Brand collision | Legal/domain/package-name clearance before launch |
+| Risk                                          | Mitigation                                                                                               |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Provider does not expose conversation content | Build capability-specific adapters; communicate limitations; do not promise universal capture            |
+| MCP tool not invoked automatically            | Add explicit auto-capture routes such as supported browser/desktop integrations                          |
+| Local runtime is unavailable                  | Queue capture locally and explain degraded behavior; do not silently move plaintext processing to server |
+| Incorrect memory extraction                   | Provenance, confidence, correction, source retention, evaluation                                         |
+| Sensitive context sent to wrong assistant     | Least privilege, scoped retrieval, sensitivity filtering, preview/audit controls                         |
+| Key loss                                      | Recovery design, device enrollment, user education, encrypted recovery options                           |
+| Metadata leakage                              | Minimize, document, and where feasible encrypt metadata                                                  |
+| Existing competitors                          | Differentiate through E2EE, automatic capture, portability, and provider-neutral UX                      |
+| Brand collision                               | Legal/domain/package-name clearance before launch                                                        |
 
 ## 15. Open decisions
 

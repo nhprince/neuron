@@ -135,29 +135,37 @@ export async function runProtocolVectorChecks(vectors, cryptoApi = globalThis.cr
 
   async function hkdf(ikm, salt, info, outputLength) {
     const key = await cryptoApi.subtle.importKey("raw", ikm, "HKDF", false, ["deriveBits"]);
-    return new Uint8Array(await cryptoApi.subtle.deriveBits(
-      { name: "HKDF", hash: "SHA-256", salt, info },
-      key,
-      outputLength * 8
-    ));
+    return new Uint8Array(
+      await cryptoApi.subtle.deriveBits(
+        { name: "HKDF", hash: "SHA-256", salt, info },
+        key,
+        outputLength * 8
+      )
+    );
   }
 
   async function hmac(keyBytes, message) {
     const key = await cryptoApi.subtle.importKey(
-      "raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+      "raw",
+      keyBytes,
+      { name: "HMAC", hash: "SHA-256" },
+      false,
+      ["sign"]
     );
     return new Uint8Array(await cryptoApi.subtle.sign("HMAC", key, message));
   }
 
   async function aesGcmEncrypt(keyBytes, nonce, plaintext, aad) {
-    const key = await cryptoApi.subtle.importKey(
-      "raw", keyBytes, { name: "AES-GCM" }, false, ["encrypt"]
+    const key = await cryptoApi.subtle.importKey("raw", keyBytes, { name: "AES-GCM" }, false, [
+      "encrypt"
+    ]);
+    return new Uint8Array(
+      await cryptoApi.subtle.encrypt(
+        { name: "AES-GCM", iv: nonce, additionalData: aad, tagLength: 128 },
+        key,
+        plaintext
+      )
     );
-    return new Uint8Array(await cryptoApi.subtle.encrypt(
-      { name: "AES-GCM", iv: nonce, additionalData: aad, tagLength: 128 },
-      key,
-      plaintext
-    ));
   }
 
   const hkdfVector = object(vectors.rfc5869_hkdf_sha256_case_1, "RFC5869");
@@ -307,7 +315,10 @@ export async function runProtocolVectorChecks(vectors, cryptoApi = globalThis.cr
 
   const packedMemory = concat(
     ascii("NVM1"),
-    u16(1), u16(1), u16(1), u16(1),
+    u16(1),
+    u16(1),
+    u16(1),
+    u16(1),
     vaultId,
     u64(1),
     u64(1),
@@ -327,13 +338,7 @@ export async function runProtocolVectorChecks(vectors, cryptoApi = globalThis.cr
 
   const recoveryEntropy = fromHex(str(fixture, "recovery_entropy_hex"));
   const recoverySalt = fromHex(str(fixture, "recovery_salt_hex"));
-  const recoveryInfo = concat(
-    ascii("NEURON/VLT/RECOVERY/V1\0"),
-    u16(1),
-    u16(1),
-    vaultId,
-    u64(1)
-  );
+  const recoveryInfo = concat(ascii("NEURON/VLT/RECOVERY/V1\0"), u16(1), u16(1), vaultId, u64(1));
   expectHex("recovery HKDF info", recoveryInfo, str(fixture, "recovery_info_hex"));
   const recoveryKey = await hkdf(recoveryEntropy, recoverySalt, recoveryInfo, 32);
   expectHex("recovery key", recoveryKey, str(fixture, "recovery_key_hex"));
@@ -376,12 +381,16 @@ export async function runProtocolVectorChecks(vectors, cryptoApi = globalThis.cr
   if (packedRecovery.byteLength !== num(fixture, "packed_recovery_envelope_length")) {
     throw new Error("Packed NVR1 length mismatch.");
   }
-  expectHex("packed NVR1 recovery envelope", packedRecovery, str(fixture, "packed_recovery_envelope_hex"));
+  expectHex(
+    "packed NVR1 recovery envelope",
+    packedRecovery,
+    str(fixture, "packed_recovery_envelope_hex")
+  );
   checks.push("packed-nvr1-envelope");
 
-  const decryptKey = await cryptoApi.subtle.importKey(
-    "raw", dek, { name: "AES-GCM" }, false, ["decrypt"]
-  );
+  const decryptKey = await cryptoApi.subtle.importKey("raw", dek, { name: "AES-GCM" }, false, [
+    "decrypt"
+  ]);
   const tampered = Uint8Array.from(contentCiphertext);
   tampered[tampered.length - 1] ^= 0x01;
   let rejected = false;

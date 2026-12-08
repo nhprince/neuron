@@ -54,7 +54,6 @@ NEURON is an open-source, privacy-first, user-owned memory layer intended to pre
 - Separate connector states for connected, capturing, retrieving context, paused and needs attention. Never imply a provider capability that has not been verified.
 - Do not mark a frontend feature complete merely because a mockup or prototype displays it. Wire it to real application state or clearly label it as a not-yet-available capability.
 
-
 ## Current status
 
 - Early implementation foundation: contracts, memory core, initial PostgreSQL schema, Hono API shell, React/Vite placeholder UI and CI exist.
@@ -78,6 +77,7 @@ NEURON is an open-source, privacy-first, user-owned memory layer intended to pre
 ## Before implementation
 
 Read:
+
 - `docs/product/PRD.md`
 - `docs/architecture/SYSTEM_ARCHITECTURE.md`
 - `docs/architecture/MEMORY_MODEL.md`

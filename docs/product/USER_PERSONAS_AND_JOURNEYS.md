@@ -5,12 +5,14 @@
 **Profile:** Uses two or more general AI assistants for personal planning, learning, writing, research, and everyday questions.
 
 **Pain points**
+
 - Repeats stable preferences and background.
 - Has useful context split between assistants.
 - Does not want to manage databases or prompts.
 - Expects setup to be simple and subsequent operation automatic.
 
 **Needs**
+
 - A guided setup with clear permissions.
 - Reliable automatic memory capture for supported clients.
 - Safe defaults for sensitive personal information.
@@ -23,12 +25,14 @@
 **Profile:** Uses multiple AI tools for software development, debugging, research, architecture, and project planning.
 
 **Pain points**
+
 - A new assistant lacks repository and project history.
 - One-line summaries omit implementation details and decisions.
 - Technical constraints and unresolved issues are forgotten.
 - Project context must be manually copied between AI tools.
 
 **Needs**
+
 - Detailed project dossiers.
 - Architecture and decision history.
 - Versioned facts with provenance and timestamps.
@@ -42,12 +46,14 @@
 **Profile:** Builds an AI application and wants persistent user context without implementing a complete memory stack.
 
 **Pain points**
+
 - Different memory behavior across models.
 - Cost and complexity of bespoke memory pipelines.
 - User trust and data ownership challenges.
 - Vendor-specific memory APIs.
 
 **Needs**
+
 - Stable schemas and SDK.
 - Search, write, retrieve, and permission APIs.
 - Local/self-hosted options.

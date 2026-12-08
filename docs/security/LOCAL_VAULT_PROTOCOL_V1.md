@@ -29,18 +29,18 @@ The outer metadata is duplicated inside the packed envelope. On read, every dupl
 
 V1 has no run-time algorithm negotiation. Reject unknown identifiers and versions.
 
-| Identifier | Value | Meaning |
-|---|---:|---|
-| Envelope format | NVM1 | Encrypted memory envelope magic |
-| Recovery format | NVR1 | Recovery envelope magic |
-| Key-bundle format | NVK1 | Serialized vault key bundle magic |
-| Envelope version | 0x0001 | NVM1 version 1 |
-| Recovery version | 0x0001 | NVR1 version 1 |
-| Key-bundle version | 0x0001 | NVK1 version 1 |
-| Content/wrap suite | 0x0001 | AES-256-GCM, 96-bit nonce, 128-bit tag |
-| KDF | Fixed | HKDF-SHA-256 |
-| Lookup MAC | Fixed | HMAC-SHA-256 |
-| Mnemonic | Fixed | BIP-39 English, 24 words, 256-bit entropy |
+| Identifier         |  Value | Meaning                                   |
+| ------------------ | -----: | ----------------------------------------- |
+| Envelope format    |   NVM1 | Encrypted memory envelope magic           |
+| Recovery format    |   NVR1 | Recovery envelope magic                   |
+| Key-bundle format  |   NVK1 | Serialized vault key bundle magic         |
+| Envelope version   | 0x0001 | NVM1 version 1                            |
+| Recovery version   | 0x0001 | NVR1 version 1                            |
+| Key-bundle version | 0x0001 | NVK1 version 1                            |
+| Content/wrap suite | 0x0001 | AES-256-GCM, 96-bit nonce, 128-bit tag    |
+| KDF                |  Fixed | HKDF-SHA-256                              |
+| Lookup MAC         |  Fixed | HMAC-SHA-256                              |
+| Mnemonic           |  Fixed | BIP-39 English, 24 words, 256-bit entropy |
 
 All multibyte integers are unsigned big-endian. Reject any integer that cannot be represented exactly as a JavaScript safe integer. Epoch and record versions must be positive.
 
@@ -73,14 +73,14 @@ The keys must be independent CSPRNG outputs. Do not derive one from the other.
 
 The 94-byte NVK1 value is:
 
-| Offset | Length | Field |
-|---:|---:|---|
-| 0 | 4 | ASCII magic NVK1 |
-| 4 | 2 | bundleVersion = 1 |
-| 6 | 16 | vaultId |
-| 22 | 8 | keyEpoch |
-| 30 | 32 | vaultIndexKey |
-| 62 | 32 | vaultEpochKey |
+| Offset | Length | Field             |
+| -----: | -----: | ----------------- |
+|      0 |      4 | ASCII magic NVK1  |
+|      4 |      2 | bundleVersion = 1 |
+|      6 |     16 | vaultId           |
+|     22 |      8 | keyEpoch          |
+|     30 |     32 | vaultIndexKey     |
+|     62 |     32 | vaultEpochKey     |
 
 Reject unknown versions, incorrect lengths, zero epochs, and trailing bytes. This value is plaintext only in trusted client memory and inside an authenticated-encrypted recovery envelope. Never persist it as plaintext.
 
@@ -100,6 +100,7 @@ The domain strings are ASCII bytes. The final 0x00 is one NUL byte, not the two 
 ### 5.2 Token input and encoding
 
 For each identifier:
+
 - Reject empty values, invalid Unicode scalar sequences, and UTF-8 encodings longer than 4,096 bytes.
 - Encode the exact string as UTF-8. Do not trim, case-fold, or Unicode-normalize it.
 - Let identifierBytes be those UTF-8 bytes.
@@ -111,10 +112,10 @@ ASCII("NEURON/VLT/ID/MEMORY/V1") || 0x00 || vaultId[16] || U32BE(length(identifi
 Before token derivation, memory-core namespaces provider-local event identifiers with the exact sourceEventStorageKey function:
 
 sourceEventStorageKey(event) = JSON.stringify([
-  "neuron-source-event-v1",
-  event.providerId,
-  event.integrationId,
-  event.idempotencyKey
+"neuron-source-event-v1",
+event.providerId,
+event.integrationId,
+event.idempotencyKey
 ])
 
 The returned compact JSON string has no whitespace; its UTF-8 bytes are the identifierBytes for event token derivation. The three-element array is serialized using ECMAScript JSON string serialization as required by the JCS primitive-string rules in RFC 8785; no object-key ordering is involved. Each component must be nonempty and contain only Unicode scalar values (reject lone surrogates). Each component and the final compact tuple must encode to no more than 4,096 UTF-8 bytes. This prevents different runtimes from silently replacing malformed Unicode and prevents identical provider-local idempotency strings from colliding across different providers or integrations. Do not pass the raw idempotencyKey alone.
@@ -175,23 +176,23 @@ Do not use ad-hoc JSON or ambiguous concatenation for AAD. No optional fields or
 
 The existing EncryptedMemoryPayload.ciphertext stores this entire byte string. The header is visible metadata, not encrypted. The encrypted payload and wrapped DEK follow it.
 
-| Offset | Length | Field |
-|---:|---:|---|
-| 0 | 4 | ASCII magic NVM1 |
-| 4 | 2 | envelopeVersion = 1 |
-| 6 | 2 | contentSuiteId = 1 |
-| 8 | 2 | wrapSuiteId = 1 |
-| 10 | 2 | payloadSchemaVersion |
-| 12 | 16 | vaultId |
-| 28 | 8 | recordVersion |
-| 36 | 8 | keyEpoch |
-| 44 | 32 | raw memory lookup token |
-| 76 | 12 | contentNonce |
-| 88 | 4 | contentCiphertextAndTagLength (U32BE) |
-| 92 | variable | contentCiphertextAndTag |
-| after content | 32 | dekWrapSalt |
-| next | 12 | dekWrapNonce |
-| next | 48 | wrappedDEK |
+|        Offset |   Length | Field                                 |
+| ------------: | -------: | ------------------------------------- |
+|             0 |        4 | ASCII magic NVM1                      |
+|             4 |        2 | envelopeVersion = 1                   |
+|             6 |        2 | contentSuiteId = 1                    |
+|             8 |        2 | wrapSuiteId = 1                       |
+|            10 |        2 | payloadSchemaVersion                  |
+|            12 |       16 | vaultId                               |
+|            28 |        8 | recordVersion                         |
+|            36 |        8 | keyEpoch                              |
+|            44 |       32 | raw memory lookup token               |
+|            76 |       12 | contentNonce                          |
+|            88 |        4 | contentCiphertextAndTagLength (U32BE) |
+|            92 | variable | contentCiphertextAndTag               |
+| after content |       32 | dekWrapSalt                           |
+|          next |       12 | dekWrapNonce                          |
+|          next |       48 | wrappedDEK                            |
 
 The content ciphertext length includes its 16-byte authentication tag. It must be at least 16 and no more than 16 MiB + 16. Total envelope length must equal 184 + contentCiphertextAndTagLength. Reject truncated data, trailing bytes, impossible lengths, unknown suite IDs, invalid integers, and any mismatch against outer IndexedDB metadata.
 
@@ -220,17 +221,17 @@ Recreate the recovery envelope whenever vaultEpochKey/keyEpoch changes. The reco
 
 ### 9.2 NVR1 packed recovery envelope
 
-| Offset | Length | Field |
-|---:|---:|---|
-| 0 | 4 | ASCII magic NVR1 |
-| 4 | 2 | recoveryVersion = 1 |
-| 6 | 2 | suiteId = 1 (AES-256-GCM) |
-| 8 | 16 | vaultId |
-| 24 | 8 | keyEpoch |
-| 32 | 32 | recoverySalt |
-| 64 | 12 | recoveryNonce |
-| 76 | 4 | ciphertextAndTagLength = 110 |
-| 80 | 110 | encrypted NVK1 bundle and tag |
+| Offset | Length | Field                         |
+| -----: | -----: | ----------------------------- |
+|      0 |      4 | ASCII magic NVR1              |
+|      4 |      2 | recoveryVersion = 1           |
+|      6 |      2 | suiteId = 1 (AES-256-GCM)     |
+|      8 |     16 | vaultId                       |
+|     24 |      8 | keyEpoch                      |
+|     32 |     32 | recoverySalt                  |
+|     64 |     12 | recoveryNonce                 |
+|     76 |      4 | ciphertextAndTagLength = 110  |
+|     80 |    110 | encrypted NVK1 bundle and tag |
 
 NVR1 is exactly 190 bytes in V1. Reject other lengths, versions, suite IDs, invalid epochs, and trailing data.
 
@@ -251,7 +252,6 @@ Reissuing a recovery envelope alone does not revoke an old recovery secret: an a
 After confirmed recovery-secret compromise, the trusted owner must create a new independent index key, epoch key, and recovery secret; rebuild all memory and event lookup tokens; re-encrypt retained records under fresh per-version DEKs; create a new recovery envelope; and invalidate old device credentials/envelopes under a separately reviewed revocation protocol. This is a full vault-key migration, not a routine epoch rotation.
 
 No rotation can make previously copied plaintext or ciphertext confidential again to an attacker who already obtained the old keys and data. Old backups and copies remain exposed. The user-facing incident flow must state this limitation, and the migration must be tested before it is offered.
-
 
 ## 11. Required vector and failure tests
 

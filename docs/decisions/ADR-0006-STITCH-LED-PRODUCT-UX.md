@@ -17,6 +17,7 @@ After reviewing the handoff, the product owner chose to retain NEURON's own visu
 Build the complete NEURON frontend in the existing React/Vite TypeScript application using the repository-owned design system in root `DESIGN.md`.
 
 The approved visual direction is:
+
 - Warm off-white canvas and clean white content surfaces.
 - Near-black typography and restrained neutral borders.
 - Yellow as NEURON's signature accent, used deliberately for primary actions, selected states, active indicators, and a few meaningful highlights.
@@ -29,6 +30,7 @@ The product functionality and scope do not change because of this visual decisio
 ## Frontend scope
 
 The authenticated product frontend must cover:
+
 1. Welcome and guided setup.
 2. Overview with populated and first-run empty states.
 3. Memory Library, search, filters, detail, and review states.

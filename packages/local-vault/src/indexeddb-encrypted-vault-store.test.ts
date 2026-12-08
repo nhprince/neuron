@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  IndexedDbEncryptedVaultStore
-} from "./indexeddb-encrypted-vault-store";
+import { IndexedDbEncryptedVaultStore } from "./indexeddb-encrypted-vault-store";
 import type {
   EncryptedIngestionCommit,
   EncryptedMemoryEnvelope
@@ -89,7 +87,8 @@ class FakeTransaction {
         request.result = operation();
         request.onsuccess?.(new Event("success"));
       } catch (error) {
-        request.error = error instanceof Error ? error : new Error("Fake IndexedDB request failed.");
+        request.error =
+          error instanceof Error ? error : new Error("Fake IndexedDB request failed.");
         request.onerror?.(new Event("error"));
         this.abort();
       } finally {
@@ -124,10 +123,13 @@ class FakeDatabase {
     contains: (name: string) => this.stores.has(name)
   };
   onversionchange: (() => void) | null = null;
-  private readonly stores = new Map<string, {
-    keyPath: string;
-    records: Map<IDBValidKey, unknown>;
-  }>();
+  private readonly stores = new Map<
+    string,
+    {
+      keyPath: string;
+      records: Map<IDBValidKey, unknown>;
+    }
+  >();
 
   createObjectStore(name: string, options: IDBObjectStoreParameters): IDBObjectStore {
     if (this.stores.has(name)) throw new Error("Object store already exists.");
@@ -141,10 +143,7 @@ class FakeDatabase {
     return store;
   }
 
-  transaction(
-    storeNames: string | string[],
-    _mode?: IDBTransactionMode
-  ): IDBTransaction {
+  transaction(storeNames: string | string[], _mode?: IDBTransactionMode): IDBTransaction {
     const names = Array.isArray(storeNames) ? storeNames : [storeNames];
     for (const name of names) this.getStore(name);
     return new FakeTransaction(this) as unknown as IDBTransaction;
@@ -234,7 +233,9 @@ describe("IndexedDbEncryptedVaultStore", () => {
 
     const reopenedStore = createStore(factory);
     expect(await reopenedStore.listMemoryEnvelopes()).toEqual(commit.memories);
-    expect(await reopenedStore.getMemoryEnvelope("opaque-memory-token")).toEqual(commit.memories[0]);
+    expect(await reopenedStore.getMemoryEnvelope("opaque-memory-token")).toEqual(
+      commit.memories[0]
+    );
     expect(await reopenedStore.hasProcessedEventToken("opaque-event-token")).toBe(true);
 
     const persisted = factory.dump("test-neuron-vault", "memory-envelopes");
@@ -247,17 +248,21 @@ describe("IndexedDbEncryptedVaultStore", () => {
     const factory = new FakeIndexedDbFactory();
     const store = createStore(factory);
 
-    expect(await store.commitIngestion({
-      eventTokens: ["event-a"],
-      memories: [envelope("memory-a")]
-    })).toBe(true);
+    expect(
+      await store.commitIngestion({
+        eventTokens: ["event-a"],
+        memories: [envelope("memory-a")]
+      })
+    ).toBe(true);
 
     // The existing memory makes the second batch a duplicate. Its new event
     // marker must not be written independently.
-    expect(await store.commitIngestion({
-      eventTokens: ["event-b"],
-      memories: [envelope("memory-a")]
-    })).toBe(false);
+    expect(
+      await store.commitIngestion({
+        eventTokens: ["event-b"],
+        memories: [envelope("memory-a")]
+      })
+    ).toBe(false);
 
     expect(await store.hasProcessedEventToken("event-b")).toBe(false);
     expect(await store.listMemoryEnvelopes()).toHaveLength(1);
@@ -268,15 +273,19 @@ describe("IndexedDbEncryptedVaultStore", () => {
     const factory = new FakeIndexedDbFactory();
     const store = createStore(factory);
 
-    expect(await store.commitIngestion({
-      eventTokens: ["event-a"],
-      memories: [envelope("memory-a")]
-    })).toBe(true);
+    expect(
+      await store.commitIngestion({
+        eventTokens: ["event-a"],
+        memories: [envelope("memory-a")]
+      })
+    ).toBe(true);
 
-    expect(await store.commitIngestion({
-      eventTokens: ["event-a"],
-      memories: [envelope("memory-b")]
-    })).toBe(false);
+    expect(
+      await store.commitIngestion({
+        eventTokens: ["event-a"],
+        memories: [envelope("memory-b")]
+      })
+    ).toBe(false);
 
     expect(await store.getMemoryEnvelope("memory-b")).toBeNull();
     await store.close();
@@ -291,21 +300,15 @@ describe("IndexedDbEncryptedVaultStore", () => {
       memories: [envelope("memory-a")]
     });
 
-    expect(await store.compareAndSwapMemory(
-      "memory-a",
-      1,
-      envelope("memory-a", 2, [2, 4, 6])
-    )).toBe(true);
+    expect(
+      await store.compareAndSwapMemory("memory-a", 1, envelope("memory-a", 2, [2, 4, 6]))
+    ).toBe(true);
 
-    expect(await store.compareAndSwapMemory(
-      "memory-a",
-      1,
-      envelope("memory-a", 2, [9, 9, 9])
-    )).toBe(false);
+    expect(
+      await store.compareAndSwapMemory("memory-a", 1, envelope("memory-a", 2, [9, 9, 9]))
+    ).toBe(false);
 
-    expect(await store.getMemoryEnvelope("memory-a")).toEqual(
-      envelope("memory-a", 2, [2, 4, 6])
-    );
+    expect(await store.getMemoryEnvelope("memory-a")).toEqual(envelope("memory-a", 2, [2, 4, 6]));
     await store.close();
   });
 
@@ -320,11 +323,9 @@ describe("IndexedDbEncryptedVaultStore", () => {
 
     // Lifecycle data is encrypted inside the payload; storage only sees the
     // new record version and opaque ciphertext.
-    expect(await store.compareAndSwapMemory(
-      "memory-a",
-      1,
-      envelope("memory-a", 2, [0, 0, 0, 1])
-    )).toBe(true);
+    expect(
+      await store.compareAndSwapMemory("memory-a", 1, envelope("memory-a", 2, [0, 0, 0, 1]))
+    ).toBe(true);
 
     const records = await store.listMemoryEnvelopes();
     expect(records).toHaveLength(1);
@@ -336,23 +337,30 @@ describe("IndexedDbEncryptedVaultStore", () => {
     const factory = new FakeIndexedDbFactory();
     const store = createStore(factory);
 
-    await expect(store.commitIngestion({
-      eventTokens: ["event-a"],
-      memories: [{ ...envelope("memory-a"), ciphertext: new Uint8Array() }]
-    })).rejects.toThrow(/empty ciphertext/i);
+    await expect(
+      store.commitIngestion({
+        eventTokens: ["event-a"],
+        memories: [{ ...envelope("memory-a"), ciphertext: new Uint8Array() }]
+      })
+    ).rejects.toThrow(/empty ciphertext/i);
 
-    await expect(store.commitIngestion({
-      eventTokens: ["event-a", "event-a"],
-      memories: [envelope("memory-a")]
-    })).rejects.toThrow(/duplicate event tokens/i);
+    await expect(
+      store.commitIngestion({
+        eventTokens: ["event-a", "event-a"],
+        memories: [envelope("memory-a")]
+      })
+    ).rejects.toThrow(/duplicate event tokens/i);
 
     expect(await store.listMemoryEnvelopes()).toEqual([]);
     await store.close();
   });
 
   it("requires IndexedDB rather than silently falling back to plaintext storage", () => {
-    expect(() => new IndexedDbEncryptedVaultStore({
-      indexedDB: null
-    })).toThrow(/IndexedDB is unavailable/i);
+    expect(
+      () =>
+        new IndexedDbEncryptedVaultStore({
+          indexedDB: null
+        })
+    ).toThrow(/IndexedDB is unavailable/i);
   });
 });

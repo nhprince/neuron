@@ -5,6 +5,7 @@ This package defines portable PostgreSQL tables using Drizzle ORM.
 ## Privacy boundary
 
 The database schema is intentionally designed around encrypted sync events:
+
 - The server stores opaque ciphertext, envelope versions, device identifiers, and monotonic cursors.
 - It does not store searchable memory text, project names, memory categories, plaintext transcripts, or semantic embeddings.
 - Device public keys may be stored. Device private keys and plaintext vault keys must never be stored.

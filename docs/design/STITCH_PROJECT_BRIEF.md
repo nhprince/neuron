@@ -26,6 +26,7 @@ Do not promise universal capture. The UI must distinguish connection, capture an
 ## Information architecture
 
 Use four primary destinations:
+
 - **Overview** — system status, recent memory activity, connected assistant health and the next useful action.
 - **Memory** — profile memory, projects, facts, decisions, preferences, and items needing review.
 - **Connections** — connected assistants with separate capture and retrieval capabilities, permissions, pause/reconnect controls and last activity.
@@ -44,6 +45,7 @@ A calm welcome screen explaining: "Your assistants can share context, without yo
 ### 2. Guided connection flow
 
 A simple 3-step setup:
+
 1. Create the user's private memory space and explain recovery in plain language.
 2. Connect the first assistant using its supported provider flow.
 3. Choose sensible privacy defaults and finish.
@@ -53,6 +55,7 @@ Show connector capability labels before the user connects: captures conversation
 ### 3. Overview — populated state
 
 A calm overview with:
+
 - Overall memory status and last successful sync/capture.
 - A small "Connected assistants" summary.
 - Recent memory changes (not raw transcripts).
@@ -73,6 +76,7 @@ A searchable, filterable list with clear categories: Profile, Preferences, Proje
 ### 6. Project dossier detail
 
 A high-quality project view that preserves technical depth without overwhelming users. Sections:
+
 - Overview
 - Features and functionality
 - Architecture and data flow
@@ -89,6 +93,7 @@ Show source/provenance for facts. Make the dossier easy to scan, with progressiv
 ### 7. Connections
 
 Cards for supported AI assistants. Each card shows separate statuses:
+
 - Connected / needs attention / paused.
 - Capturing conversations: supported, limited or unsupported.
 - Providing context: supported, limited or unsupported.
@@ -100,6 +105,7 @@ Provide clear actions for connect, pause, reconnect, configure permissions and d
 ### 8. Privacy and ownership
 
 Explain clearly:
+
 - Memory is encrypted on the user's trusted device before cloud synchronization.
 - The managed vault is intended to hold ciphertext only.
 - The connected AI provider can see context intentionally sent to it.
@@ -111,6 +117,7 @@ Include device list, recovery status, connected provider access, per-provider me
 ### 9. Mobile responsive views
 
 Create mobile versions at approximately 390px width for:
+
 - Overview
 - Memory library
 - Project dossier
@@ -133,6 +140,7 @@ Link the main path so it can be played:
 Welcome → Setup → Connect assistant → Privacy defaults → Overview → Memory library → Project dossier → Connections → Privacy.
 
 Show representative interactions:
+
 - Connect an assistant.
 - Pause capture.
 - Open a memory and inspect its source.

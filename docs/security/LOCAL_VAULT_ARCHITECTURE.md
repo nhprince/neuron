@@ -47,6 +47,7 @@
 ### Trusted client
 
 The browser or future desktop companion is responsible for:
+
 - vault unlock and key lifecycle;
 - source-event normalization and deduplication;
 - memory extraction, validation, consolidation, and indexing;
@@ -124,6 +125,7 @@ A server-side cursor is not enough to prove a client has not been rolled back. D
 ## 7. Metadata exposure
 
 The cloud may observe:
+
 - account/device identifiers and their relationships;
 - opaque memory and event tokens;
 - key epoch and envelope/schema versions;
@@ -135,6 +137,7 @@ Stable lookup tokens intentionally leak equality/frequency patterns. Record type
 ## 8. Browser and supply-chain controls
 
 Before production use:
+
 - serve the authenticated app over a secure context;
 - use a restrictive Content Security Policy and avoid runtime CDN scripts;
 - evaluate Trusted Types and remove unsafe DOM sinks;
@@ -150,6 +153,7 @@ A non-extractable Web Crypto key is not a defense against hostile same-origin co
 ## 9. Required tests and release gates
 
 Before any production user data is stored:
+
 - independent review of protocol, key hierarchy, encoding, nonce lifecycle, recovery, and revocation;
 - fixed test vectors for HKDF labels, token derivation, content encryption, DEK wrapping, and recovery;
 - authentication failures for wrong key, vault ID, token, record version, epoch, AAD, or cipher suite;

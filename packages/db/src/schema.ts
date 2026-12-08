@@ -111,14 +111,8 @@ export const vaultEvents = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
   },
   (table) => ({
-    idempotency: uniqueIndex("vault_events_idempotency_uidx").on(
-      table.accountId,
-      table.eventId
-    ),
-    accountCursor: index("vault_events_account_cursor_idx").on(
-      table.accountId,
-      table.cursor
-    ),
+    idempotency: uniqueIndex("vault_events_idempotency_uidx").on(table.accountId, table.eventId),
+    accountCursor: index("vault_events_account_cursor_idx").on(table.accountId, table.cursor),
     deviceFk: foreignKey({
       name: "vault_events_device_fk",
       columns: [table.accountId, table.deviceId],
@@ -159,7 +153,9 @@ export const syncCursors = pgTable(
       .notNull()
       .references(() => accounts.id, { onDelete: "cascade" }),
     deviceId: text("device_id").notNull(),
-    lastAcknowledgedCursor: bigint("last_acknowledged_cursor", { mode: "number" }).notNull().default(0),
+    lastAcknowledgedCursor: bigint("last_acknowledged_cursor", { mode: "number" })
+      .notNull()
+      .default(0),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow()
   },
   (table) => ({

@@ -23,7 +23,9 @@ const harnessSource = await readFile(harnessPath, "utf8");
 const server = createServer((request, response) => {
   if (request.url === "/") {
     response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-    response.end("<!doctype html><html><head><meta charset=\"utf-8\"></head><body>NEURON protocol vector runner</body></html>");
+    response.end(
+      '<!doctype html><html><head><meta charset="utf-8"></head><body>NEURON protocol vector runner</body></html>'
+    );
     return;
   }
 
@@ -89,7 +91,9 @@ try {
       }
       process.stdout.write(`PASS ${name}: ${checks.length} protocol checks\n`);
     } catch (error) {
-      failures.push(`${name}: ${error instanceof Error ? error.stack ?? error.message : String(error)}`);
+      failures.push(
+        `${name}: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`
+      );
       process.stderr.write(`FAIL ${name}\n`);
     } finally {
       await browser?.close();
@@ -97,7 +101,7 @@ try {
   }
 } finally {
   await new Promise((resolveClose, rejectClose) => {
-    server.close((error) => error ? rejectClose(error) : resolveClose());
+    server.close((error) => (error ? rejectClose(error) : resolveClose()));
   });
 }
 

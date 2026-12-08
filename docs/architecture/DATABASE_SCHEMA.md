@@ -12,16 +12,21 @@ The managed database is a synchronization index and ciphertext store, not a plai
 ## Tables
 
 ### accounts
+
 Opaque NEURON account IDs and service timestamps. Authentication provider records remain separate.
 
 ### devices
+
 Per-account registered devices and public keys. Public keys are not secrets. Private keys and plaintext vault keys must never be stored here.
 
 ### vault_key_envelopes
+
 Encrypted vault-key envelopes addressed to a particular recipient device and key epoch. The service stores and forwards the envelope but cannot unwrap it.
 
 ### vault_events
+
 Append-only encrypted event log:
+
 - Monotonic server cursor for efficient pagination.
 - Opaque client event ID for idempotency.
 - Device identifier for authorization/audit.
@@ -31,9 +36,11 @@ Append-only encrypted event log:
 The server does not parse memory operations. Record identifiers, operation type, and payload metadata are part of the encrypted event payload. This allows device sync without requiring semantic database queries.
 
 ### encrypted_blobs
+
 Opaque S3-compatible object references for encrypted attachments, source archives, or large memory payloads. Object keys must be random and must not contain user IDs, project names, or other personal metadata.
 
 ### sync_cursors
+
 Per-device acknowledged sync cursor.
 
 ## Why an append-only event log?

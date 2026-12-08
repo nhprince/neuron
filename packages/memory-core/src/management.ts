@@ -64,10 +64,7 @@ function includesProject(memory: MemoryItem, projectId?: string): boolean {
   return memory.scope.projectId === projectId;
 }
 
-function filterMemories(
-  memories: MemoryItem[],
-  options: MemoryListOptions
-): MemoryItem[] {
+function filterMemories(memories: MemoryItem[], options: MemoryListOptions): MemoryItem[] {
   return memories
     .filter((memory) => options.includeDeleted || memory.lifecycle !== "deleted")
     .filter((memory) => !options.lifecycle || options.lifecycle.includes(memory.lifecycle))
@@ -114,14 +111,19 @@ export function searchMemoryLibrary(
       }
 
       const normalizedQuery = query.normalize("NFKC").toLocaleLowerCase().trim();
-      if (normalizedQuery.length > 2 && memory.title.toLocaleLowerCase().includes(normalizedQuery)) {
+      if (
+        normalizedQuery.length > 2 &&
+        memory.title.toLocaleLowerCase().includes(normalizedQuery)
+      ) {
         score += 7;
       }
 
       return { memory, score };
     })
     .filter((result) => result.score > 0)
-    .sort((a, b) => b.score - a.score || Date.parse(b.memory.updatedAt) - Date.parse(a.memory.updatedAt))
+    .sort(
+      (a, b) => b.score - a.score || Date.parse(b.memory.updatedAt) - Date.parse(a.memory.updatedAt)
+    )
     .slice(0, options.limit ?? 100)
     .map((result) => result.memory);
 }
@@ -136,10 +138,7 @@ export class MemoryManagementService {
     return filterMemories(await this.repository.listMemories(), options);
   }
 
-  async searchMemories(
-    query: string,
-    options: MemorySearchOptions = {}
-  ): Promise<MemoryItem[]> {
+  async searchMemories(query: string, options: MemorySearchOptions = {}): Promise<MemoryItem[]> {
     return searchMemoryLibrary(query, await this.repository.listMemories(), options);
   }
 
@@ -192,9 +191,10 @@ export class MemoryManagementService {
       return memoryItemSchema.parse({
         ...current,
         epistemicStatus: "confirmed",
-        lifecycle: current.lifecycle === "candidate" || current.lifecycle === "stale"
-          ? "active"
-          : current.lifecycle,
+        lifecycle:
+          current.lifecycle === "candidate" || current.lifecycle === "stale"
+            ? "active"
+            : current.lifecycle,
         updatedAt: this.clock().toISOString(),
         version: current.version + 1
       });
@@ -202,12 +202,11 @@ export class MemoryManagementService {
   }
 
   async archiveMemory(id: string, expectedVersion: number): Promise<MemoryItem> {
-    return this.transitionLifecycle(
-      id,
-      expectedVersion,
-      "archived",
-      ["candidate", "active", "stale"]
-    );
+    return this.transitionLifecycle(id, expectedVersion, "archived", [
+      "candidate",
+      "active",
+      "stale"
+    ]);
   }
 
   async restoreMemory(id: string, expectedVersion: number): Promise<MemoryItem> {
@@ -219,12 +218,13 @@ export class MemoryManagementService {
    * must retain enough authenticated metadata to propagate deletion during sync.
    */
   async deleteMemory(id: string, expectedVersion: number): Promise<MemoryItem> {
-    return this.transitionLifecycle(
-      id,
-      expectedVersion,
-      "deleted",
-      ["candidate", "active", "stale", "archived", "superseded"]
-    );
+    return this.transitionLifecycle(id, expectedVersion, "deleted", [
+      "candidate",
+      "active",
+      "stale",
+      "archived",
+      "superseded"
+    ]);
   }
 
   private async transitionLifecycle(

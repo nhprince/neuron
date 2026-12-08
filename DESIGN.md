@@ -219,6 +219,7 @@ Use 8–16px corner radii for controls and cards. Reserve pill shapes for compac
 ## Do's and Don'ts
 
 Do:
+
 - Make first-run setup short, guided and jargon-free.
 - Show the next useful action and the system's current state.
 - Let users inspect, correct, export and delete memories.
@@ -227,6 +228,7 @@ Do:
 - Keep the authenticated app calm and the public marketing site expressive.
 
 Don't:
+
 - Use sci-fi motifs, glowing neon, brain/network stock illustrations, excessive gradients or glassmorphism in the app.
 - Fill the overview with fake counts, charts or empty placeholder metrics.
 - Hide capture and sharing permissions behind a generic "connected" indicator.

@@ -41,10 +41,16 @@ export default function WelcomePage() {
     <main className="welcome-page">
       <header className="welcome-nav">
         <a className="brand" href="/" aria-label="NEURON home">
-          <span className="brand-mark"><Icon name="command" size={18} /></span>
-          <span className="brand-name">neuron<span>.</span></span>
+          <span className="brand-mark">
+            <Icon name="command" size={18} />
+          </span>
+          <span className="brand-name">
+            neuron<span>.</span>
+          </span>
         </a>
-        <a className="button button-quiet" href="/app">Skip to preview</a>
+        <a className="button button-quiet" href="/app">
+          Skip to preview
+        </a>
       </header>
 
       <section className="welcome-hero">
@@ -55,15 +61,16 @@ export default function WelcomePage() {
             <span> without you repeating yourself.</span>
           </h1>
           <p className="welcome-lede">
-            NEURON keeps the knowledge, preferences and project details you build across
-            AI tools in one place you control — so a different assistant can pick up
-            where you left off.
+            NEURON keeps the knowledge, preferences and project details you build across AI tools in
+            one place you control — so a different assistant can pick up where you left off.
           </p>
           <div className="welcome-actions">
             <a className="button button-primary" href="/setup">
               Set up NEURON <Icon name="arrow-right" size={16} />
             </a>
-            <a className="button button-secondary" href="/app">Look around first</a>
+            <a className="button button-secondary" href="/app">
+              Look around first
+            </a>
           </div>
           <p className="welcome-note">
             <Icon name="info" size={14} />
@@ -73,7 +80,9 @@ export default function WelcomePage() {
 
         <aside className="welcome-panel" aria-label="What NEURON promises you">
           <div className="welcome-panel-heading">
-            <span className="welcome-panel-mark"><Icon name="shield" size={17} /></span>
+            <span className="welcome-panel-mark">
+              <Icon name="shield" size={17} />
+            </span>
             <h2>The promise behind this</h2>
           </div>
           <ul className="welcome-promise-list">
@@ -90,19 +99,23 @@ export default function WelcomePage() {
             ))}
           </ul>
           <p className="welcome-panel-foot">
-            NEURON cannot capture a conversation a provider does not let it see, and it
-            will never show a connection as working before that has been verified.
+            NEURON cannot capture a conversation a provider does not let it see, and it will never
+            show a connection as working before that has been verified.
           </p>
         </aside>
       </section>
 
       <section className="welcome-steps" aria-labelledby="welcome-steps-title">
-        <p className="eyebrow" id="welcome-steps-title">WHAT HAPPENS WHEN YOU SET UP</p>
+        <p className="eyebrow" id="welcome-steps-title">
+          WHAT HAPPENS WHEN YOU SET UP
+        </p>
         <ol className="welcome-step-list">
           {steps.map((step, index) => (
             <li key={step.title}>
               <span className="welcome-step-number">{index + 1}</span>
-              <span className="welcome-step-icon"><Icon name={step.icon} size={17} /></span>
+              <span className="welcome-step-icon">
+                <Icon name={step.icon} size={17} />
+              </span>
               <div>
                 <strong>{step.title}</strong>
                 <p>{step.body}</p>
