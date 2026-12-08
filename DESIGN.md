@@ -25,6 +25,27 @@ colors:
   danger-soft: "#FDECEC"
   info: "#315F91"
   info-soft: "#EAF2FB"
+  text-strong: "#4D4D45"
+  text-secondary: "#66665E"
+  text-body: "#77776F"
+  text-meta: "#8A8A82"
+  text-caption: "#A0A097"
+  border-soft: "#F0F0EB"
+  border-tint: "#E9E2C6"
+  border-accent: "#E9D98A"
+  surface-tint: "#FFFCF0"
+  surface-selected: "#FFFCED"
+  surface-hover: "#FAFAF7"
+  surface-badge: "#F4F4EF"
+  surface-input: "#FFFEFC"
+  danger-text: "#994444"
+  danger-hover: "#982D2D"
+  success-text: "#286B49"
+  info-text: "#45647D"
+  icon-tint: "#71601C"
+  icon-tint-soft: "#806700"
+  badge-tint: "#715900"
+  notice-strong: "#383323"
 typography:
   display:
     fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
@@ -127,11 +148,28 @@ Use descriptive empty states that explain the next useful step. Use specific but
 
 Use the semantic tokens above consistently.
 
+NEURON's tokens have two layers:
+
+- **Semantic tokens** (`ink`, `text`, `canvas`, `surface`, `border`, `primary`, `success`,
+  `warning`, `danger`, `info`, `focus`, …) are the vocabulary components should use. They
+  name a role, and nothing else.
+- **Extended tokens** (`text-strong`, `text-body`, `text-meta`, `text-caption`, `border-soft`,
+  `surface-tint`, `surface-selected`, `danger-text`, …) name additional steps of the warm
+  neutral, yellow-tint and semantic families. They exist because the product genuinely uses
+  more steps than the short list: a warm off-white canvas family, a stepped neutral text
+  ladder, yellow-tinted selection surfaces, and darker text variants for semantic states.
+  They were added after an audit found the product rendering ~230 distinct colours while
+  this document described 22.
+
+Components should prefer the semantic layer. Reach for an extended step only when the
+semantic token is the wrong weight for the job, and say so in a comment.
+
 - **Canvas and surfaces:** Use the warm neutral canvas for the application background, white for primary content surfaces, and the soft neutral surface for grouped areas and secondary controls.
 - **Yellow signature accent:** Use primary yellow for the main call to action, important selected states, active navigation indicators, key highlights, and a small number of meaningful emphasis points. Pair yellow fills with near-black text and icons.
 - **Soft yellow:** Use the pale yellow token for selected navigation backgrounds, selected filters, gentle highlights, and non-critical emphasis.
 - **Neutral structure:** Use near-black text, muted supporting text, and restrained borders to establish hierarchy. Do not use yellow as body text on white.
-- **Semantic states:** Keep success, warning, danger, and informational colors distinct from the brand accent. A yellow brand button must not be mistaken for a warning state.
+- **Neutral text ladder:** `text-strong` → `text` → `text-secondary` → `text-body` → `text-muted` → `text-meta` → `text-subtle` → `text-caption` runs dark to light. Pick one step per role and keep it consistent; do not introduce a new grey because one value looks slightly better in one place.
+- **Semantic states:** Keep success, warning, danger, and informational colors distinct from the brand accent. A yellow brand button must not be mistaken for a warning state. Use `success-text`, `danger-text` and `info-text` when a state needs text-on-white rather than text-on-soft.
 - **Focus:** Use the darker focus token or another clearly visible outline for keyboard focus; do not rely on a pale yellow glow.
 
 Do not use large saturated yellow panels as default backgrounds. Avoid using yellow for every icon, border, badge, or decorative shape. Yellow should be recognizable because it is intentional and relatively scarce.

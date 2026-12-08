@@ -13,3 +13,7 @@ coverage/
 .wrangler/
 .tauri/
 target/
+
+# Playwright MCP server scratch output
+.playwright-mcp/
+
