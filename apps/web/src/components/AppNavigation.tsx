@@ -22,7 +22,9 @@ export function AppSidebar({ activePage }: { activePage: Page }) {
 
       <div className="sidebar-bottom">
         <div className="sidebar-trust">
-          <span className="trust-icon"><Icon name="shield" size={17} /></span>
+          <span className="trust-icon">
+            <Icon name="shield" size={17} />
+          </span>
           <div>
             <strong>Your memory, your call.</strong>
             <p>Built around your ownership.</p>

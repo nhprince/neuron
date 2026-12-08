@@ -22,9 +22,33 @@ export interface RankingOptions {
 }
 
 const STOP_WORDS = new Set([
-  "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "in",
-  "into", "is", "it", "of", "on", "or", "our", "that", "the", "this",
-  "to", "was", "we", "with", "you", "your"
+  "a",
+  "an",
+  "and",
+  "are",
+  "as",
+  "at",
+  "be",
+  "by",
+  "for",
+  "from",
+  "in",
+  "into",
+  "is",
+  "it",
+  "of",
+  "on",
+  "or",
+  "our",
+  "that",
+  "the",
+  "this",
+  "to",
+  "was",
+  "we",
+  "with",
+  "you",
+  "your"
 ]);
 
 function tokenize(value: string): string[] {
@@ -51,7 +75,12 @@ function isAllowed(item: MemoryItem, options: RankingOptions, now: number): bool
   return true;
 }
 
-function scoreItem(queryTokens: string[], query: string, item: MemoryItem, projectId?: string): number {
+function scoreItem(
+  queryTokens: string[],
+  query: string,
+  item: MemoryItem,
+  projectId?: string
+): number {
   const titleTokens = tokenize(item.title);
   const contentTokens = tokenize(item.content);
   const tagTokens = item.tags.flatMap(tokenize);
@@ -69,7 +98,10 @@ function scoreItem(queryTokens: string[], query: string, item: MemoryItem, proje
   const normalizedQuery = query.toLocaleLowerCase().trim();
   if (normalizedQuery.length > 3 && item.title.toLocaleLowerCase().includes(normalizedQuery)) {
     score += 7;
-  } else if (normalizedQuery.length > 3 && item.content.toLocaleLowerCase().includes(normalizedQuery)) {
+  } else if (
+    normalizedQuery.length > 3 &&
+    item.content.toLocaleLowerCase().includes(normalizedQuery)
+  ) {
     score += 3;
   }
 
@@ -98,7 +130,9 @@ export function rankMemories(
       score: scoreItem(queryTokens, query, item, options.projectId)
     }))
     .filter((result) => result.score > 0)
-    .sort((a, b) => b.score - a.score || Date.parse(b.item.updatedAt) - Date.parse(a.item.updatedAt))
+    .sort(
+      (a, b) => b.score - a.score || Date.parse(b.item.updatedAt) - Date.parse(a.item.updatedAt)
+    )
     .slice(0, options.limit ?? 20);
 }
 

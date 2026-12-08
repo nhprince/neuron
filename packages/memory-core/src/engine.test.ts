@@ -81,7 +81,7 @@ describe("MemoryEngine", () => {
     expect(result.proposed).toHaveLength(0);
     expect(result.accepted[0]?.lifecycle).toBe("active");
     expect(result.accepted[0]?.sourceRefs).toEqual(["source-event-1"]);
-    expect((await store.listMemories())).toHaveLength(1);
+    expect(await store.listMemories()).toHaveLength(1);
   });
 
   it("keeps inferred, low-confidence, and sensitive memories as proposals", async () => {
@@ -124,7 +124,7 @@ describe("MemoryEngine", () => {
     expect(extractionCount).toBe(1);
     expect(second.accepted).toHaveLength(0);
     expect(second.duplicateEventCount).toBe(1);
-    expect((await store.listMemories())).toHaveLength(1);
+    expect(await store.listMemories()).toHaveLength(1);
   });
 
   it("rejects memory candidates whose evidence is outside the ingestion batch", async () => {
@@ -140,23 +140,29 @@ describe("MemoryEngine", () => {
   });
 
   it("rejects malformed Unicode and oversized namespaced source event keys", () => {
-    expect(() => sourceEventStorageKey({
-      providerId: "assistant-\ud800",
-      integrationId: "connector",
-      idempotencyKey: "message-1"
-    })).toThrow(/invalid Unicode/i);
+    expect(() =>
+      sourceEventStorageKey({
+        providerId: "assistant-\ud800",
+        integrationId: "connector",
+        idempotencyKey: "message-1"
+      })
+    ).toThrow(/invalid Unicode/i);
 
-    expect(() => sourceEventStorageKey({
-      providerId: "assistant",
-      integrationId: "connector",
-      idempotencyKey: "x".repeat(4097)
-    })).toThrow(/size limit/i);
+    expect(() =>
+      sourceEventStorageKey({
+        providerId: "assistant",
+        integrationId: "connector",
+        idempotencyKey: "x".repeat(4097)
+      })
+    ).toThrow(/size limit/i);
 
-    expect(() => sourceEventStorageKey({
-      providerId: "",
-      integrationId: "connector",
-      idempotencyKey: "message-1"
-    })).toThrow(/cannot be empty/i);
+    expect(() =>
+      sourceEventStorageKey({
+        providerId: "",
+        integrationId: "connector",
+        idempotencyKey: "message-1"
+      })
+    ).toThrow(/cannot be empty/i);
   });
 
   it("namespaces identical provider-local idempotency keys by provider and integration", async () => {
@@ -191,10 +197,7 @@ describe("MemoryEngine", () => {
 
     expect(result.duplicateEventCount).toBe(0);
     expect(result.conflict).toBe(false);
-    expect(committedKeys).toEqual([
-      sourceEventStorageKey(first),
-      sourceEventStorageKey(second)
-    ]);
+    expect(committedKeys).toEqual([sourceEventStorageKey(first), sourceEventStorageKey(second)]);
     expect(new Set(committedKeys).size).toBe(2);
   });
 

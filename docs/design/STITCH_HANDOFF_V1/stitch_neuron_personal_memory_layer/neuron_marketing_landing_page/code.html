@@ -1,652 +1,1129 @@
-<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NEURON — One memory. Every intelligence.</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'ink': '#17202A',
-        'text': '#202A35',
-        'text-muted': '#556070',
-        'text-subtle': '#667085',
-        'canvas': '#F6F7F9',
-        'surface': '#FFFFFF',
-        'surface-soft': '#F0F2F5',
-        'border': '#E4E7EC',
-        'border-strong': '#D0D5DD',
-        'primary': '#405BD8',
-        'primary-hover': '#334CC0',
-        'primary-soft': '#EEF1FF',
-        'primary-contrast': '#FFFFFF',
-        'success': '#126E4B',
-        'success-soft': '#EAF7F0',
-        'warning': '#8F530B',
-        'warning-soft': '#FFF5E5',
-        'danger': '#C13B42',
-        'danger-soft': '#FFF0F0',
-        'info': '#3566A8',
-        'info-soft': '#EFF6FF',
-      },
-      borderRadius: {
-        'xs': '6px',
-        'sm': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '20px',
-        'pill': '999px',
-      },
-      spacing: {
-        'xs': '4px',
-        'sm': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '20px',
-        '2xl': '24px',
-        '3xl': '32px',
-        '4xl': '40px',
-        '5xl': '48px',
-        '6xl': '64px',
-      },
-      fontFamily: {
-        'display': ['"Inter"', 'sans-serif'],
-        'heading': ['"Inter"', 'sans-serif'],
-        'body': ['"Inter"', 'sans-serif'],
-        'label': ['"Inter"', 'sans-serif'],
-        'caption': ['"Inter"', 'sans-serif'],
-      },
-      fontSize: {
-        'display': ['36px', { lineHeight: '1.12', letterSpacing: '-0.035em', fontWeight: '650' }],
-        'display-mobile': ['28px', { lineHeight: '1.18', letterSpacing: '-0.025em', fontWeight: '650' }],
-        'heading-lg': ['24px', { lineHeight: '1.25', letterSpacing: '-0.025em', fontWeight: '650' }],
-        'heading-md': ['18px', { lineHeight: '1.35', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
-        'body': ['14px', { lineHeight: '1.55', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '1.5', fontWeight: '400' }],
-        'label': ['12px', { lineHeight: '1.4', fontWeight: '550' }],
-        'caption': ['12px', { lineHeight: '1.45', fontWeight: '400' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '220ms',
-        'surface-exit': '150ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
-    .hero-glow { background: radial-gradient(60% 50% at 50% 42%, rgba(64, 91, 216, 0.22) 0%, rgba(23, 32, 42, 0) 100%); }
-    .fragment-card { transition: transform 180ms ease-out, opacity 220ms ease-out, border-color 150ms ease-out; will-change: transform, opacity; }
-    .reveal-layer { transition: transform 500ms cubic-bezier(0.2, 0, 0, 1), opacity 500ms cubic-bezier(0.2, 0, 0, 1); }
-    @media (prefers-reduced-motion: reduce) {
-      .fragment-card, .reveal-layer { transition: none !important; transform: none !important; opacity: 1 !important; }
-    }
-  </style>
-</head>
-<body class="bg-ink text-text font-body antialiased selection:bg-primary selection:text-primary-contrast">
-  <!-- Subtle Scroll Progress Indicator -->
-  <div class="fixed top-0 inset-x-0 z-50 h-[3px] bg-ink/20 pointer-events-none">
-    <div id="scroll-progress" class="h-full bg-primary w-0"></div>
-  </div>
-
-  <!-- SECTION 01 — The Cinematic Opening -->
-  <section id="top" class="relative min-h-[1024px] bg-ink text-primary-contrast overflow-hidden flex flex-col justify-between hero-glow" data-stitch-vh="min-h-[1024px]===min-h-screen">
-    <!-- Top Navigation Bar -->
-    <header class="relative z-20 w-full max-w-[1200px] mx-auto px-2xl h-[72px] flex items-center justify-between">
-      <a href="#top" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
-        <span class="w-2xl h-2xl rounded-sm bg-primary text-primary-contrast inline-flex items-center justify-center">
-          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
-        </span>
-        <span data-design-text-token="heading-md" class="font-heading text-heading-md text-primary-contrast tracking-tight">NEURON</span>
-      </a>
-
-      <nav aria-label="Marketing navigation" class="hidden md:flex items-center gap-2xl">
-        <a href="#transformation" class="font-label text-label text-surface-soft/80 hover:text-primary-contrast transition-colors duration-state-change">Product</a>
-        <a href="#how-it-works" class="font-label text-label text-surface-soft/80 hover:text-primary-contrast transition-colors duration-state-change">How it works</a>
-        <a href="#privacy" class="font-label text-label text-surface-soft/80 hover:text-primary-contrast transition-colors duration-state-change">Privacy</a>
-        <a href="#bigger-picture" class="font-label text-label text-surface-soft/80 hover:text-primary-contrast transition-colors duration-state-change">About</a>
-      </nav>
-
-      <div class="flex items-center gap-sm">
-        <a href="../overview-populated/OverviewPopulated.html" class="inline-flex items-center justify-center h-[36px] px-md rounded-md font-label text-label text-surface-soft/80 hover:text-primary-contrast transition-colors duration-state-change">Sign in</a>
-        <a href="../welcome/Welcome.html" class="inline-flex items-center justify-center h-[36px] px-lg rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label transition-colors duration-state-change">Get started</a>
-      </div>
-    </header>
-
-    <!-- Hero Typography + Spatial Fragments -->
-    <div class="relative z-10 w-full max-w-[1200px] mx-auto px-2xl py-4xl grid grid-cols-1 lg:grid-cols-12 gap-3xl items-center flex-1">
-      <!-- Primary Communication Element -->
-      <div class="lg:col-span-6 flex flex-col gap-xl">
-        <p data-design-text-token="label" class="font-label text-label tracking-widest uppercase text-primary-soft">One memory. Every intelligence.</p>
-        <h1 data-design-text-token="display" class="font-display text-display text-primary-contrast text-balance">
-          You shouldn&#39;t have to start from zero.
-        </h1>
-        <p data-design-text-token="body-lg" class="font-body text-body-lg text-surface-soft/80 max-w-prose text-pretty">
-          Your knowledge, preferences, and projects deserve to travel with you. NEURON brings your memory together, ready for the AI tools you choose.
-        </p>
-        <div class="flex flex-wrap items-center gap-md pt-sm">
-          <a href="#transformation" class="inline-flex items-center justify-center gap-sm h-[44px] px-xl rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label transition-colors duration-state-change">
-            <span>Discover NEURON</span>
-          </a>
-          <a href="#how-it-works" class="inline-flex items-center justify-center gap-xs h-[44px] px-lg rounded-md bg-surface/10 text-primary-contrast border border-surface/20 hover:bg-surface/15 font-label text-label transition-colors duration-state-change">
-            <span>See how it works</span>
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_downward</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Abstract Spatial Information Fragments (respond to cursor & scroll) -->
-      <div id="hero-space" class="lg:col-span-6 relative h-[420px] hidden sm:block" aria-hidden="true">
-        <!-- SVG delicate connection lines that strengthen on scroll -->
-        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 520 420" fill="none">
-          <line x1="120" y1="80" x2="260" y2="210" stroke="#405BD8" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4"></line>
-          <line x1="390" y1="70" x2="260" y2="210" stroke="#405BD8" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4"></line>
-          <line x1="90" y1="260" x2="260" y2="210" stroke="#405BD8" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4"></line>
-          <line x1="410" y1="280" x2="260" y2="210" stroke="#405BD8" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4"></line>
-          <line x1="250" y1="360" x2="260" y2="210" stroke="#405BD8" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4"></line>
-        </svg>
-
-        <!-- Central forming memory core -->
-        <div data-depth="0.04" class="fragment-card absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[180px] rounded-lg bg-surface/10 border border-primary/50 p-lg text-center">
-          <span class="material-symbols-outlined text-[22px] text-primary-soft mb-xs" aria-hidden="true">lock</span>
-          <p class="font-label text-label text-primary-contrast">Personal Vault</p>
-          <p class="font-caption text-caption text-surface-soft/70">Structured &amp; yours</p>
-        </div>
-
-        <!-- Floating Fragments -->
-        <div data-depth="0.08" class="fragment-card absolute left-[24px] top-[32px] w-[196px] rounded-md bg-surface/10 border border-surface/15 p-md">
-          <span class="font-caption text-caption text-primary-soft">Preference</span>
-          <p class="font-body-sm text-body-sm text-primary-contrast">Prefers strict TypeScript &amp; concise examples</p>
-        </div>
-
-        <div data-depth="0.12" class="fragment-card absolute right-[16px] top-[24px] w-[196px] rounded-md bg-surface/10 border border-surface/15 p-md">
-          <span class="font-caption text-caption text-primary-soft">Decision</span>
-          <p class="font-body-sm text-body-sm text-primary-contrast">Drizzle ORM with explicit SQL migrations</p>
-        </div>
-
-        <div data-depth="0.10" class="fragment-card absolute left-[8px] bottom-[92px] w-[188px] rounded-md bg-surface/10 border border-surface/15 p-md">
-          <span class="font-caption text-caption text-primary-soft">Project note</span>
-          <p class="font-body-sm text-body-sm text-primary-contrast">Baksho: 4 MB chunked AES-GCM upload</p>
-        </div>
-
-        <div data-depth="0.07" class="fragment-card absolute right-[8px] bottom-[80px] w-[188px] rounded-md bg-surface/10 border border-surface/15 p-md">
-          <span class="font-caption text-caption text-primary-soft">Constraint</span>
-          <p class="font-body-sm text-body-sm text-primary-contrast">2 GB file cap for mobile Safari</p>
-        </div>
-
-        <div data-depth="0.09" class="fragment-card absolute left-1/2 -translate-x-1/2 bottom-[8px] w-[204px] rounded-md bg-surface/10 border border-surface/15 p-md">
-          <span class="font-caption text-caption text-primary-soft">Context</span>
-          <p class="font-body-sm text-body-sm text-primary-contrast">Exam schedule: March 2027</p>
-        </div>
-      </div>
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEURON — One memory. Every intelligence.</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              ink: "#17202A",
+              text: "#202A35",
+              "text-muted": "#556070",
+              "text-subtle": "#667085",
+              canvas: "#F6F7F9",
+              surface: "#FFFFFF",
+              "surface-soft": "#F0F2F5",
+              border: "#E4E7EC",
+              "border-strong": "#D0D5DD",
+              primary: "#405BD8",
+              "primary-hover": "#334CC0",
+              "primary-soft": "#EEF1FF",
+              "primary-contrast": "#FFFFFF",
+              success: "#126E4B",
+              "success-soft": "#EAF7F0",
+              warning: "#8F530B",
+              "warning-soft": "#FFF5E5",
+              danger: "#C13B42",
+              "danger-soft": "#FFF0F0",
+              info: "#3566A8",
+              "info-soft": "#EFF6FF"
+            },
+            borderRadius: {
+              xs: "6px",
+              sm: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              pill: "999px"
+            },
+            spacing: {
+              xs: "4px",
+              sm: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              "4xl": "40px",
+              "5xl": "48px",
+              "6xl": "64px"
+            },
+            fontFamily: {
+              display: ['"Inter"', "sans-serif"],
+              heading: ['"Inter"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+              caption: ['"Inter"', "sans-serif"]
+            },
+            fontSize: {
+              display: [
+                "36px",
+                { lineHeight: "1.12", letterSpacing: "-0.035em", fontWeight: "650" }
+              ],
+              "display-mobile": [
+                "28px",
+                { lineHeight: "1.18", letterSpacing: "-0.025em", fontWeight: "650" }
+              ],
+              "heading-lg": [
+                "24px",
+                { lineHeight: "1.25", letterSpacing: "-0.025em", fontWeight: "650" }
+              ],
+              "heading-md": ["18px", { lineHeight: "1.35", fontWeight: "600" }],
+              "body-lg": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+              body: ["14px", { lineHeight: "1.55", fontWeight: "400" }],
+              "body-sm": ["13px", { lineHeight: "1.5", fontWeight: "400" }],
+              label: ["12px", { lineHeight: "1.4", fontWeight: "550" }],
+              caption: ["12px", { lineHeight: "1.45", fontWeight: "400" }]
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "220ms",
+              "surface-exit": "150ms"
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms"
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)"
+            }
+          }
+        }
+      };
+      if (typeof module !== "undefined") module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      .hero-glow {
+        background: radial-gradient(
+          60% 50% at 50% 42%,
+          rgba(64, 91, 216, 0.22) 0%,
+          rgba(23, 32, 42, 0) 100%
+        );
+      }
+      .fragment-card {
+        transition:
+          transform 180ms ease-out,
+          opacity 220ms ease-out,
+          border-color 150ms ease-out;
+        will-change: transform, opacity;
+      }
+      .reveal-layer {
+        transition:
+          transform 500ms cubic-bezier(0.2, 0, 0, 1),
+          opacity 500ms cubic-bezier(0.2, 0, 0, 1);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .fragment-card,
+        .reveal-layer {
+          transition: none !important;
+          transform: none !important;
+          opacity: 1 !important;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-ink text-text font-body antialiased selection:bg-primary selection:text-primary-contrast"
+  >
+    <!-- Subtle Scroll Progress Indicator -->
+    <div class="fixed top-0 inset-x-0 z-50 h-[3px] bg-ink/20 pointer-events-none">
+      <div id="scroll-progress" class="h-full bg-primary w-0"></div>
     </div>
 
-    <div class="relative z-10 w-full max-w-[1200px] mx-auto px-2xl pb-xl flex items-center justify-between text-caption text-surface-soft/60">
-      <span>Scroll to follow how scattered context becomes one memory</span>
-      <span class="tabular-nums">01 / 09</span>
-    </div>
-  </section>
-
-  <!-- SECTION 02 — The Problem: Your Knowledge Is Everywhere -->
-  <section id="problem" class="bg-canvas text-text py-6xl border-b border-border overflow-hidden">
-    <div class="max-w-[1120px] mx-auto px-2xl flex flex-col gap-4xl">
-      <div class="max-w-[680px] flex flex-col gap-md">
-        <span class="font-label text-label text-primary">The problem</span>
-        <h2 class="font-display text-display text-ink text-balance">Every AI conversation starts with a blank slate.</h2>
-        <p class="font-body text-body-lg text-text-muted text-pretty">
-          You explain your preferences again. Reintroduce your projects. Repeat decisions you&#39;ve already made. Your knowledge is scattered across tools that don&#39;t share a common memory.
-        </p>
-      </div>
-
-      <!-- Disconnected drifting panels -->
-      <div id="problem-panels" class="grid grid-cols-1 md:grid-cols-3 gap-xl items-start">
-        <article class="scroll-drift bg-surface border border-border rounded-lg p-xl flex flex-col gap-xs" data-drift="-12">
-          <div class="flex items-center justify-between">
-            <span class="font-caption text-caption text-text-muted">Personal preference</span>
-            <span class="font-caption text-caption text-danger">Disconnected</span>
-          </div>
-          <p class="font-heading text-body font-semibold text-ink">&#34;Always use TypeScript and skip long preambles.&#34;</p>
-          <p class="font-caption text-caption text-text-subtle">Left inside an old chat thread</p>
-        </article>
-
-        <article class="scroll-drift bg-surface border border-border rounded-lg p-xl flex flex-col gap-xs md:mt-2xl" data-drift="16">
-          <div class="flex items-center justify-between">
-            <span class="font-caption text-caption text-text-muted">Architecture decision</span>
-            <span class="font-caption text-caption text-danger">Isolated</span>
-          </div>
-          <p class="font-heading text-body font-semibold text-ink">&#34;Share keys stay in the URL fragment, never sent to the server.&#34;</p>
-          <p class="font-caption text-caption text-text-subtle">Buried in a coding session</p>
-        </article>
-
-        <article class="scroll-drift bg-surface border border-border rounded-lg p-xl flex flex-col gap-xs" data-drift="-8">
-          <div class="flex items-center justify-between">
-            <span class="font-caption text-caption text-text-muted">Technical constraint</span>
-            <span class="font-caption text-caption text-danger">Forgotten</span>
-          </div>
-          <p class="font-heading text-body font-semibold text-ink">&#34;2 GB max file size so mobile browsers don&#39;t run out of memory.&#34;</p>
-          <p class="font-caption text-caption text-text-subtle">Repeated across three tools</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 03 — The Transformation: One Connected Memory -->
-  <section id="transformation" class="bg-surface text-text py-6xl border-b border-border">
-    <div class="max-w-[1120px] mx-auto px-2xl flex flex-col gap-4xl items-center text-center">
-      <div class="max-w-[700px] flex flex-col gap-md items-center">
-        <span class="font-label text-label text-primary">The transformation</span>
-        <h2 class="font-display text-display text-ink text-balance">What if your knowledge could travel with you?</h2>
-        <p class="font-body text-body-lg text-text-muted text-pretty">
-          NEURON gives your important context a home of its own, independent of any single AI assistant.
-        </p>
-      </div>
-
-      <!-- Assembled Structured Memory Space -->
-      <div class="w-full bg-canvas border border-border rounded-xl p-2xl lg:p-3xl flex flex-col gap-2xl text-left">
-        <div class="flex flex-wrap items-center justify-between gap-md pb-lg border-b border-border">
-          <div class="flex items-center gap-sm">
-            <span class="w-3xl h-3xl rounded-md bg-primary text-primary-contrast inline-flex items-center justify-center">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
-            </span>
-            <div>
-              <p class="font-heading text-heading-md text-ink">One memory. Every intelligence.</p>
-              <p class="font-caption text-caption text-text-muted">Fragments organized into categories, projects, and verifiable sources</p>
-            </div>
-          </div>
-          <span class="inline-flex items-center gap-xs px-md py-xs rounded-pill bg-success-soft text-success font-label text-label">
-            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
-            <span>Connected &amp; structured</span>
+    <!-- SECTION 01 — The Cinematic Opening -->
+    <section
+      id="top"
+      class="relative min-h-[1024px] bg-ink text-primary-contrast overflow-hidden flex flex-col justify-between hero-glow"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <!-- Top Navigation Bar -->
+      <header
+        class="relative z-20 w-full max-w-[1200px] mx-auto px-2xl h-[72px] flex items-center justify-between"
+      >
+        <a
+          href="#top"
+          class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+        >
+          <span
+            class="w-2xl h-2xl rounded-sm bg-primary text-primary-contrast inline-flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
           </span>
+          <span
+            data-design-text-token="heading-md"
+            class="font-heading text-heading-md text-primary-contrast tracking-tight"
+            >NEURON</span
+          >
+        </a>
+
+        <nav aria-label="Marketing navigation" class="hidden md:flex items-center gap-2xl">
+          <a
+            href="#transformation"
+            class="font-label text-label text-surface-soft/80 hover:text-primary-contrast transition-colors duration-state-change"
+            >Product</a
+          >
+          <a
+            href="#how-it-works"
+            class="font-label text-label text-surface-soft/80 hover:text-primary-contrast transition-colors duration-state-change"
+            >How it works</a
+          >
+          <a
+            href="#privacy"
+            class="font-label text-label text-surface-soft/80 hover:text-primary-contrast transition-colors duration-state-change"
+            >Privacy</a
+          >
+          <a
+            href="#bigger-picture"
+            class="font-label text-label text-surface-soft/80 hover:text-primary-contrast transition-colors duration-state-change"
+            >About</a
+          >
+        </nav>
+
+        <div class="flex items-center gap-sm">
+          <a
+            href="../overview-populated/OverviewPopulated.html"
+            class="inline-flex items-center justify-center h-[36px] px-md rounded-md font-label text-label text-surface-soft/80 hover:text-primary-contrast transition-colors duration-state-change"
+            >Sign in</a
+          >
+          <a
+            href="../welcome/Welcome.html"
+            class="inline-flex items-center justify-center h-[36px] px-lg rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label transition-colors duration-state-change"
+            >Get started</a
+          >
+        </div>
+      </header>
+
+      <!-- Hero Typography + Spatial Fragments -->
+      <div
+        class="relative z-10 w-full max-w-[1200px] mx-auto px-2xl py-4xl grid grid-cols-1 lg:grid-cols-12 gap-3xl items-center flex-1"
+      >
+        <!-- Primary Communication Element -->
+        <div class="lg:col-span-6 flex flex-col gap-xl">
+          <p
+            data-design-text-token="label"
+            class="font-label text-label tracking-widest uppercase text-primary-soft"
+          >
+            One memory. Every intelligence.
+          </p>
+          <h1
+            data-design-text-token="display"
+            class="font-display text-display text-primary-contrast text-balance"
+          >
+            You shouldn&#39;t have to start from zero.
+          </h1>
+          <p
+            data-design-text-token="body-lg"
+            class="font-body text-body-lg text-surface-soft/80 max-w-prose text-pretty"
+          >
+            Your knowledge, preferences, and projects deserve to travel with you. NEURON brings your
+            memory together, ready for the AI tools you choose.
+          </p>
+          <div class="flex flex-wrap items-center gap-md pt-sm">
+            <a
+              href="#transformation"
+              class="inline-flex items-center justify-center gap-sm h-[44px] px-xl rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label transition-colors duration-state-change"
+            >
+              <span>Discover NEURON</span>
+            </a>
+            <a
+              href="#how-it-works"
+              class="inline-flex items-center justify-center gap-xs h-[44px] px-lg rounded-md bg-surface/10 text-primary-contrast border border-surface/20 hover:bg-surface/15 font-label text-label transition-colors duration-state-change"
+            >
+              <span>See how it works</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true"
+                >arrow_downward</span
+              >
+            </a>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
-          <div class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-sm">
-            <span class="font-label text-label text-primary">Preferences</span>
-            <p class="font-body text-body text-ink font-semibold">Working style &amp; tools</p>
-            <p class="font-body-sm text-body-sm text-text-muted">TypeScript, concise answers, explicit SQL migrations.</p>
+        <!-- Abstract Spatial Information Fragments (respond to cursor & scroll) -->
+        <div
+          id="hero-space"
+          class="lg:col-span-6 relative h-[420px] hidden sm:block"
+          aria-hidden="true"
+        >
+          <!-- SVG delicate connection lines that strengthen on scroll -->
+          <svg
+            class="absolute inset-0 w-full h-full pointer-events-none"
+            viewBox="0 0 520 420"
+            fill="none"
+          >
+            <line
+              x1="120"
+              y1="80"
+              x2="260"
+              y2="210"
+              stroke="#405BD8"
+              stroke-opacity="0.35"
+              stroke-width="1"
+              stroke-dasharray="4 4"
+            ></line>
+            <line
+              x1="390"
+              y1="70"
+              x2="260"
+              y2="210"
+              stroke="#405BD8"
+              stroke-opacity="0.35"
+              stroke-width="1"
+              stroke-dasharray="4 4"
+            ></line>
+            <line
+              x1="90"
+              y1="260"
+              x2="260"
+              y2="210"
+              stroke="#405BD8"
+              stroke-opacity="0.35"
+              stroke-width="1"
+              stroke-dasharray="4 4"
+            ></line>
+            <line
+              x1="410"
+              y1="280"
+              x2="260"
+              y2="210"
+              stroke="#405BD8"
+              stroke-opacity="0.35"
+              stroke-width="1"
+              stroke-dasharray="4 4"
+            ></line>
+            <line
+              x1="250"
+              y1="360"
+              x2="260"
+              y2="210"
+              stroke="#405BD8"
+              stroke-opacity="0.35"
+              stroke-width="1"
+              stroke-dasharray="4 4"
+            ></line>
+          </svg>
+
+          <!-- Central forming memory core -->
+          <div
+            data-depth="0.04"
+            class="fragment-card absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[180px] rounded-lg bg-surface/10 border border-primary/50 p-lg text-center"
+          >
+            <span
+              class="material-symbols-outlined text-[22px] text-primary-soft mb-xs"
+              aria-hidden="true"
+              >lock</span
+            >
+            <p class="font-label text-label text-primary-contrast">Personal Vault</p>
+            <p class="font-caption text-caption text-surface-soft/70">Structured &amp; yours</p>
           </div>
-          <div class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-sm">
-            <span class="font-label text-label text-primary">Projects</span>
-            <p class="font-body text-body text-ink font-semibold">Baksho — File Sharing</p>
-            <p class="font-body-sm text-body-sm text-text-muted">Architecture, constraints, milestones, and open questions.</p>
+
+          <!-- Floating Fragments -->
+          <div
+            data-depth="0.08"
+            class="fragment-card absolute left-[24px] top-[32px] w-[196px] rounded-md bg-surface/10 border border-surface/15 p-md"
+          >
+            <span class="font-caption text-caption text-primary-soft">Preference</span>
+            <p class="font-body-sm text-body-sm text-primary-contrast">
+              Prefers strict TypeScript &amp; concise examples
+            </p>
           </div>
-          <div class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-sm">
-            <span class="font-label text-label text-primary">Personal &amp; Goals</span>
-            <p class="font-body text-body text-ink font-semibold">Study &amp; schedule</p>
-            <p class="font-body-sm text-body-sm text-text-muted">Higher secondary exam prep, kept private unless approved.</p>
+
+          <div
+            data-depth="0.12"
+            class="fragment-card absolute right-[16px] top-[24px] w-[196px] rounded-md bg-surface/10 border border-surface/15 p-md"
+          >
+            <span class="font-caption text-caption text-primary-soft">Decision</span>
+            <p class="font-body-sm text-body-sm text-primary-contrast">
+              Drizzle ORM with explicit SQL migrations
+            </p>
+          </div>
+
+          <div
+            data-depth="0.10"
+            class="fragment-card absolute left-[8px] bottom-[92px] w-[188px] rounded-md bg-surface/10 border border-surface/15 p-md"
+          >
+            <span class="font-caption text-caption text-primary-soft">Project note</span>
+            <p class="font-body-sm text-body-sm text-primary-contrast">
+              Baksho: 4 MB chunked AES-GCM upload
+            </p>
+          </div>
+
+          <div
+            data-depth="0.07"
+            class="fragment-card absolute right-[8px] bottom-[80px] w-[188px] rounded-md bg-surface/10 border border-surface/15 p-md"
+          >
+            <span class="font-caption text-caption text-primary-soft">Constraint</span>
+            <p class="font-body-sm text-body-sm text-primary-contrast">
+              2 GB file cap for mobile Safari
+            </p>
+          </div>
+
+          <div
+            data-depth="0.09"
+            class="fragment-card absolute left-1/2 -translate-x-1/2 bottom-[8px] w-[204px] rounded-md bg-surface/10 border border-surface/15 p-md"
+          >
+            <span class="font-caption text-caption text-primary-soft">Context</span>
+            <p class="font-body-sm text-body-sm text-primary-contrast">Exam schedule: March 2027</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- SECTION 04 — How NEURON Works (Sticky Scrollytelling) -->
-  <section id="how-it-works" class="bg-canvas text-text py-6xl border-b border-border">
-    <div class="max-w-[1120px] mx-auto px-2xl grid grid-cols-1 lg:grid-cols-12 gap-4xl items-start">
-      <!-- Scrolling Steps (Left) -->
-      <div class="lg:col-span-5 flex flex-col gap-3xl">
-        <div class="flex flex-col gap-sm">
-          <span class="font-label text-label text-primary">How NEURON works</span>
-          <h2 class="font-heading text-heading-lg text-ink">Three calm steps from scattered to ready.</h2>
-        </div>
-
-        <button type="button" onclick="setHowStep(1)" data-how-step="1" class="how-step text-left bg-surface border-2 border-primary rounded-lg p-xl flex flex-col gap-xs transition-colors duration-state-change">
-          <span class="font-label text-label text-primary">Step 01 — Capture</span>
-          <h3 class="font-heading text-heading-md text-ink">Your knowledge comes together.</h3>
-          <p class="font-body-sm text-body-sm text-text-muted">Bring important context from supported sources into one personal memory space.</p>
-        </button>
-
-        <button type="button" onclick="setHowStep(2)" data-how-step="2" class="how-step text-left bg-surface border border-border rounded-lg p-xl flex flex-col gap-xs hover:border-border-strong transition-colors duration-state-change">
-          <span class="font-label text-label text-text-muted">Step 02 — Organize</span>
-          <h3 class="font-heading text-heading-md text-ink">Everything finds its place.</h3>
-          <p class="font-body-sm text-body-sm text-text-muted">Memories become structured, connected, and easier to understand. Projects, preferences, decisions, and knowledge stay organized.</p>
-        </button>
-
-        <button type="button" onclick="setHowStep(3)" data-how-step="3" class="how-step text-left bg-surface border border-border rounded-lg p-xl flex flex-col gap-xs hover:border-border-strong transition-colors duration-state-change">
-          <span class="font-label text-label text-text-muted">Step 03 — Retrieve</span>
-          <h3 class="font-heading text-heading-md text-ink">The right context. At the right time.</h3>
-          <p class="font-body-sm text-body-sm text-text-muted">Authorized assistants and integrations can retrieve relevant information when you need it.</p>
-        </button>
+      <div
+        class="relative z-10 w-full max-w-[1200px] mx-auto px-2xl pb-xl flex items-center justify-between text-caption text-surface-soft/60"
+      >
+        <span>Scroll to follow how scattered context becomes one memory</span>
+        <span class="tabular-nums">01 / 09</span>
       </div>
+    </section>
 
-      <!-- Sticky Visual Area (Right) -->
-      <div class="lg:col-span-7 lg:sticky lg:top-[96px]">
-        <div class="bg-surface border border-border rounded-xl p-2xl min-h-[380px] flex flex-col justify-between gap-xl">
-          <div class="flex items-center justify-between border-b border-border pb-md">
-            <span id="how-visual-badge" class="px-sm py-xs rounded-pill bg-primary-soft text-primary font-label text-label">Step 01 · Capturing fragments</span>
-            <span class="font-caption text-caption text-text-muted">Interactive preview</span>
-          </div>
-
-          <div id="how-visual-body" class="flex flex-col gap-md">
-            <div class="bg-canvas border border-border rounded-md p-lg flex items-center justify-between">
-              <div>
-                <p class="font-label text-label text-ink">From Claude Desktop</p>
-                <p class="font-body-sm text-body-sm text-text-muted">&#34;Prefers TypeScript for web apps&#34;</p>
-              </div>
-              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">arrow_forward</span>
-            </div>
-            <div class="bg-canvas border border-border rounded-md p-lg flex items-center justify-between">
-              <div>
-                <p class="font-label text-label text-ink">From Cursor</p>
-                <p class="font-body-sm text-body-sm text-text-muted">&#34;Baksho uses 4 MB chunked AES-GCM&#34;</p>
-              </div>
-              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">arrow_forward</span>
-            </div>
-          </div>
-
-          <p id="how-visual-caption" class="font-caption text-caption text-text-muted">
-            Click any step on the left—or scroll—to see how NEURON transitions from capture to organization to retrieval.
+    <!-- SECTION 02 — The Problem: Your Knowledge Is Everywhere -->
+    <section id="problem" class="bg-canvas text-text py-6xl border-b border-border overflow-hidden">
+      <div class="max-w-[1120px] mx-auto px-2xl flex flex-col gap-4xl">
+        <div class="max-w-[680px] flex flex-col gap-md">
+          <span class="font-label text-label text-primary">The problem</span>
+          <h2 class="font-display text-display text-ink text-balance">
+            Every AI conversation starts with a blank slate.
+          </h2>
+          <p class="font-body text-body-lg text-text-muted text-pretty">
+            You explain your preferences again. Reintroduce your projects. Repeat decisions
+            you&#39;ve already made. Your knowledge is scattered across tools that don&#39;t share a
+            common memory.
           </p>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- SECTION 05 — One Memory, Different Intelligences -->
-  <section id="intelligences" class="bg-surface text-text py-6xl border-b border-border">
-    <div class="max-w-[1120px] mx-auto px-2xl flex flex-col gap-3xl">
-      <div class="max-w-[680px] flex flex-col gap-md">
-        <span class="font-label text-label text-primary">Portability</span>
-        <h2 class="font-display text-display text-ink text-balance">Change your tools. Keep your context.</h2>
-        <p class="font-body text-body-lg text-text-muted text-pretty">
-          Your memory should not be trapped inside the assistant you happen to use today. Select a destination below to see what permission-filtered context it could receive.
-        </p>
-      </div>
+        <!-- Disconnected drifting panels -->
+        <div id="problem-panels" class="grid grid-cols-1 md:grid-cols-3 gap-xl items-start">
+          <article
+            class="scroll-drift bg-surface border border-border rounded-lg p-xl flex flex-col gap-xs"
+            data-drift="-12"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-caption text-caption text-text-muted">Personal preference</span>
+              <span class="font-caption text-caption text-danger">Disconnected</span>
+            </div>
+            <p class="font-heading text-body font-semibold text-ink">
+              &#34;Always use TypeScript and skip long preambles.&#34;
+            </p>
+            <p class="font-caption text-caption text-text-subtle">Left inside an old chat thread</p>
+          </article>
 
-      <!-- Interactive Hub -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
-        <div class="lg:col-span-7 grid grid-cols-2 gap-md">
-          <button type="button" onclick="selectDest(&#39;assistant&#39;)" data-dest="assistant" class="dest-btn text-left bg-canvas border-2 border-primary rounded-lg p-xl flex flex-col gap-sm transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">chat_bubble_outline</span>
-            <span class="font-heading text-heading-md text-ink">AI assistant</span>
-            <span class="font-caption text-caption text-text-muted">General questions &amp; planning</span>
-          </button>
+          <article
+            class="scroll-drift bg-surface border border-border rounded-lg p-xl flex flex-col gap-xs md:mt-2xl"
+            data-drift="16"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-caption text-caption text-text-muted">Architecture decision</span>
+              <span class="font-caption text-caption text-danger">Isolated</span>
+            </div>
+            <p class="font-heading text-body font-semibold text-ink">
+              &#34;Share keys stay in the URL fragment, never sent to the server.&#34;
+            </p>
+            <p class="font-caption text-caption text-text-subtle">Buried in a coding session</p>
+          </article>
 
-          <button type="button" onclick="selectDest(&#39;coding&#39;)" data-dest="coding" class="dest-btn text-left bg-canvas border border-border rounded-lg p-xl flex flex-col gap-sm hover:border-border-strong transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[22px] text-ink" aria-hidden="true">code</span>
-            <span class="font-heading text-heading-md text-ink">Coding agent</span>
-            <span class="font-caption text-caption text-text-muted">Architecture &amp; repository work</span>
-          </button>
-
-          <button type="button" onclick="selectDest(&#39;writing&#39;)" data-dest="writing" class="dest-btn text-left bg-canvas border border-border rounded-lg p-xl flex flex-col gap-sm hover:border-border-strong transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[22px] text-ink" aria-hidden="true">edit_note</span>
-            <span class="font-heading text-heading-md text-ink">Writing assistant</span>
-            <span class="font-caption text-caption text-text-muted">Drafts, tone &amp; documentation</span>
-          </button>
-
-          <button type="button" onclick="selectDest(&#39;research&#39;)" data-dest="research" class="dest-btn text-left bg-canvas border border-border rounded-lg p-xl flex flex-col gap-sm hover:border-border-strong transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[22px] text-ink" aria-hidden="true">manage_search</span>
-            <span class="font-heading text-heading-md text-ink">Research tool</span>
-            <span class="font-caption text-caption text-text-muted">Deep synthesis &amp; citations</span>
-          </button>
+          <article
+            class="scroll-drift bg-surface border border-border rounded-lg p-xl flex flex-col gap-xs"
+            data-drift="-8"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-caption text-caption text-text-muted">Technical constraint</span>
+              <span class="font-caption text-caption text-danger">Forgotten</span>
+            </div>
+            <p class="font-heading text-body font-semibold text-ink">
+              &#34;2 GB max file size so mobile browsers don&#39;t run out of memory.&#34;
+            </p>
+            <p class="font-caption text-caption text-text-subtle">Repeated across three tools</p>
+          </article>
         </div>
+      </div>
+    </section>
 
-        <!-- Context Package Explanation -->
-        <div class="lg:col-span-5 bg-canvas border border-border-strong rounded-xl p-2xl flex flex-col gap-lg">
-          <div class="flex items-center justify-between">
-            <span id="dest-title" class="font-heading text-heading-md text-ink">AI assistant</span>
-            <span class="px-sm py-xs rounded-pill bg-primary-soft text-primary font-label text-caption">Permission-filtered</span>
-          </div>
-          <p id="dest-desc" class="font-body-sm text-body-sm text-text">
-            Receives your general working preferences (concise explanations, practical examples) and approved study schedule—while keeping private coding keys excluded.
+    <!-- SECTION 03 — The Transformation: One Connected Memory -->
+    <section id="transformation" class="bg-surface text-text py-6xl border-b border-border">
+      <div class="max-w-[1120px] mx-auto px-2xl flex flex-col gap-4xl items-center text-center">
+        <div class="max-w-[700px] flex flex-col gap-md items-center">
+          <span class="font-label text-label text-primary">The transformation</span>
+          <h2 class="font-display text-display text-ink text-balance">
+            What if your knowledge could travel with you?
+          </h2>
+          <p class="font-body text-body-lg text-text-muted text-pretty">
+            NEURON gives your important context a home of its own, independent of any single AI
+            assistant.
           </p>
-          <div class="bg-surface border border-border rounded-md p-md">
-            <span class="font-caption text-caption text-text-muted">Access model</span>
-            <p class="font-caption text-caption text-ink pt-xs">Access depends on supported integrations and explicit permissions you grant.</p>
+        </div>
+
+        <!-- Assembled Structured Memory Space -->
+        <div
+          class="w-full bg-canvas border border-border rounded-xl p-2xl lg:p-3xl flex flex-col gap-2xl text-left"
+        >
+          <div
+            class="flex flex-wrap items-center justify-between gap-md pb-lg border-b border-border"
+          >
+            <div class="flex items-center gap-sm">
+              <span
+                class="w-3xl h-3xl rounded-md bg-primary text-primary-contrast inline-flex items-center justify-center"
+              >
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+              </span>
+              <div>
+                <p class="font-heading text-heading-md text-ink">One memory. Every intelligence.</p>
+                <p class="font-caption text-caption text-text-muted">
+                  Fragments organized into categories, projects, and verifiable sources
+                </p>
+              </div>
+            </div>
+            <span
+              class="inline-flex items-center gap-xs px-md py-xs rounded-pill bg-success-soft text-success font-label text-label"
+            >
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true"
+                >check_circle</span
+              >
+              <span>Connected &amp; structured</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+            <div class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-sm">
+              <span class="font-label text-label text-primary">Preferences</span>
+              <p class="font-body text-body text-ink font-semibold">Working style &amp; tools</p>
+              <p class="font-body-sm text-body-sm text-text-muted">
+                TypeScript, concise answers, explicit SQL migrations.
+              </p>
+            </div>
+            <div class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-sm">
+              <span class="font-label text-label text-primary">Projects</span>
+              <p class="font-body text-body text-ink font-semibold">Baksho — File Sharing</p>
+              <p class="font-body-sm text-body-sm text-text-muted">
+                Architecture, constraints, milestones, and open questions.
+              </p>
+            </div>
+            <div class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-sm">
+              <span class="font-label text-label text-primary">Personal &amp; Goals</span>
+              <p class="font-body text-body text-ink font-semibold">Study &amp; schedule</p>
+              <p class="font-body-sm text-body-sm text-text-muted">
+                Higher secondary exam prep, kept private unless approved.
+              </p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SECTION 06 — More Than Memories: Your Projects Remember -->
-  <section id="projects" class="bg-canvas text-text py-6xl border-b border-border">
-    <div class="max-w-[1120px] mx-auto px-2xl flex flex-col gap-3xl">
-      <div class="max-w-[700px] flex flex-col gap-md">
-        <span class="font-label text-label text-primary">Project continuity</span>
-        <h2 class="font-display text-display text-ink text-balance">Your projects have a history. Don&#39;t lose it.</h2>
-        <p class="font-body text-body-lg text-text-muted text-pretty">
-          Preserve the architecture, decisions, requirements, constraints, milestones, and open questions that give a project its context.
-        </p>
-      </div>
-
-      <!-- Interactive Unfolding Project Dossier -->
-      <div class="bg-surface border border-border rounded-xl p-2xl flex flex-col gap-xl">
-        <div class="flex flex-wrap items-center justify-between gap-md pb-lg border-b border-border">
-          <div>
-            <h3 class="font-heading text-heading-lg text-ink">Baksho — File Sharing Platform</h3>
-            <p class="font-body-sm text-body-sm text-text-muted">Example project dossier · 10 structured knowledge layers</p>
+    <!-- SECTION 04 — How NEURON Works (Sticky Scrollytelling) -->
+    <section id="how-it-works" class="bg-canvas text-text py-6xl border-b border-border">
+      <div
+        class="max-w-[1120px] mx-auto px-2xl grid grid-cols-1 lg:grid-cols-12 gap-4xl items-start"
+      >
+        <!-- Scrolling Steps (Left) -->
+        <div class="lg:col-span-5 flex flex-col gap-3xl">
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label text-primary">How NEURON works</span>
+            <h2 class="font-heading text-heading-lg text-ink">
+              Three calm steps from scattered to ready.
+            </h2>
           </div>
-          <a href="../project-dossier/ProjectDossier.html" class="inline-flex items-center gap-xs h-[36px] px-md rounded-md bg-primary-soft text-primary font-label text-label hover:bg-primary hover:text-primary-contrast transition-colors duration-state-change">
-            <span>Open interactive dossier</span>
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+
+          <button
+            type="button"
+            onclick="setHowStep(1)"
+            data-how-step="1"
+            class="how-step text-left bg-surface border-2 border-primary rounded-lg p-xl flex flex-col gap-xs transition-colors duration-state-change"
+          >
+            <span class="font-label text-label text-primary">Step 01 — Capture</span>
+            <h3 class="font-heading text-heading-md text-ink">Your knowledge comes together.</h3>
+            <p class="font-body-sm text-body-sm text-text-muted">
+              Bring important context from supported sources into one personal memory space.
+            </p>
+          </button>
+
+          <button
+            type="button"
+            onclick="setHowStep(2)"
+            data-how-step="2"
+            class="how-step text-left bg-surface border border-border rounded-lg p-xl flex flex-col gap-xs hover:border-border-strong transition-colors duration-state-change"
+          >
+            <span class="font-label text-label text-text-muted">Step 02 — Organize</span>
+            <h3 class="font-heading text-heading-md text-ink">Everything finds its place.</h3>
+            <p class="font-body-sm text-body-sm text-text-muted">
+              Memories become structured, connected, and easier to understand. Projects,
+              preferences, decisions, and knowledge stay organized.
+            </p>
+          </button>
+
+          <button
+            type="button"
+            onclick="setHowStep(3)"
+            data-how-step="3"
+            class="how-step text-left bg-surface border border-border rounded-lg p-xl flex flex-col gap-xs hover:border-border-strong transition-colors duration-state-change"
+          >
+            <span class="font-label text-label text-text-muted">Step 03 — Retrieve</span>
+            <h3 class="font-heading text-heading-md text-ink">
+              The right context. At the right time.
+            </h3>
+            <p class="font-body-sm text-body-sm text-text-muted">
+              Authorized assistants and integrations can retrieve relevant information when you need
+              it.
+            </p>
+          </button>
+        </div>
+
+        <!-- Sticky Visual Area (Right) -->
+        <div class="lg:col-span-7 lg:sticky lg:top-[96px]">
+          <div
+            class="bg-surface border border-border rounded-xl p-2xl min-h-[380px] flex flex-col justify-between gap-xl"
+          >
+            <div class="flex items-center justify-between border-b border-border pb-md">
+              <span
+                id="how-visual-badge"
+                class="px-sm py-xs rounded-pill bg-primary-soft text-primary font-label text-label"
+                >Step 01 · Capturing fragments</span
+              >
+              <span class="font-caption text-caption text-text-muted">Interactive preview</span>
+            </div>
+
+            <div id="how-visual-body" class="flex flex-col gap-md">
+              <div
+                class="bg-canvas border border-border rounded-md p-lg flex items-center justify-between"
+              >
+                <div>
+                  <p class="font-label text-label text-ink">From Claude Desktop</p>
+                  <p class="font-body-sm text-body-sm text-text-muted">
+                    &#34;Prefers TypeScript for web apps&#34;
+                  </p>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true"
+                  >arrow_forward</span
+                >
+              </div>
+              <div
+                class="bg-canvas border border-border rounded-md p-lg flex items-center justify-between"
+              >
+                <div>
+                  <p class="font-label text-label text-ink">From Cursor</p>
+                  <p class="font-body-sm text-body-sm text-text-muted">
+                    &#34;Baksho uses 4 MB chunked AES-GCM&#34;
+                  </p>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true"
+                  >arrow_forward</span
+                >
+              </div>
+            </div>
+
+            <p id="how-visual-caption" class="font-caption text-caption text-text-muted">
+              Click any step on the left—or scroll—to see how NEURON transitions from capture to
+              organization to retrieval.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05 — One Memory, Different Intelligences -->
+    <section id="intelligences" class="bg-surface text-text py-6xl border-b border-border">
+      <div class="max-w-[1120px] mx-auto px-2xl flex flex-col gap-3xl">
+        <div class="max-w-[680px] flex flex-col gap-md">
+          <span class="font-label text-label text-primary">Portability</span>
+          <h2 class="font-display text-display text-ink text-balance">
+            Change your tools. Keep your context.
+          </h2>
+          <p class="font-body text-body-lg text-text-muted text-pretty">
+            Your memory should not be trapped inside the assistant you happen to use today. Select a
+            destination below to see what permission-filtered context it could receive.
+          </p>
+        </div>
+
+        <!-- Interactive Hub -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div class="lg:col-span-7 grid grid-cols-2 gap-md">
+            <button
+              type="button"
+              onclick="selectDest(&#39;assistant&#39;)"
+              data-dest="assistant"
+              class="dest-btn text-left bg-canvas border-2 border-primary rounded-lg p-xl flex flex-col gap-sm transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true"
+                >chat_bubble_outline</span
+              >
+              <span class="font-heading text-heading-md text-ink">AI assistant</span>
+              <span class="font-caption text-caption text-text-muted"
+                >General questions &amp; planning</span
+              >
+            </button>
+
+            <button
+              type="button"
+              onclick="selectDest(&#39;coding&#39;)"
+              data-dest="coding"
+              class="dest-btn text-left bg-canvas border border-border rounded-lg p-xl flex flex-col gap-sm hover:border-border-strong transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[22px] text-ink" aria-hidden="true"
+                >code</span
+              >
+              <span class="font-heading text-heading-md text-ink">Coding agent</span>
+              <span class="font-caption text-caption text-text-muted"
+                >Architecture &amp; repository work</span
+              >
+            </button>
+
+            <button
+              type="button"
+              onclick="selectDest(&#39;writing&#39;)"
+              data-dest="writing"
+              class="dest-btn text-left bg-canvas border border-border rounded-lg p-xl flex flex-col gap-sm hover:border-border-strong transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[22px] text-ink" aria-hidden="true"
+                >edit_note</span
+              >
+              <span class="font-heading text-heading-md text-ink">Writing assistant</span>
+              <span class="font-caption text-caption text-text-muted"
+                >Drafts, tone &amp; documentation</span
+              >
+            </button>
+
+            <button
+              type="button"
+              onclick="selectDest(&#39;research&#39;)"
+              data-dest="research"
+              class="dest-btn text-left bg-canvas border border-border rounded-lg p-xl flex flex-col gap-sm hover:border-border-strong transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[22px] text-ink" aria-hidden="true"
+                >manage_search</span
+              >
+              <span class="font-heading text-heading-md text-ink">Research tool</span>
+              <span class="font-caption text-caption text-text-muted"
+                >Deep synthesis &amp; citations</span
+              >
+            </button>
+          </div>
+
+          <!-- Context Package Explanation -->
+          <div
+            class="lg:col-span-5 bg-canvas border border-border-strong rounded-xl p-2xl flex flex-col gap-lg"
+          >
+            <div class="flex items-center justify-between">
+              <span id="dest-title" class="font-heading text-heading-md text-ink"
+                >AI assistant</span
+              >
+              <span
+                class="px-sm py-xs rounded-pill bg-primary-soft text-primary font-label text-caption"
+                >Permission-filtered</span
+              >
+            </div>
+            <p id="dest-desc" class="font-body-sm text-body-sm text-text">
+              Receives your general working preferences (concise explanations, practical examples)
+              and approved study schedule—while keeping private coding keys excluded.
+            </p>
+            <div class="bg-surface border border-border rounded-md p-md">
+              <span class="font-caption text-caption text-text-muted">Access model</span>
+              <p class="font-caption text-caption text-ink pt-xs">
+                Access depends on supported integrations and explicit permissions you grant.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06 — More Than Memories: Your Projects Remember -->
+    <section id="projects" class="bg-canvas text-text py-6xl border-b border-border">
+      <div class="max-w-[1120px] mx-auto px-2xl flex flex-col gap-3xl">
+        <div class="max-w-[700px] flex flex-col gap-md">
+          <span class="font-label text-label text-primary">Project continuity</span>
+          <h2 class="font-display text-display text-ink text-balance">
+            Your projects have a history. Don&#39;t lose it.
+          </h2>
+          <p class="font-body text-body-lg text-text-muted text-pretty">
+            Preserve the architecture, decisions, requirements, constraints, milestones, and open
+            questions that give a project its context.
+          </p>
+        </div>
+
+        <!-- Interactive Unfolding Project Dossier -->
+        <div class="bg-surface border border-border rounded-xl p-2xl flex flex-col gap-xl">
+          <div
+            class="flex flex-wrap items-center justify-between gap-md pb-lg border-b border-border"
+          >
+            <div>
+              <h3 class="font-heading text-heading-lg text-ink">Baksho — File Sharing Platform</h3>
+              <p class="font-body-sm text-body-sm text-text-muted">
+                Example project dossier · 10 structured knowledge layers
+              </p>
+            </div>
+            <a
+              href="../project-dossier/ProjectDossier.html"
+              class="inline-flex items-center gap-xs h-[36px] px-md rounded-md bg-primary-soft text-primary font-label text-label hover:bg-primary hover:text-primary-contrast transition-colors duration-state-change"
+            >
+              <span>Open interactive dossier</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true"
+                >arrow_forward</span
+              >
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-md">
+            <div class="bg-canvas border border-border rounded-md p-md">
+              <span class="font-label text-label text-ink">Overview</span>
+              <p class="font-caption text-caption text-text-muted pt-xs">
+                Zero-knowledge browser transfer
+              </p>
+            </div>
+            <div class="bg-canvas border border-border rounded-md p-md">
+              <span class="font-label text-label text-ink">Tech stack</span>
+              <p class="font-caption text-caption text-text-muted pt-xs">
+                React, Hono, Drizzle, R2
+              </p>
+            </div>
+            <div class="bg-canvas border border-border rounded-md p-md">
+              <span class="font-label text-label text-ink">Architecture</span>
+              <p class="font-caption text-caption text-text-muted pt-xs">
+                Presigned multipart uploads
+              </p>
+            </div>
+            <div class="bg-canvas border border-border rounded-md p-md">
+              <span class="font-label text-label text-ink">Data flow</span>
+              <p class="font-caption text-caption text-text-muted pt-xs">4 MB Web Crypto chunks</p>
+            </div>
+            <div class="bg-canvas border border-border rounded-md p-md">
+              <span class="font-label text-label text-ink">Decisions</span>
+              <p class="font-caption text-caption text-text-muted pt-xs">Key in URL fragment (#)</p>
+            </div>
+            <div class="bg-canvas border border-border rounded-md p-md">
+              <span class="font-label text-label text-ink">Constraints</span>
+              <p class="font-caption text-caption text-text-muted pt-xs">
+                2 GB cap for mobile Safari
+              </p>
+            </div>
+            <div class="bg-canvas border border-border rounded-md p-md">
+              <span class="font-label text-label text-ink">Status</span>
+              <p class="font-caption text-caption text-text-muted pt-xs">Uploader complete</p>
+            </div>
+            <div class="bg-canvas border border-border rounded-md p-md">
+              <span class="font-label text-label text-ink">Milestones</span>
+              <p class="font-caption text-caption text-text-muted pt-xs">
+                M2 expiry cron in testing
+              </p>
+            </div>
+            <div class="bg-canvas border border-border rounded-md p-md">
+              <span class="font-label text-label text-ink">Open questions</span>
+              <p class="font-caption text-caption text-text-muted pt-xs">
+                Multi-file zip vs sequential
+              </p>
+            </div>
+            <div class="bg-canvas border border-border rounded-md p-md">
+              <span class="font-label text-label text-ink">Next steps</span>
+              <p class="font-caption text-caption text-text-muted pt-xs">Verify staging R2 CORS</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07 — Privacy Is Part of the Architecture -->
+    <section id="privacy" class="bg-surface text-text py-6xl border-b border-border">
+      <div
+        class="max-w-[1120px] mx-auto px-2xl grid grid-cols-1 lg:grid-cols-12 gap-4xl items-center"
+      >
+        <div class="lg:col-span-6 flex flex-col gap-md">
+          <span class="font-label text-label text-primary">Privacy &amp; ownership</span>
+          <h2 class="font-display text-display text-ink text-balance">
+            Your memory belongs to you.
+          </h2>
+          <p class="font-body text-body-lg text-text-muted text-pretty">
+            Personal context should remain under your control. You should know what is stored, where
+            it came from, and which tools are allowed to access it.
+          </p>
+          <div class="bg-info-soft border border-info/20 rounded-lg p-lg mt-sm">
+            <p class="font-body-sm text-body-sm text-text">
+              <strong>Trust boundary:</strong> Encrypted storage can protect information at rest.
+              When you explicitly send context to an AI provider, that provider receives the
+              information needed to respond.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5-Layer Vault Representation -->
+        <div class="lg:col-span-6 flex flex-col gap-sm">
+          <div
+            class="bg-canvas border border-border rounded-md p-lg flex items-center justify-between"
+          >
+            <span class="font-label text-label text-ink">1. User-owned memory</span>
+            <span class="font-caption text-caption text-text-muted"
+              >Inspect, edit, export, or delete</span
+            >
+          </div>
+          <div
+            class="bg-canvas border border-border rounded-md p-lg flex items-center justify-between"
+          >
+            <span class="font-label text-label text-ink">2. Encrypted stored information</span>
+            <span class="font-caption text-caption text-text-muted"
+              >Protected at rest in your vault</span
+            >
+          </div>
+          <div
+            class="bg-canvas border border-border rounded-md p-lg flex items-center justify-between"
+          >
+            <span class="font-label text-label text-ink">3. Connected devices</span>
+            <span class="font-caption text-caption text-text-muted"
+              >Explicitly trusted sessions</span
+            >
+          </div>
+          <div
+            class="bg-canvas border border-border rounded-md p-lg flex items-center justify-between"
+          >
+            <span class="font-label text-label text-ink">4. Authorized integrations</span>
+            <span class="font-caption text-caption text-text-muted"
+              >Scoped per-assistant permissions</span
+            >
+          </div>
+          <div
+            class="bg-primary-soft border border-primary/30 rounded-md p-lg flex items-center justify-between"
+          >
+            <span class="font-label text-label text-primary"
+              >5. Context shared with AI providers</span
+            >
+            <span class="font-caption text-caption text-primary">Only what you choose to send</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 08 — The Bigger Picture (Cinematic Dark Resolution) -->
+    <section
+      id="bigger-picture"
+      class="bg-ink text-primary-contrast py-6xl border-b border-surface/10 hero-glow"
+    >
+      <div class="max-w-[1120px] mx-auto px-2xl flex flex-col gap-3xl items-center text-center">
+        <div class="max-w-[700px] flex flex-col gap-md items-center">
+          <span class="font-label text-label text-primary-soft">The bigger picture</span>
+          <h2 class="font-display text-display text-primary-contrast text-balance">
+            Your intelligence shouldn&#39;t depend on one interface.
+          </h2>
+          <p class="font-body text-body-lg text-surface-soft/80 text-pretty">
+            The tools will change. The models will evolve. The knowledge you&#39;ve built should
+            remain yours.
+          </p>
+        </div>
+
+        <!-- Organized Resolution Visual -->
+        <div
+          class="w-full max-w-[880px] bg-surface/5 border border-surface/15 rounded-xl p-2xl grid grid-cols-1 md:grid-cols-3 gap-lg items-center text-left"
+        >
+          <div class="bg-surface/10 border border-surface/15 rounded-lg p-lg">
+            <span class="font-caption text-caption text-primary-soft">Your Vault</span>
+            <p class="font-heading text-heading-md text-primary-contrast pt-xs">Organized Memory</p>
+            <p class="font-caption text-caption text-surface-soft/70 pt-xs">
+              24 memories · 3 projects
+            </p>
+          </div>
+          <div class="flex flex-col items-center justify-center gap-xs text-center">
+            <span
+              class="px-md py-xs rounded-pill bg-primary/30 border border-primary/50 font-label text-caption text-primary-contrast"
+              >Controlled pathways</span
+            >
+            <span class="material-symbols-outlined text-[24px] text-primary-soft" aria-hidden="true"
+              >east</span
+            >
+          </div>
+          <div class="bg-surface/10 border border-surface/15 rounded-lg p-lg">
+            <span class="font-caption text-caption text-primary-soft">Supported Tools</span>
+            <p class="font-heading text-heading-md text-primary-contrast pt-xs">
+              Every Intelligence
+            </p>
+            <p class="font-caption text-caption text-surface-soft/70 pt-xs">
+              Assistants, coding agents, research
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 09 — Final Call to Action -->
+    <section class="bg-ink text-primary-contrast py-6xl">
+      <div class="max-w-[820px] mx-auto px-2xl flex flex-col items-center text-center gap-xl">
+        <p class="font-label text-label tracking-widest uppercase text-primary-soft">
+          NEURON · One memory. Every intelligence.
+        </p>
+        <h2 class="font-display text-display lg:text-[48px] text-primary-contrast text-balance">
+          Stop starting over.
+        </h2>
+        <p class="font-body text-body-lg text-surface-soft/80 max-w-prose">
+          Give your knowledge a home that moves with you.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-md pt-sm">
+          <a
+            href="../welcome/Welcome.html"
+            class="inline-flex items-center justify-center gap-sm h-[44px] px-2xl rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label transition-colors duration-state-change"
+          >
+            <span>Get started with NEURON</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
+              >arrow_forward</span
+            >
+          </a>
+          <a
+            href="../overview-populated/OverviewPopulated.html"
+            class="inline-flex items-center justify-center h-[44px] px-2xl rounded-md bg-surface/10 text-primary-contrast border border-surface/20 hover:bg-surface/15 font-label text-label transition-colors duration-state-change"
+          >
+            <span>Explore the product</span>
           </a>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-md">
-          <div class="bg-canvas border border-border rounded-md p-md"><span class="font-label text-label text-ink">Overview</span><p class="font-caption text-caption text-text-muted pt-xs">Zero-knowledge browser transfer</p></div>
-          <div class="bg-canvas border border-border rounded-md p-md"><span class="font-label text-label text-ink">Tech stack</span><p class="font-caption text-caption text-text-muted pt-xs">React, Hono, Drizzle, R2</p></div>
-          <div class="bg-canvas border border-border rounded-md p-md"><span class="font-label text-label text-ink">Architecture</span><p class="font-caption text-caption text-text-muted pt-xs">Presigned multipart uploads</p></div>
-          <div class="bg-canvas border border-border rounded-md p-md"><span class="font-label text-label text-ink">Data flow</span><p class="font-caption text-caption text-text-muted pt-xs">4 MB Web Crypto chunks</p></div>
-          <div class="bg-canvas border border-border rounded-md p-md"><span class="font-label text-label text-ink">Decisions</span><p class="font-caption text-caption text-text-muted pt-xs">Key in URL fragment (#)</p></div>
-          <div class="bg-canvas border border-border rounded-md p-md"><span class="font-label text-label text-ink">Constraints</span><p class="font-caption text-caption text-text-muted pt-xs">2 GB cap for mobile Safari</p></div>
-          <div class="bg-canvas border border-border rounded-md p-md"><span class="font-label text-label text-ink">Status</span><p class="font-caption text-caption text-text-muted pt-xs">Uploader complete</p></div>
-          <div class="bg-canvas border border-border rounded-md p-md"><span class="font-label text-label text-ink">Milestones</span><p class="font-caption text-caption text-text-muted pt-xs">M2 expiry cron in testing</p></div>
-          <div class="bg-canvas border border-border rounded-md p-md"><span class="font-label text-label text-ink">Open questions</span><p class="font-caption text-caption text-text-muted pt-xs">Multi-file zip vs sequential</p></div>
-          <div class="bg-canvas border border-border rounded-md p-md"><span class="font-label text-label text-ink">Next steps</span><p class="font-caption text-caption text-text-muted pt-xs">Verify staging R2 CORS</p></div>
-        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SECTION 07 — Privacy Is Part of the Architecture -->
-  <section id="privacy" class="bg-surface text-text py-6xl border-b border-border">
-    <div class="max-w-[1120px] mx-auto px-2xl grid grid-cols-1 lg:grid-cols-12 gap-4xl items-center">
-      <div class="lg:col-span-6 flex flex-col gap-md">
-        <span class="font-label text-label text-primary">Privacy &amp; ownership</span>
-        <h2 class="font-display text-display text-ink text-balance">Your memory belongs to you.</h2>
-        <p class="font-body text-body-lg text-text-muted text-pretty">
-          Personal context should remain under your control. You should know what is stored, where it came from, and which tools are allowed to access it.
-        </p>
-        <div class="bg-info-soft border border-info/20 rounded-lg p-lg mt-sm">
-          <p class="font-body-sm text-body-sm text-text">
-            <strong>Trust boundary:</strong> Encrypted storage can protect information at rest. When you explicitly send context to an AI provider, that provider receives the information needed to respond.
-          </p>
+    <!-- SECTION 10 — Minimal Footer -->
+    <footer class="bg-ink text-surface-soft/70 border-t border-surface/10 py-3xl">
+      <div
+        class="max-w-[1200px] mx-auto px-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-xl"
+      >
+        <div class="flex flex-col gap-xs">
+          <span class="font-heading text-heading-md text-primary-contrast">NEURON</span>
+          <span class="font-caption text-caption text-surface-soft/60"
+            >One memory. Every intelligence.</span
+          >
         </div>
+        <nav
+          aria-label="Footer navigation"
+          class="flex flex-wrap items-center gap-xl font-label text-caption"
+        >
+          <a href="#transformation" class="hover:text-primary-contrast">Product</a>
+          <a href="#how-it-works" class="hover:text-primary-contrast">How it works</a>
+          <a href="#privacy" class="hover:text-primary-contrast">Privacy</a>
+          <a href="../project-dossier/ProjectDossier.html" class="hover:text-primary-contrast"
+            >Documentation</a
+          >
+          <a href="../connections/Connections.html" class="hover:text-primary-contrast">Contact</a>
+          <a href="#top" class="hover:text-primary-contrast">GitHub</a>
+          <a href="../privacy-ownership/PrivacyOwnership.html" class="hover:text-primary-contrast"
+            >Terms</a
+          >
+          <a href="../privacy-ownership/PrivacyOwnership.html" class="hover:text-primary-contrast"
+            >Privacy policy</a
+          >
+        </nav>
+        <p class="font-caption text-caption text-surface-soft/50">© 2026 NEURON</p>
       </div>
+    </footer>
 
-      <!-- 5-Layer Vault Representation -->
-      <div class="lg:col-span-6 flex flex-col gap-sm">
-        <div class="bg-canvas border border-border rounded-md p-lg flex items-center justify-between">
-          <span class="font-label text-label text-ink">1. User-owned memory</span>
-          <span class="font-caption text-caption text-text-muted">Inspect, edit, export, or delete</span>
-        </div>
-        <div class="bg-canvas border border-border rounded-md p-lg flex items-center justify-between">
-          <span class="font-label text-label text-ink">2. Encrypted stored information</span>
-          <span class="font-caption text-caption text-text-muted">Protected at rest in your vault</span>
-        </div>
-        <div class="bg-canvas border border-border rounded-md p-lg flex items-center justify-between">
-          <span class="font-label text-label text-ink">3. Connected devices</span>
-          <span class="font-caption text-caption text-text-muted">Explicitly trusted sessions</span>
-        </div>
-        <div class="bg-canvas border border-border rounded-md p-lg flex items-center justify-between">
-          <span class="font-label text-label text-ink">4. Authorized integrations</span>
-          <span class="font-caption text-caption text-text-muted">Scoped per-assistant permissions</span>
-        </div>
-        <div class="bg-primary-soft border border-primary/30 rounded-md p-lg flex items-center justify-between">
-          <span class="font-label text-label text-primary">5. Context shared with AI providers</span>
-          <span class="font-caption text-caption text-primary">Only what you choose to send</span>
-        </div>
-      </div>
-    </div>
-  </section>
+    <script>
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  <!-- SECTION 08 — The Bigger Picture (Cinematic Dark Resolution) -->
-  <section id="bigger-picture" class="bg-ink text-primary-contrast py-6xl border-b border-surface/10 hero-glow">
-    <div class="max-w-[1120px] mx-auto px-2xl flex flex-col gap-3xl items-center text-center">
-      <div class="max-w-[700px] flex flex-col gap-md items-center">
-        <span class="font-label text-label text-primary-soft">The bigger picture</span>
-        <h2 class="font-display text-display text-primary-contrast text-balance">Your intelligence shouldn&#39;t depend on one interface.</h2>
-        <p class="font-body text-body-lg text-surface-soft/80 text-pretty">
-          The tools will change. The models will evolve. The knowledge you&#39;ve built should remain yours.
-        </p>
-      </div>
+      // Scroll progress bar & subtle parallax/convergence
+      window.addEventListener(
+        "scroll",
+        () => {
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+          document.getElementById("scroll-progress").style.width = pct + "%";
 
-      <!-- Organized Resolution Visual -->
-      <div class="w-full max-w-[880px] bg-surface/5 border border-surface/15 rounded-xl p-2xl grid grid-cols-1 md:grid-cols-3 gap-lg items-center text-left">
-        <div class="bg-surface/10 border border-surface/15 rounded-lg p-lg">
-          <span class="font-caption text-caption text-primary-soft">Your Vault</span>
-          <p class="font-heading text-heading-md text-primary-contrast pt-xs">Organized Memory</p>
-          <p class="font-caption text-caption text-surface-soft/70 pt-xs">24 memories · 3 projects</p>
-        </div>
-        <div class="flex flex-col items-center justify-center gap-xs text-center">
-          <span class="px-md py-xs rounded-pill bg-primary/30 border border-primary/50 font-label text-caption text-primary-contrast">Controlled pathways</span>
-          <span class="material-symbols-outlined text-[24px] text-primary-soft" aria-hidden="true">east</span>
-        </div>
-        <div class="bg-surface/10 border border-surface/15 rounded-lg p-lg">
-          <span class="font-caption text-caption text-primary-soft">Supported Tools</span>
-          <p class="font-heading text-heading-md text-primary-contrast pt-xs">Every Intelligence</p>
-          <p class="font-caption text-caption text-surface-soft/70 pt-xs">Assistants, coding agents, research</p>
-        </div>
-      </div>
-    </div>
-  </section>
+          if (!prefersReduced) {
+            document.querySelectorAll(".scroll-drift").forEach((el) => {
+              const rect = el.getBoundingClientRect();
+              const offset = (rect.top - window.innerHeight * 0.5) * 0.04;
+              const dir = parseFloat(el.dataset.drift || "0");
+              el.style.transform = "translateY(" + offset * (dir > 0 ? 1 : -1) + "px)";
+            });
+          }
+        },
+        { passive: true }
+      );
 
-  <!-- SECTION 09 — Final Call to Action -->
-  <section class="bg-ink text-primary-contrast py-6xl">
-    <div class="max-w-[820px] mx-auto px-2xl flex flex-col items-center text-center gap-xl">
-      <p class="font-label text-label tracking-widest uppercase text-primary-soft">NEURON · One memory. Every intelligence.</p>
-      <h2 class="font-display text-display lg:text-[48px] text-primary-contrast text-balance">Stop starting over.</h2>
-      <p class="font-body text-body-lg text-surface-soft/80 max-w-prose">
-        Give your knowledge a home that moves with you.
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-md pt-sm">
-        <a href="../welcome/Welcome.html" class="inline-flex items-center justify-center gap-sm h-[44px] px-2xl rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label transition-colors duration-state-change">
-          <span>Get started with NEURON</span>
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-        </a>
-        <a href="../overview-populated/OverviewPopulated.html" class="inline-flex items-center justify-center h-[44px] px-2xl rounded-md bg-surface/10 text-primary-contrast border border-surface/20 hover:bg-surface/15 font-label text-label transition-colors duration-state-change">
-          <span>Explore the product</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 10 — Minimal Footer -->
-  <footer class="bg-ink text-surface-soft/70 border-t border-surface/10 py-3xl">
-    <div class="max-w-[1200px] mx-auto px-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-xl">
-      <div class="flex flex-col gap-xs">
-        <span class="font-heading text-heading-md text-primary-contrast">NEURON</span>
-        <span class="font-caption text-caption text-surface-soft/60">One memory. Every intelligence.</span>
-      </div>
-      <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-xl font-label text-caption">
-        <a href="#transformation" class="hover:text-primary-contrast">Product</a>
-        <a href="#how-it-works" class="hover:text-primary-contrast">How it works</a>
-        <a href="#privacy" class="hover:text-primary-contrast">Privacy</a>
-        <a href="../project-dossier/ProjectDossier.html" class="hover:text-primary-contrast">Documentation</a>
-        <a href="../connections/Connections.html" class="hover:text-primary-contrast">Contact</a>
-        <a href="#top" class="hover:text-primary-contrast">GitHub</a>
-        <a href="../privacy-ownership/PrivacyOwnership.html" class="hover:text-primary-contrast">Terms</a>
-        <a href="../privacy-ownership/PrivacyOwnership.html" class="hover:text-primary-contrast">Privacy policy</a>
-      </nav>
-      <p class="font-caption text-caption text-surface-soft/50">© 2026 NEURON</p>
-    </div>
-  </footer>
-
-  <script>
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Scroll progress bar & subtle parallax/convergence
-    window.addEventListener('scroll', () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-      document.getElementById('scroll-progress').style.width = pct + '%';
-
-      if (!prefersReduced) {
-        document.querySelectorAll('.scroll-drift').forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          const offset = (rect.top - window.innerHeight * 0.5) * 0.04;
-          const dir = parseFloat(el.dataset.drift || '0');
-          el.style.transform = 'translateY(' + (offset * (dir > 0 ? 1 : -1)) + 'px)';
+      // Subtle cursor parallax in Hero
+      const heroSpace = document.getElementById("hero-space");
+      if (heroSpace && !prefersReduced) {
+        heroSpace.addEventListener("mousemove", (e) => {
+          const rect = heroSpace.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          heroSpace.querySelectorAll(".fragment-card").forEach((card) => {
+            const d = parseFloat(card.dataset.depth || "0.05");
+            card.style.transform = "translate(" + nx * d * 180 + "px, " + ny * d * 180 + "px)";
+          });
         });
       }
-    }, { passive: true });
 
-    // Subtle cursor parallax in Hero
-    const heroSpace = document.getElementById('hero-space');
-    if (heroSpace && !prefersReduced) {
-      heroSpace.addEventListener('mousemove', (e) => {
-        const rect = heroSpace.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        heroSpace.querySelectorAll('.fragment-card').forEach((card) => {
-          const d = parseFloat(card.dataset.depth || '0.05');
-          card.style.transform = 'translate(' + (nx * d * 180) + 'px, ' + (ny * d * 180) + 'px)';
+      // Section 04 interactive steps
+      function setHowStep(step) {
+        document.querySelectorAll(".how-step").forEach((btn) => {
+          const active = parseInt(btn.dataset.howStep, 10) === step;
+          btn.classList.toggle("border-2", active);
+          btn.classList.toggle("border-primary", active);
+          btn.classList.toggle("border", !active);
+          btn.classList.toggle("border-border", !active);
         });
-      });
-    }
-
-    // Section 04 interactive steps
-    function setHowStep(step) {
-      document.querySelectorAll('.how-step').forEach((btn) => {
-        const active = parseInt(btn.dataset.howStep, 10) === step;
-        btn.classList.toggle('border-2', active);
-        btn.classList.toggle('border-primary', active);
-        btn.classList.toggle('border', !active);
-        btn.classList.toggle('border-border', !active);
-      });
-      const badge = document.getElementById('how-visual-badge');
-      const body = document.getElementById('how-visual-body');
-      if (step === 1) {
-        badge.textContent = 'Step 01 · Capturing fragments';
-        body.innerHTML = '<div class="bg-canvas border border-border rounded-md p-lg"><p class="font-label text-label text-ink">From Claude Desktop</p><p class="font-body-sm text-body-sm text-text-muted">"Prefers TypeScript for web apps"</p></div><div class="bg-canvas border border-border rounded-md p-lg"><p class="font-label text-label text-ink">From Cursor</p><p class="font-body-sm text-body-sm text-text-muted">"Baksho uses 4 MB chunked AES-GCM"</p></div>';
-      } else if (step === 2) {
-        badge.textContent = 'Step 02 · Organizing into structure';
-        body.innerHTML = '<div class="grid grid-cols-2 gap-md"><div class="bg-canvas border border-border rounded-md p-lg"><p class="font-label text-label text-primary">Preferences</p><p class="font-body-sm text-body-sm text-ink pt-xs">Strict TypeScript</p></div><div class="bg-canvas border border-border rounded-md p-lg"><p class="font-label text-label text-primary">Baksho Project</p><p class="font-body-sm text-body-sm text-ink pt-xs">4 MB AES-GCM flow</p></div></div>';
-      } else {
-        badge.textContent = 'Step 03 · Retrieving relevant context';
-        body.innerHTML = '<div class="bg-primary-soft border border-primary/30 rounded-md p-lg"><p class="font-label text-label text-primary">Context package (~640 tokens)</p><p class="font-body-sm text-body-sm text-ink pt-xs">Sent to Cursor: Baksho stack, 4 MB encryption, and 2 GB cap.</p></div>';
+        const badge = document.getElementById("how-visual-badge");
+        const body = document.getElementById("how-visual-body");
+        if (step === 1) {
+          badge.textContent = "Step 01 · Capturing fragments";
+          body.innerHTML =
+            '<div class="bg-canvas border border-border rounded-md p-lg"><p class="font-label text-label text-ink">From Claude Desktop</p><p class="font-body-sm text-body-sm text-text-muted">"Prefers TypeScript for web apps"</p></div><div class="bg-canvas border border-border rounded-md p-lg"><p class="font-label text-label text-ink">From Cursor</p><p class="font-body-sm text-body-sm text-text-muted">"Baksho uses 4 MB chunked AES-GCM"</p></div>';
+        } else if (step === 2) {
+          badge.textContent = "Step 02 · Organizing into structure";
+          body.innerHTML =
+            '<div class="grid grid-cols-2 gap-md"><div class="bg-canvas border border-border rounded-md p-lg"><p class="font-label text-label text-primary">Preferences</p><p class="font-body-sm text-body-sm text-ink pt-xs">Strict TypeScript</p></div><div class="bg-canvas border border-border rounded-md p-lg"><p class="font-label text-label text-primary">Baksho Project</p><p class="font-body-sm text-body-sm text-ink pt-xs">4 MB AES-GCM flow</p></div></div>';
+        } else {
+          badge.textContent = "Step 03 · Retrieving relevant context";
+          body.innerHTML =
+            '<div class="bg-primary-soft border border-primary/30 rounded-md p-lg"><p class="font-label text-label text-primary">Context package (~640 tokens)</p><p class="font-body-sm text-body-sm text-ink pt-xs">Sent to Cursor: Baksho stack, 4 MB encryption, and 2 GB cap.</p></div>';
+        }
       }
-    }
 
-    // Section 05 interactive destination selector
-    const destData = {
-      assistant: { title: 'AI assistant', desc: 'Receives your general working preferences (concise explanations, practical examples) and approved study schedule—while keeping private coding keys excluded.' },
-      coding: { title: 'Coding agent', desc: 'Receives Baksho architecture, TypeScript preference, Drizzle migration rules, and open staging tasks—without personal study notes.' },
-      writing: { title: 'Writing assistant', desc: 'Receives tone preferences and project summaries to help draft documentation without exposing internal constraints.' },
-      research: { title: 'Research tool', desc: 'Receives active open questions and relevant background context you explicitly authorize for synthesis.' }
-    };
-    function selectDest(key) {
-      document.querySelectorAll('.dest-btn').forEach((b) => {
-        const active = b.dataset.dest === key;
-        b.classList.toggle('border-2', active);
-        b.classList.toggle('border-primary', active);
-        b.classList.toggle('border', !active);
-        b.classList.toggle('border-border', !active);
-      });
-      document.getElementById('dest-title').textContent = destData[key].title;
-      document.getElementById('dest-desc').textContent = destData[key].desc;
-    }
-  </script>
-
-
-</body></html>
+      // Section 05 interactive destination selector
+      const destData = {
+        assistant: {
+          title: "AI assistant",
+          desc: "Receives your general working preferences (concise explanations, practical examples) and approved study schedule—while keeping private coding keys excluded."
+        },
+        coding: {
+          title: "Coding agent",
+          desc: "Receives Baksho architecture, TypeScript preference, Drizzle migration rules, and open staging tasks—without personal study notes."
+        },
+        writing: {
+          title: "Writing assistant",
+          desc: "Receives tone preferences and project summaries to help draft documentation without exposing internal constraints."
+        },
+        research: {
+          title: "Research tool",
+          desc: "Receives active open questions and relevant background context you explicitly authorize for synthesis."
+        }
+      };
+      function selectDest(key) {
+        document.querySelectorAll(".dest-btn").forEach((b) => {
+          const active = b.dataset.dest === key;
+          b.classList.toggle("border-2", active);
+          b.classList.toggle("border-primary", active);
+          b.classList.toggle("border", !active);
+          b.classList.toggle("border-border", !active);
+        });
+        document.getElementById("dest-title").textContent = destData[key].title;
+        document.getElementById("dest-desc").textContent = destData[key].desc;
+      }
+    </script>
+  </body>
+</html>

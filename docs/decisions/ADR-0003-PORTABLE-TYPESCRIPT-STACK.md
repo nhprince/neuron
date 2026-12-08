@@ -9,22 +9,22 @@ Use a TypeScript-first pnpm monorepo with provider-neutral packages and thin run
 
 ### Application stack
 
-| Layer | Selection | Reason |
-|---|---|---|
-| Language | TypeScript, strict mode | Shared contracts and domain logic across browser, Node, and Workers |
-| Monorepo | pnpm workspaces | Lightweight workspace structure without requiring a task orchestrator at MVP |
-| Dashboard | React + Vite | SPA deployment, simple static build, broad ecosystem |
-| API framework | Hono | Web-standard Request/Response API; supports Workers and Node adapters |
-| Validation | Zod | Runtime validation at untrusted boundaries |
-| Database | PostgreSQL | Portable relational database; no SQLite-only schema dependency |
-| ORM/migrations | Drizzle ORM | TypeScript schema and explicit SQL migrations |
-| Worker DB driver | node-postgres (`pg`) through Cloudflare Hyperdrive | Officially supported and recommended by Hyperdrive documentation |
-| Node DB driver | node-postgres using standard `DATABASE_URL` | Same PostgreSQL schema outside Cloudflare |
-| Blob storage | S3-compatible adapter | Move between Neon Object Storage, R2, S3, B2, or another compatible service |
-| Browser extension | WXT + TypeScript | Provider-specific browser integrations; narrow host permissions |
-| Desktop companion (later) | Tauri 2 + Rust shell + shared TypeScript UI/core | Local trusted runtime and OS key-store integration |
-| Tests | Vitest | Unit and integration tests for portable packages |
-| Authentication (later) | Better Auth, backed by PostgreSQL | Open-source, application-controlled auth; auth remains separate from E2EE keys |
+| Layer                     | Selection                                          | Reason                                                                         |
+| ------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Language                  | TypeScript, strict mode                            | Shared contracts and domain logic across browser, Node, and Workers            |
+| Monorepo                  | pnpm workspaces                                    | Lightweight workspace structure without requiring a task orchestrator at MVP   |
+| Dashboard                 | React + Vite                                       | SPA deployment, simple static build, broad ecosystem                           |
+| API framework             | Hono                                               | Web-standard Request/Response API; supports Workers and Node adapters          |
+| Validation                | Zod                                                | Runtime validation at untrusted boundaries                                     |
+| Database                  | PostgreSQL                                         | Portable relational database; no SQLite-only schema dependency                 |
+| ORM/migrations            | Drizzle ORM                                        | TypeScript schema and explicit SQL migrations                                  |
+| Worker DB driver          | node-postgres (`pg`) through Cloudflare Hyperdrive | Officially supported and recommended by Hyperdrive documentation               |
+| Node DB driver            | node-postgres using standard `DATABASE_URL`        | Same PostgreSQL schema outside Cloudflare                                      |
+| Blob storage              | S3-compatible adapter                              | Move between Neon Object Storage, R2, S3, B2, or another compatible service    |
+| Browser extension         | WXT + TypeScript                                   | Provider-specific browser integrations; narrow host permissions                |
+| Desktop companion (later) | Tauri 2 + Rust shell + shared TypeScript UI/core   | Local trusted runtime and OS key-store integration                             |
+| Tests                     | Vitest                                             | Unit and integration tests for portable packages                               |
+| Authentication (later)    | Better Auth, backed by PostgreSQL                  | Open-source, application-controlled auth; auth remains separate from E2EE keys |
 
 ## Runtime architecture
 
@@ -42,6 +42,7 @@ The core domain packages must not import Cloudflare, Node server, browser extens
 ## API portability
 
 The same Hono application should expose:
+
 - a Cloudflare Workers entry point for initial hosting;
 - a Node.js entry point using `@hono/node-server` for Railway, Render, a VPS, or another container host.
 
@@ -77,6 +78,7 @@ These are not needed to prove the first memory-core milestone and should be sele
 ## Consequences
 
 ### Positive
+
 - Most application/domain code is portable.
 - Cloudflare gives a generous free edge/static hosting entry point.
 - Neon supplies standard Postgres and S3-compatible object storage.
@@ -84,6 +86,7 @@ These are not needed to prove the first memory-core milestone and should be sele
 - PostgreSQL and S3-compatible APIs are understood by many hosting providers.
 
 ### Trade-offs
+
 - Cloudflare bindings still require a small platform adapter.
 - Hyperdrive and a regional Postgres database add network/placement considerations.
 - Browser adapters are site-specific and can break when provider UIs change.

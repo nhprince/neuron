@@ -6,10 +6,13 @@
 ## 1. Memory layers
 
 ### 1. Profile memory
+
 Stable user context: preferred name, broad background, skills, preferences, communication preferences, and long-term goals. Sensitive categories require explicit policy and may be excluded by default.
 
 ### 2. Project memory
+
 A living dossier for a project:
+
 - Summary and problem being solved.
 - Intended users and use cases.
 - Features and functional requirements.
@@ -23,12 +26,15 @@ A living dossier for a project:
 - Relevant repositories, documents, and source references.
 
 ### 3. Semantic/knowledge memory
+
 Reusable concepts, definitions, relationships, technical knowledge, and stable facts learned over time.
 
 ### 4. Episodic memory
+
 Important events and discussions, with time, source, participants/providers where relevant, and outcome. This should not require indefinite raw transcript retention.
 
 ### 5. Temporary working context
+
 Short-lived tasks, active debugging sessions, draft instructions, and immediate plans. Apply expiry/retention policies.
 
 ## 2. Source events and derived memory
@@ -89,6 +95,7 @@ Avoid unnecessary personally identifying details in IDs and metadata. The precis
 ## 4. Epistemic status and confidence
 
 Suggested statuses:
+
 - `explicit`: directly stated by the user or source.
 - `inferred`: derived by the model from evidence.
 - `confirmed`: explicitly reviewed or confirmed by the user.
@@ -101,6 +108,7 @@ Confidence is an estimate, not a truth guarantee. Do not interpret a high model 
 ## 5. Memory extraction policy
 
 The extractor should:
+
 1. Identify whether the event contains durable or task-relevant information.
 2. Extract atomic claims and relationships.
 3. Produce detailed project updates when project work is discussed.
@@ -115,6 +123,7 @@ The extractor should:
 ### Project dossier completeness
 
 When evidence exists, project capture should cover:
+
 - What it is and why it exists.
 - Who it serves.
 - User-facing features and system behaviors.
@@ -141,6 +150,7 @@ Do not invent missing details. Use explicit "unknown/not yet discussed" states w
 ## 7. Retrieval and context assembly
 
 Candidate ranking can consider:
+
 - Semantic relevance to the current task.
 - Explicit project/scope match.
 - Recency and temporal validity.
@@ -150,6 +160,7 @@ Candidate ranking can consider:
 - Token cost and marginal utility.
 
 Use a staged retrieval pipeline:
+
 1. Scope and permission filter.
 2. Local keyword/entity lookup.
 3. Local semantic vector retrieval (where available).
@@ -162,6 +173,7 @@ Do not send the entire memory store to an assistant. Provide a small set of rele
 ## 8. Lifecycle states
 
 Suggested lifecycle:
+
 - `candidate`: extracted but not yet accepted by policy.
 - `active`: available for retrieval.
 - `stale`: likely outdated; usable with warning or lower ranking.
@@ -174,6 +186,7 @@ Automatic capture can remain low-friction while applying stricter handling to se
 ## 9. Retention and deletion
 
 Support configurable retention for:
+
 - Raw conversation/source events.
 - Evidence excerpts.
 - Derived memory records.

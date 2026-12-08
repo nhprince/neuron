@@ -63,14 +63,14 @@ describe("rankMemories", () => {
     });
     const endedNow = memory({ id: "ended-now", validUntil: now });
 
-    const results = rankMemories("How is the NEURON API built?", [
-      startsLater,
-      endedNow,
-      validNow
-    ], {
-      projectId: "neuron",
-      now
-    });
+    const results = rankMemories(
+      "How is the NEURON API built?",
+      [startsLater, endedNow, validNow],
+      {
+        projectId: "neuron",
+        now
+      }
+    );
 
     expect(results.map((result) => result.item.id)).toEqual(["valid-now"]);
   });
@@ -108,10 +108,7 @@ describe("buildContextPacket", () => {
     });
     const ordinary = memory();
 
-    const packet = buildContextPacket(
-      { ...request, maxTokens: 1 },
-      [restricted, ordinary]
-    );
+    const packet = buildContextPacket({ ...request, maxTokens: 1 }, [restricted, ordinary]);
 
     expect(packet.items).toHaveLength(0);
     expect(packet.omittedItems).toBeGreaterThan(0);
@@ -119,10 +116,7 @@ describe("buildContextPacket", () => {
 
   it("does not include inferred memories when the request disables them", () => {
     const inferred = memory({ epistemicStatus: "inferred" });
-    const packet = buildContextPacket(
-      { ...request, includeInferred: false },
-      [inferred]
-    );
+    const packet = buildContextPacket({ ...request, includeInferred: false }, [inferred]);
 
     expect(packet.items).toHaveLength(0);
   });

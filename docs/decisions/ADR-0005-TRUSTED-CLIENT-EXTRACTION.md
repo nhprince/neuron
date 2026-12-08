@@ -10,6 +10,7 @@ NEURON's product promise includes client-side encryption and a vault that stores
 ## Decision
 
 The default E2EE mode places plaintext memory operations in the trusted user-controlled client:
+
 - conversation capture from authorized integrations;
 - memory extraction and consolidation;
 - local index and embedding generation;
@@ -23,6 +24,7 @@ The cloud service handles authentication/account metadata, opaque ciphertext syn
 ## Model inference policy
 
 Define a provider-neutral `MemoryExtractor` interface. Initial development should use deterministic test fixtures and synthetic conversations. Production adapters may include:
+
 1. a local model running on the user's device;
 2. a model explicitly selected/configured by the user, with a clear disclosure that the inference provider receives plaintext source material;
 3. a future NEURON-hosted inference option only as an explicitly separate trust mode, never silently under the E2EE-only promise.

@@ -37,12 +37,7 @@ export const epistemicStatusSchema = z.enum([
   "retracted"
 ]);
 
-export const sensitivitySchema = z.enum([
-  "public",
-  "personal",
-  "sensitive",
-  "restricted"
-]);
+export const sensitivitySchema = z.enum(["public", "personal", "sensitive", "restricted"]);
 
 export const memoryLifecycleSchema = z.enum([
   "candidate",

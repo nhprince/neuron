@@ -16,6 +16,7 @@ The architecture must support several integration styles because no single proto
 A provider adapter connects one AI application to NEURON. It normalizes provider-specific events, permissions, identifiers, timestamps, and errors.
 
 Possible adapter types:
+
 - MCP client/server integration where supported.
 - Browser extension content adapter for specific supported web applications, subject to their terms and user permissions.
 - Desktop companion adapter for local applications and supported local APIs.
@@ -23,6 +24,7 @@ Possible adapter types:
 - NEURON SDK for third-party AI applications.
 
 Each adapter declares capabilities explicitly:
+
 - `capture_conversation`
 - `capture_selected_content`
 - `retrieve_context`
@@ -38,6 +40,7 @@ Capabilities must be tested and visible. A connected MCP server does not automat
 The companion is the trusted execution boundary for sensitive operations. It may be implemented as a desktop runtime, browser extension, local service, or a combination.
 
 Responsibilities:
+
 - Receive authorized conversation events.
 - Normalize and deduplicate source events.
 - Run memory extraction and consolidation.
@@ -55,6 +58,7 @@ The companion should have a small, auditable permission surface. A browser exten
 ### C. Memory Engine
 
 Provider-neutral domain logic:
+
 - Source event parser.
 - Fact and entity extraction.
 - Project dossier extraction.
@@ -72,6 +76,7 @@ Model-based extraction is fallible. Use schema validation, source grounding, exp
 ### D. Local Memory Store
 
 Stores the user's usable memory on the trusted device:
+
 - Encrypted source events or source references.
 - Structured memory records.
 - Memory versions.
@@ -84,6 +89,7 @@ The local database should be encrypted at rest with keys protected by the platfo
 ### E. Cloud Vault and Sync API
 
 The cloud service should handle:
+
 - Account and device registration metadata.
 - Opaque encrypted record upload/download.
 - Version and tombstone synchronization.
@@ -97,6 +103,7 @@ The cloud should not receive memory plaintext or user-decryption keys. Server-vi
 ### F. Context Delivery
 
 A context request includes:
+
 - Requesting integration identity.
 - User and device session.
 - Current task or query supplied by the integration.
@@ -156,24 +163,28 @@ The trusted client retrieves and decrypts relevant memory, filters it, and creat
 ## 5. Deployment model
 
 ### Phase 1: local-first prototype
+
 - Local runtime and encrypted local store.
 - One or two integration adapters.
 - Manual or local sync stub.
 - Synthetic datasets for evaluation.
 
 ### Phase 2: encrypted cloud vault
+
 - Account and device registration.
 - Ciphertext-only blob/record storage.
 - Versioned sync and tombstones.
 - Encrypted backups and recovery process.
 
 ### Phase 3: multi-device companion
+
 - Device enrollment and revocation.
 - Conflict-safe synchronization.
 - Desktop and browser clients.
 - Health status and sync observability.
 
 ### Phase 4: ecosystem
+
 - Stable SDK and public memory protocol.
 - More provider adapters.
 - Self-hosted vault.

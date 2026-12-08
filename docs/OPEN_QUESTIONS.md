@@ -5,30 +5,36 @@ This document is the active list of assumptions that still require validation. R
 ## P0 — Resolve before implementation choices are locked
 
 ### 1. Initial provider pair
+
 - Which first two AI assistants provide the best combination of accessible capture, reliable context delivery, user adoption, and testability?
 - Can we test with free accounts, or do custom connectors require paid/workspace plans?
 - What exact conversation content, event types, attachments, and metadata are available to each adapter?
 
 ### 2. Automatic capture path
+
 - Is browser extension capture acceptable under each provider's terms and technical policy?
 - Are official APIs or exports available for background capture?
 - Can local desktop integration observe supported clients without scraping unsupported private APIs?
 - What does "automatic" mean per provider: full conversation capture, selected messages, tool calls, or user-triggered import?
 
 ### 3. Trusted-client and remote MCP design
+
 - How can a cloud-hosted AI provider retrieve local-decrypted context without giving the provider's remote MCP runtime decryption keys?
 - Which clients support a local MCP server, secure tunnel, or desktop relay?
 - When a provider calls remote MCP from its own cloud, how does the trusted client participate?
 - Which integration can be the first reference design?
 
 ### 4. Memory extraction privacy
+
 - Will extraction use a local model, a user-selected hosted LLM, or both?
 - What is the quality/performance trade-off on consumer hardware?
 - Can extraction be asynchronous without a cloud service receiving plaintext?
 - What is the policy when an integration is remote and only exposes provider-side tool calls?
 
 ### 5. Vault implementation and security review
+
 The key hierarchy and recovery direction are selected in ADR-0007. The following remain open before production implementation:
+
 - Independently review the draft byte-level Protocol V1 format and its AAD, KDF labels, key/nonce lifecycle, deterministic token leakage, and key-recovery assumptions.
 - Node Web Crypto vector tests and the Playwright-pinned Chromium, Firefox, and WebKit runs now pass all 11 integrated/standard checks. These builds are browser-engine evidence, not certification of branded Chrome, Firefox, or Safari releases. Verify supported branded browsers/devices as a release test; obtain independent protocol review before freezing V1.
 - Select and review the maintained BIP-39 implementation; the draft fixes English 24-word entropy encoding and deliberately does not use mnemonic-to-seed PBKDF2.
@@ -39,12 +45,14 @@ The key hierarchy and recovery direction are selected in ADR-0007. The following
 - Implement fixed test vectors and the full failure-path test suite before connecting real user data.
 
 ### 6. Memory retention and deletion
+
 - Are raw source transcripts retained by default, retained briefly, or not retained unless configured?
 - How long do backups retain deleted ciphertext?
 - How are deletions propagated to offline devices?
 - How does the system prevent an old backup from reintroducing deleted memories?
 
 ### 7. Product scope and license
+
 - Choose initial release license: permissive (e.g. Apache-2.0) versus network-copyleft (e.g. AGPL-3.0), considering client, server, SDK, and hosted service.
 - Decide whether all components share one license or use separate licenses.
 - Define contribution policy and CLA/DCO stance.
@@ -93,25 +101,26 @@ The key hierarchy and recovery direction are selected in ADR-0007. The following
 
 ## Current decisions
 
-| Topic | Current position | Status |
-|---|---|---|
-| Product name | NEURON | Working brand selected; legal clearance pending |
-| Product scope | Consumer product + developer infrastructure | Direction selected |
-| Target audience | Both; start with developer/power-user MVP | Direction selected |
-| UX | One concise setup, automatic operation where supported | Product target |
-| Deployment | Hybrid with cloud-first experience | Recommended direction |
-| Cloud storage | Ciphertext-only under intended E2EE model | Security target, not implemented |
+| Topic               | Current position                                                                 | Status                                                               |
+| ------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Product name        | NEURON                                                                           | Working brand selected; legal clearance pending                      |
+| Product scope       | Consumer product + developer infrastructure                                      | Direction selected                                                   |
+| Target audience     | Both; start with developer/power-user MVP                                        | Direction selected                                                   |
+| UX                  | One concise setup, automatic operation where supported                           | Product target                                                       |
+| Deployment          | Hybrid with cloud-first experience                                               | Recommended direction                                                |
+| Cloud storage       | Ciphertext-only under intended E2EE model                                        | Security target, not implemented                                     |
 | Vault key hierarchy | Separate index/epoch keys, per-version DEKs, AES-256-GCM, random recovery secret | Architecture selected in ADR-0007; no production crypto or audit yet |
-| Capture | Automatic for supported/authorized integrations | Product target; provider-specific |
-| Memory detail | Detailed project dossiers plus profile, semantic, episodic, and temporary layers | Direction selected |
-| Ownership | Exportable, portable, self-hostable; no vendor lock-in | Product principle |
-| AI context sharing | Relevant, scoped, permission-filtered | Requirement |
-| Stack | TypeScript/pnpm, React/Vite, Hono, Postgres/Drizzle, WXT, Tauri later | Accepted in ADR-0003 |
-| License | Not selected | Open |
+| Capture             | Automatic for supported/authorized integrations                                  | Product target; provider-specific                                    |
+| Memory detail       | Detailed project dossiers plus profile, semantic, episodic, and temporary layers | Direction selected                                                   |
+| Ownership           | Exportable, portable, self-hostable; no vendor lock-in                           | Product principle                                                    |
+| AI context sharing  | Relevant, scoped, permission-filtered                                            | Requirement                                                          |
+| Stack               | TypeScript/pnpm, React/Vite, Hono, Postgres/Drizzle, WXT, Tauri later            | Accepted in ADR-0003                                                 |
+| License             | Not selected                                                                     | Open                                                                 |
 
 ## How to close an open question
 
 For each material decision:
+
 1. State the exact question and options.
 2. Record evidence, constraints, and trade-offs.
 3. Run a proof or research spike where possible.

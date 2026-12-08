@@ -1,177 +1,269 @@
-<!DOCTYPE html><html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy &amp; Ownership (Mobile) — NEURON</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'ink': '#17202A',
-        'text': '#202A35',
-        'text-muted': '#556070',
-        'text-subtle': '#667085',
-        'canvas': '#F6F7F9',
-        'surface': '#FFFFFF',
-        'surface-soft': '#F0F2F5',
-        'border': '#E4E7EC',
-        'border-strong': '#D0D5DD',
-        'primary': '#405BD8',
-        'primary-hover': '#334CC0',
-        'primary-soft': '#EEF1FF',
-        'primary-contrast': '#FFFFFF',
-        'success': '#126E4B',
-        'success-soft': '#EAF7F0',
-        'warning': '#8F530B',
-        'warning-soft': '#FFF5E5',
-        'danger': '#C13B42',
-        'danger-soft': '#FFF0F0',
-        'info': '#3566A8',
-        'info-soft': '#EFF6FF',
-      },
-      borderRadius: {
-        'xs': '6px',
-        'sm': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '20px',
-        'pill': '999px',
-      },
-      spacing: {
-        'xs': '4px',
-        'sm': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '20px',
-        '2xl': '24px',
-        '3xl': '32px',
-        '4xl': '40px',
-        '5xl': '48px',
-        '6xl': '64px',
-      },
-      fontFamily: {
-        'display': ['"Inter"', 'sans-serif'],
-        'heading': ['"Inter"', 'sans-serif'],
-        'body': ['"Inter"', 'sans-serif'],
-        'label': ['"Inter"', 'sans-serif'],
-        'caption': ['"Inter"', 'sans-serif'],
-      },
-      fontSize: {
-        'display': ['36px', { lineHeight: '1.12', letterSpacing: '-0.035em', fontWeight: '650' }],
-        'display-mobile': ['28px', { lineHeight: '1.18', letterSpacing: '-0.025em', fontWeight: '650' }],
-        'heading-lg': ['24px', { lineHeight: '1.25', letterSpacing: '-0.025em', fontWeight: '650' }],
-        'heading-md': ['18px', { lineHeight: '1.35', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
-        'body': ['14px', { lineHeight: '1.55', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '1.5', fontWeight: '400' }],
-        'label': ['12px', { lineHeight: '1.4', fontWeight: '550' }],
-        'caption': ['12px', { lineHeight: '1.45', fontWeight: '400' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '220ms',
-        'surface-exit': '150ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
-</head>
-<body class="bg-canvas text-text font-body antialiased">
-  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
-    <header class="sticky top-0 z-20 bg-surface border-b border-border px-lg h-[56px] flex items-center justify-between">
-      <a href="../overview-mobile/OverviewMobile.html" class="inline-flex items-center gap-sm">
-        <span class="w-2xl h-2xl rounded-sm bg-primary text-primary-contrast inline-flex items-center justify-center">
-          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
-        </span>
-        <span class="font-heading text-heading-md text-ink">NEURON</span>
-      </a>
-    </header>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy &amp; Ownership (Mobile) — NEURON</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              ink: "#17202A",
+              text: "#202A35",
+              "text-muted": "#556070",
+              "text-subtle": "#667085",
+              canvas: "#F6F7F9",
+              surface: "#FFFFFF",
+              "surface-soft": "#F0F2F5",
+              border: "#E4E7EC",
+              "border-strong": "#D0D5DD",
+              primary: "#405BD8",
+              "primary-hover": "#334CC0",
+              "primary-soft": "#EEF1FF",
+              "primary-contrast": "#FFFFFF",
+              success: "#126E4B",
+              "success-soft": "#EAF7F0",
+              warning: "#8F530B",
+              "warning-soft": "#FFF5E5",
+              danger: "#C13B42",
+              "danger-soft": "#FFF0F0",
+              info: "#3566A8",
+              "info-soft": "#EFF6FF"
+            },
+            borderRadius: {
+              xs: "6px",
+              sm: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              pill: "999px"
+            },
+            spacing: {
+              xs: "4px",
+              sm: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              "4xl": "40px",
+              "5xl": "48px",
+              "6xl": "64px"
+            },
+            fontFamily: {
+              display: ['"Inter"', "sans-serif"],
+              heading: ['"Inter"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+              caption: ['"Inter"', "sans-serif"]
+            },
+            fontSize: {
+              display: [
+                "36px",
+                { lineHeight: "1.12", letterSpacing: "-0.035em", fontWeight: "650" }
+              ],
+              "display-mobile": [
+                "28px",
+                { lineHeight: "1.18", letterSpacing: "-0.025em", fontWeight: "650" }
+              ],
+              "heading-lg": [
+                "24px",
+                { lineHeight: "1.25", letterSpacing: "-0.025em", fontWeight: "650" }
+              ],
+              "heading-md": ["18px", { lineHeight: "1.35", fontWeight: "600" }],
+              "body-lg": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+              body: ["14px", { lineHeight: "1.55", fontWeight: "400" }],
+              "body-sm": ["13px", { lineHeight: "1.5", fontWeight: "400" }],
+              label: ["12px", { lineHeight: "1.4", fontWeight: "550" }],
+              caption: ["12px", { lineHeight: "1.45", fontWeight: "400" }]
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "220ms",
+              "surface-exit": "150ms"
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms"
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)"
+            }
+          }
+        }
+      };
+      if (typeof module !== "undefined") module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body class="bg-canvas text-text font-body antialiased">
+    <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <header
+        class="sticky top-0 z-20 bg-surface border-b border-border px-lg h-[56px] flex items-center justify-between"
+      >
+        <a href="../overview-mobile/OverviewMobile.html" class="inline-flex items-center gap-sm">
+          <span
+            class="w-2xl h-2xl rounded-sm bg-primary text-primary-contrast inline-flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
+          </span>
+          <span class="font-heading text-heading-md text-ink">NEURON</span>
+        </a>
+      </header>
 
-    <main class="flex-1 px-lg py-xl pb-[88px] flex flex-col gap-lg">
-      <div class="flex flex-col gap-xs">
-        <h1 class="font-heading text-heading-lg text-ink">Your data. Your control.</h1>
-        <p class="font-body-sm text-body-sm text-text-muted">Understand how your information is protected and decide how it can be used.</p>
+      <main class="flex-1 px-lg py-xl pb-[88px] flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-heading text-heading-lg text-ink">Your data. Your control.</h1>
+          <p class="font-body-sm text-body-sm text-text-muted">
+            Understand how your information is protected and decide how it can be used.
+          </p>
+        </div>
+
+        <!-- Trust boundary -->
+        <section class="bg-info-soft border border-info/20 rounded-lg p-lg flex flex-col gap-xs">
+          <span class="font-label text-label text-info">Trust boundary</span>
+          <p class="font-body-sm text-body-sm text-text">
+            Your encrypted vault protects stored information. When you send memory context to an AI
+            provider, that provider receives the context needed to answer your request.
+          </p>
+        </section>
+
+        <!-- Security status -->
+        <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+          <h2 class="font-heading text-heading-md text-ink">Vault security</h2>
+          <div class="flex items-center justify-between">
+            <span class="font-body-sm text-body-sm text-ink">Device encryption</span>
+            <span
+              class="px-sm py-xs rounded-pill bg-success-soft text-success font-label text-caption"
+              >Configured</span
+            >
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body-sm text-body-sm text-ink">Recovery key</span>
+            <span
+              class="px-sm py-xs rounded-pill bg-warning-soft text-warning font-label text-caption"
+              >Not configured</span
+            >
+          </div>
+        </section>
+
+        <!-- Data ownership -->
+        <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+          <h2 class="font-heading text-heading-md text-ink">Data ownership</h2>
+          <button
+            type="button"
+            onclick="alert(&#39;Export archive prepared&#39;)"
+            class="w-full h-[44px] rounded-md bg-surface text-text border border-border-strong font-label text-label"
+          >
+            Export personal memories (JSON)
+          </button>
+          <button
+            type="button"
+            onclick="document.getElementById(&#39;m-delete-modal&#39;).classList.remove(&#39;hidden&#39;)"
+            class="w-full h-[44px] rounded-md bg-danger-soft text-danger font-label text-label"
+          >
+            Delete entire vault
+          </button>
+        </section>
+      </main>
+
+      <!-- Delete Confirmation Modal -->
+      <div
+        id="m-delete-modal"
+        class="hidden fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-lg"
+        role="dialog"
+        aria-modal="true"
+      >
+        <div class="bg-surface border border-border rounded-xl w-full p-xl flex flex-col gap-md">
+          <h2 class="font-heading text-heading-md text-ink">Delete entire vault?</h2>
+          <p class="font-body-sm text-body-sm text-text-muted">
+            This permanently deletes all 24 memories and cannot be undone.
+          </p>
+          <div class="grid grid-cols-2 gap-sm pt-sm">
+            <button
+              type="button"
+              onclick="document.getElementById(&#39;m-delete-modal&#39;).classList.add(&#39;hidden&#39;)"
+              class="h-[40px] rounded-md bg-surface text-text border border-border-strong font-label text-label"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onclick="document.getElementById(&#39;m-delete-modal&#39;).classList.add(&#39;hidden&#39;)"
+              class="h-[40px] rounded-md bg-danger text-primary-contrast font-label text-label"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
       </div>
 
-      <!-- Trust boundary -->
-      <section class="bg-info-soft border border-info/20 rounded-lg p-lg flex flex-col gap-xs">
-        <span class="font-label text-label text-info">Trust boundary</span>
-        <p class="font-body-sm text-body-sm text-text">
-          Your encrypted vault protects stored information. When you send memory context to an AI provider, that provider receives the context needed to answer your request.
-        </p>
-      </section>
-
-      <!-- Security status -->
-      <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
-        <h2 class="font-heading text-heading-md text-ink">Vault security</h2>
-        <div class="flex items-center justify-between">
-          <span class="font-body-sm text-body-sm text-ink">Device encryption</span>
-          <span class="px-sm py-xs rounded-pill bg-success-soft text-success font-label text-caption">Configured</span>
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="font-body-sm text-body-sm text-ink">Recovery key</span>
-          <span class="px-sm py-xs rounded-pill bg-warning-soft text-warning font-label text-caption">Not configured</span>
-        </div>
-      </section>
-
-      <!-- Data ownership -->
-      <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
-        <h2 class="font-heading text-heading-md text-ink">Data ownership</h2>
-        <button type="button" onclick="alert(&#39;Export archive prepared&#39;)" class="w-full h-[44px] rounded-md bg-surface text-text border border-border-strong font-label text-label">Export personal memories (JSON)</button>
-        <button type="button" onclick="document.getElementById(&#39;m-delete-modal&#39;).classList.remove(&#39;hidden&#39;)" class="w-full h-[44px] rounded-md bg-danger-soft text-danger font-label text-label">Delete entire vault</button>
-      </section>
-    </main>
-
-    <!-- Delete Confirmation Modal -->
-    <div id="m-delete-modal" class="hidden fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-lg" role="dialog" aria-modal="true">
-      <div class="bg-surface border border-border rounded-xl w-full p-xl flex flex-col gap-md">
-        <h2 class="font-heading text-heading-md text-ink">Delete entire vault?</h2>
-        <p class="font-body-sm text-body-sm text-text-muted">This permanently deletes all 24 memories and cannot be undone.</p>
-        <div class="grid grid-cols-2 gap-sm pt-sm">
-          <button type="button" onclick="document.getElementById(&#39;m-delete-modal&#39;).classList.add(&#39;hidden&#39;)" class="h-[40px] rounded-md bg-surface text-text border border-border-strong font-label text-label">Cancel</button>
-          <button type="button" onclick="document.getElementById(&#39;m-delete-modal&#39;).classList.add(&#39;hidden&#39;)" class="h-[40px] rounded-md bg-danger text-primary-contrast font-label text-label">Delete</button>
-        </div>
-      </div>
+      <!-- Fixed Mobile Bottom Navigation -->
+      <nav
+        aria-label="Mobile navigation"
+        class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-border h-[64px] grid grid-cols-4"
+      >
+        <a
+          href="../overview-mobile/OverviewMobile.html"
+          class="flex flex-col items-center justify-center gap-xs text-text-muted"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span class="font-label text-caption">Overview</span>
+        </a>
+        <a
+          href="../memory-library-mobile/MemoryLibraryMobile.html"
+          class="flex flex-col items-center justify-center gap-xs text-text-muted"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span class="font-label text-caption">Memory</span>
+        </a>
+        <a
+          href="../connections-mobile/ConnectionsMobile.html"
+          class="flex flex-col items-center justify-center gap-xs text-text-muted"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">link</span>
+          <span class="font-label text-caption">Connections</span>
+        </a>
+        <a
+          href="../privacy-mobile/PrivacyMobile.html"
+          aria-current="page"
+          class="flex flex-col items-center justify-center gap-xs text-primary"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+          <span class="font-label text-caption">Privacy</span>
+        </a>
+      </nav>
     </div>
-
-    <!-- Fixed Mobile Bottom Navigation -->
-    <nav aria-label="Mobile navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-border h-[64px] grid grid-cols-4">
-      <a href="../overview-mobile/OverviewMobile.html" class="flex flex-col items-center justify-center gap-xs text-text-muted">
-        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
-        <span class="font-label text-caption">Overview</span>
-      </a>
-      <a href="../memory-library-mobile/MemoryLibraryMobile.html" class="flex flex-col items-center justify-center gap-xs text-text-muted">
-        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
-        <span class="font-label text-caption">Memory</span>
-      </a>
-      <a href="../connections-mobile/ConnectionsMobile.html" class="flex flex-col items-center justify-center gap-xs text-text-muted">
-        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">link</span>
-        <span class="font-label text-caption">Connections</span>
-      </a>
-      <a href="../privacy-mobile/PrivacyMobile.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs text-primary">
-        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
-        <span class="font-label text-caption">Privacy</span>
-      </a>
-    </nav>
-  </div>
-
-
-</body></html>
+  </body>
+</html>

@@ -15,6 +15,7 @@ NEURON should provide a provider-neutral core with independent adapters. It must
 Use MCP where an AI client supports custom tools or context resources. Typical capabilities include querying relevant memory, adding a memory, updating a memory, and managing project context.
 
 Important constraints:
+
 - MCP is a context/tool integration protocol, not a global conversation-monitoring API.
 - A model/client chooses when and how tools are invoked.
 - The MCP host may not expose full conversation history.
@@ -29,6 +30,7 @@ MCP can improve retrieval and explicit writes, but it is not sufficient alone fo
 For supported browser-based AI applications, a browser extension may observe conversation UI events and offer context injection.
 
 Requirements:
+
 - Per-site adapters; no universal DOM assumptions.
 - Narrow host permissions and explicit user consent.
 - Follow the provider's terms, policies, and applicable law.
@@ -43,6 +45,7 @@ Risks: UI changes, content security policies, extension compromise, and provider
 ### Desktop companion
 
 A desktop app can:
+
 - Maintain a trusted local runtime.
 - Manage device keys and local storage.
 - Provide local MCP endpoints where compatible.
@@ -59,6 +62,7 @@ Use a provider's official API when it exposes conversation content or events wit
 ### SDK and open protocol
 
 Publish SDKs so AI applications can integrate directly:
+
 - Request relevant user context.
 - Write a source event or candidate memory.
 - Read/write project dossier updates.
@@ -92,6 +96,7 @@ Capability values may be `supported`, `limited`, `unsupported`, or `unknown`. Ne
 ## 4. Normalized connector contract
 
 Adapters should translate source-specific events into a versioned neutral envelope containing:
+
 - Stable event ID and idempotency key.
 - Provider and adapter identity/version.
 - Conversation/thread identifier (opaque where possible).
@@ -107,6 +112,7 @@ The normalized event should be stored only after applying the user's capture and
 ## 5. Context retrieval contract
 
 An integration requests a context package with:
+
 - User/device/integration identity.
 - Current task or prompt context, if the provider exposes it.
 - Project/scope hints.
@@ -134,6 +140,7 @@ At this discovery stage, no provider should be listed as fully compatible until 
 ## 8. User-facing integration status
 
 Show distinct statuses:
+
 - **Connected:** authorization is valid.
 - **Capturing:** automatic source events are being received.
 - **Retrieving:** context requests can be served.

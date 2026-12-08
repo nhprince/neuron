@@ -102,7 +102,8 @@ class TestEncryptedVaultStore implements EncryptedVaultStore {
     if (commit.memories.some((memory) => this.records.has(memory.lookupToken))) return false;
 
     // Simulate one atomic transaction: check everything before writing anything.
-    for (const memory of commit.memories) this.records.set(memory.lookupToken, cloneEnvelope(memory));
+    for (const memory of commit.memories)
+      this.records.set(memory.lookupToken, cloneEnvelope(memory));
     for (const token of commit.eventTokens) this.events.add(token);
     return true;
   }
@@ -234,7 +235,8 @@ describe("EncryptedMemoryRepository", () => {
 
   it("rejects memory updates that skip a version", async () => {
     const { repository } = createRepository();
-    await expect(repository.compareAndSwap(memory({ version: 3 }), 1))
-      .rejects.toBeInstanceOf(VaultIntegrityError);
+    await expect(repository.compareAndSwap(memory({ version: 3 }), 1)).rejects.toBeInstanceOf(
+      VaultIntegrityError
+    );
   });
 });

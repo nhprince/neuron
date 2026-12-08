@@ -15,6 +15,7 @@ Purely local operation improves user control but makes multi-device sync, backup
 ## Decision
 
 Adopt a **hybrid architecture with a cloud-first user experience**:
+
 - Trusted user-controlled components handle plaintext memory processing and cryptographic key operations.
 - Cloud service provides account/device coordination and encrypted synchronization/backup.
 - Cloud stores ciphertext and only the minimum necessary operational metadata.
@@ -30,12 +31,14 @@ This balances the desired convenience with the privacy objective better than eit
 ## Consequences
 
 ### Positive
+
 - Managed cloud does not need plaintext memory access.
 - Multi-device synchronization is possible.
 - Local processing can support offline use.
 - Open-source clients and self-hosting can reinforce user control.
 
 ### Negative / trade-offs
+
 - Requires a companion runtime or trusted client path.
 - Browser/desktop integrations increase support and maintenance burden.
 - Remote AI clients may call MCP servers from provider infrastructure, complicating local decryption.

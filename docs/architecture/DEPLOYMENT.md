@@ -7,6 +7,7 @@ The API and dashboard scaffold can be built locally. The cloud deployment resour
 ## Local development
 
 Requirements:
+
 - Node.js 22.14+ (Node 24 recommended).
 - pnpm 10+ (Corepack is optional).
 - Docker (only for local PostgreSQL).

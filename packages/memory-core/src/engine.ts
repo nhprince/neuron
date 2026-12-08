@@ -92,8 +92,8 @@ function shouldAutoAccept(candidate: MemoryCandidate, threshold: number): boolea
     return false;
   }
 
-  const grounded = candidate.epistemicStatus === "explicit" ||
-    candidate.epistemicStatus === "confirmed";
+  const grounded =
+    candidate.epistemicStatus === "explicit" || candidate.epistemicStatus === "confirmed";
 
   return grounded && candidate.confidence >= threshold;
 }
@@ -106,7 +106,9 @@ function materializeCandidate(
   threshold: number
 ): MemoryItem {
   const candidate = memoryCandidateSchema.parse(candidateInput);
-  const unsupportedRefs = candidate.sourceRefs.filter((sourceRef) => !sourceEventIds.has(sourceRef));
+  const unsupportedRefs = candidate.sourceRefs.filter(
+    (sourceRef) => !sourceEventIds.has(sourceRef)
+  );
 
   if (unsupportedRefs.length > 0) {
     throw new MemoryEvidenceError(

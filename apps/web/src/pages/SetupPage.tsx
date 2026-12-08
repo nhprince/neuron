@@ -33,15 +33,33 @@ const privacyOptions: {
 ];
 
 const capabilityLegend = [
-  { label: "Captures conversations", body: "The assistant can pass messages to NEURON for you to keep." },
-  { label: "Can provide memory context", body: "The assistant can ask NEURON for relevant context when you want it." },
-  { label: "Supports background operation", body: "Capture can happen without you starting it each time." },
-  { label: "Requires an explicit action", body: "Something only works when you ask for it — it is never automatic." }
+  {
+    label: "Captures conversations",
+    body: "The assistant can pass messages to NEURON for you to keep."
+  },
+  {
+    label: "Can provide memory context",
+    body: "The assistant can ask NEURON for relevant context when you want it."
+  },
+  {
+    label: "Supports background operation",
+    body: "Capture can happen without you starting it each time."
+  },
+  {
+    label: "Requires an explicit action",
+    body: "Something only works when you ask for it — it is never automatic."
+  }
 ];
 
 const illustrativeProviders = [
-  { name: "An assistant you use for coding", capabilities: ["Can provide memory context", "Requires an explicit action"] },
-  { name: "An assistant you use for writing", capabilities: ["Captures conversations", "Can provide memory context"] },
+  {
+    name: "An assistant you use for coding",
+    capabilities: ["Can provide memory context", "Requires an explicit action"]
+  },
+  {
+    name: "An assistant you use for writing",
+    capabilities: ["Captures conversations", "Can provide memory context"]
+  },
   { name: "An assistant you use for research", capabilities: ["Requires an explicit action"] }
 ];
 
@@ -85,8 +103,12 @@ export default function SetupPage() {
     <main className="setup-page">
       <header className="setup-topbar">
         <a className="brand" href="/welcome" aria-label="NEURON welcome">
-          <span className="brand-mark"><Icon name="command" size={18} /></span>
-          <span className="brand-name">neuron<span>.</span></span>
+          <span className="brand-mark">
+            <Icon name="command" size={18} />
+          </span>
+          <span className="brand-name">
+            neuron<span>.</span>
+          </span>
         </a>
         <div className="setup-topbar-actions">
           {step > 1 && step < 4 ? (
@@ -95,7 +117,9 @@ export default function SetupPage() {
             </button>
           ) : null}
           {canSkip ? (
-            <a className="button button-quiet" href="/app">Skip setup</a>
+            <a className="button button-quiet" href="/app">
+              Skip setup
+            </a>
           ) : null}
         </div>
       </header>
@@ -105,7 +129,8 @@ export default function SetupPage() {
           <ol>
             {STEP_LABELS.map((label, index) => {
               const stepNumber = index + 1;
-              const state = stepNumber === step ? "current" : stepNumber < step ? "done" : "upcoming";
+              const state =
+                stepNumber === step ? "current" : stepNumber < step ? "done" : "upcoming";
               return (
                 <li key={label} className={`setup-progress-step is-${state}`}>
                   <span className="setup-progress-marker" aria-hidden="true">
@@ -126,10 +151,12 @@ export default function SetupPage() {
       <div className="setup-body">
         {step < 4 ? (
           <p className="setup-preview-note">
-            <span className="setup-preview-note-icon"><Icon name="info" size={16} /></span>
+            <span className="setup-preview-note-icon">
+              <Icon name="info" size={16} />
+            </span>
             <span>
-              <strong>Preview of the setup flow.</strong> These screens show how setup will work.
-              No account has been created, no encryption keys exist, and no assistant is connected.
+              <strong>Preview of the setup flow.</strong> These screens show how setup will work. No
+              account has been created, no encryption keys exist, and no assistant is connected.
             </span>
           </p>
         ) : null}
@@ -139,31 +166,47 @@ export default function SetupPage() {
             <p className="eyebrow">STEP 1</p>
             <h1 id="step-1-title">Create your memory space</h1>
             <p className="setup-lede">
-              Your memory space is the part of NEURON that holds what you want assistants to
-              know. It belongs to you, and it is designed so the copy stored in the cloud
-              cannot be read.
+              Your memory space is the part of NEURON that holds what you want assistants to know.
+              It belongs to you, and it is designed so the copy stored in the cloud cannot be read.
             </p>
 
             <div className="setup-explainer-grid">
               <article className="setup-explainer">
-                <span className="setup-explainer-icon"><Icon name="lock" size={18} /></span>
+                <span className="setup-explainer-icon">
+                  <Icon name="lock" size={18} />
+                </span>
                 <h2>Kept unreadable in the cloud</h2>
-                <p>Your memory is locked on this device before it is ever uploaded. NEURON does not hold the key.</p>
+                <p>
+                  Your memory is locked on this device before it is ever uploaded. NEURON does not
+                  hold the key.
+                </p>
               </article>
               <article className="setup-explainer">
-                <span className="setup-explainer-icon"><Icon name="key" size={18} /></span>
+                <span className="setup-explainer-icon">
+                  <Icon name="key" size={18} />
+                </span>
                 <h2>Unlocked by your recovery phrase</h2>
-                <p>A recovery phrase is generated on this device. It is the only way back in if you lose this device.</p>
+                <p>
+                  A recovery phrase is generated on this device. It is the only way back in if you
+                  lose this device.
+                </p>
               </article>
               <article className="setup-explainer">
-                <span className="setup-explainer-icon"><Icon name="shield" size={18} /></span>
+                <span className="setup-explainer-icon">
+                  <Icon name="shield" size={18} />
+                </span>
                 <h2>Separate from your password</h2>
-                <p>Resetting your account password does not recover your memory. The two are deliberately independent.</p>
+                <p>
+                  Resetting your account password does not recover your memory. The two are
+                  deliberately independent.
+                </p>
               </article>
             </div>
 
             <div className="setup-warning" role="note">
-              <span className="setup-warning-icon"><Icon name="alert" size={20} /></span>
+              <span className="setup-warning-icon">
+                <Icon name="alert" size={20} />
+              </span>
               <div>
                 <h2>Understand this before you continue</h2>
                 <p>
@@ -186,8 +229,8 @@ export default function SetupPage() {
                   }}
                 />
                 <span>
-                  I understand that losing my recovery phrase means losing my memory,
-                  and I will store it somewhere safe outside NEURON.
+                  I understand that losing my recovery phrase means losing my memory, and I will
+                  store it somewhere safe outside NEURON.
                 </span>
               </label>
             </div>
@@ -235,8 +278,8 @@ export default function SetupPage() {
             <p className="eyebrow">STEP 2</p>
             <h1 id="step-2-title">Connect your first assistant</h1>
             <p className="setup-lede">
-              NEURON only works with assistants that allow it. Each connection shows what it can
-              and cannot do before you agree to anything.
+              NEURON only works with assistants that allow it. Each connection shows what it can and
+              cannot do before you agree to anything.
             </p>
 
             <div className="setup-legend" aria-labelledby="capability-legend-title">
@@ -254,8 +297,8 @@ export default function SetupPage() {
             <h2 className="setup-subheading">Assistants</h2>
             <p className="setup-status-note">
               <Icon name="info" size={14} />
-              No supported assistant is available yet. Provider adapters and their permission
-              flows have not been built, so nothing is shown as connected.
+              No supported assistant is available yet. Provider adapters and their permission flows
+              have not been built, so nothing is shown as connected.
             </p>
             <ul className="setup-provider-list">
               {illustrativeProviders.map((provider) => (
@@ -266,7 +309,9 @@ export default function SetupPage() {
                     </span>
                     <div>
                       <strong>{provider.name}</strong>
-                      <span className="setup-provider-flag">Illustrative · capability not verified</span>
+                      <span className="setup-provider-flag">
+                        Illustrative · capability not verified
+                      </span>
                     </div>
                   </div>
                   <ul className="setup-provider-capabilities">
@@ -281,15 +326,17 @@ export default function SetupPage() {
               ))}
             </ul>
             <p className="setup-help-text">
-              These are examples of how a connection will look. They are not real providers and
-              no compatibility has been claimed or tested.
+              These are examples of how a connection will look. They are not real providers and no
+              compatibility has been claimed or tested.
             </p>
 
             <div className="setup-actions">
               <button className="button button-primary" type="button" onClick={goForward}>
                 Continue <Icon name="arrow-right" size={16} />
               </button>
-              <a className="button button-quiet" href="/app/connections">See the connections screen</a>
+              <a className="button button-quiet" href="/app/connections">
+                See the connections screen
+              </a>
             </div>
           </section>
         ) : null}
@@ -369,8 +416,8 @@ export default function SetupPage() {
             <p className="eyebrow">SETUP PREVIEWED</p>
             <h1 id="step-4-title">This is where setup would finish</h1>
             <p className="setup-lede">
-              You have walked through the whole flow. Here is what was and was not created by
-              doing so.
+              You have walked through the whole flow. Here is what was and was not created by doing
+              so.
             </p>
 
             <div className="setup-summary">
@@ -386,7 +433,11 @@ export default function SetupPage() {
                 </div>
                 <div>
                   <dt>Context without asking</dt>
-                  <dd>{requireExplicitRequest ? "Requires an explicit request" : "Sent as soon as you start a task"}</dd>
+                  <dd>
+                    {requireExplicitRequest
+                      ? "Requires an explicit request"
+                      : "Sent as soon as you start a task"}
+                  </dd>
                 </div>
                 <div>
                   <dt>Background capture</dt>
@@ -396,13 +447,15 @@ export default function SetupPage() {
             </div>
 
             <div className="setup-warning" role="note">
-              <span className="setup-warning-icon"><Icon name="alert" size={20} /></span>
+              <span className="setup-warning-icon">
+                <Icon name="alert" size={20} />
+              </span>
               <div>
                 <h2>Nothing was actually created</h2>
                 <p>
                   No account, no encryption keys, no recovery phrase and no provider connection
-                  exist. The preview records nothing. When the real setup is built, this screen
-                  will say plainly what was stored and where.
+                  exist. The preview records nothing. When the real setup is built, this screen will
+                  say plainly what was stored and where.
                 </p>
               </div>
             </div>

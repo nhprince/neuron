@@ -13,6 +13,7 @@ The opportunity must be based on a clear combination of user experience, securit
 ## 2. Relevant projects
 
 ### Mem0
+
 - Official project: https://github.com/mem0ai/mem0
 - Documentation: https://docs.mem0.ai/
 - Mem0 offers managed and open-source memory infrastructure for AI applications.
@@ -25,11 +26,13 @@ The opportunity must be based on a clear combination of user experience, securit
 **Potential NEURON distinction to validate:** User-controlled E2EE cloud vault, detailed cross-provider capture as a first-class consumer experience, and a consistent ownership/export model.
 
 Sources:
+
 - https://github.com/mem0ai/mem0
 - https://github.com/mem0ai/mem0/blob/main/docs/open-source/overview.mdx
 - https://github.com/mem0ai/mem0/blob/main/docs/core-concepts/how-it-works.mdx
 
 ### Letta
+
 - Website: https://www.letta.com/
 - Documentation: https://docs.letta.com/
 - Letta focuses on stateful agents with persistent identity, memory, tools, and conversation history.
@@ -41,10 +44,12 @@ Sources:
 **Potential NEURON distinction to validate:** Provider-neutral memory owned by a person and shared across independent third-party assistants, rather than persistent state centered on a Letta agent.
 
 Sources:
+
 - https://docs.letta.com/configuration/memory
 - https://docs.letta.com/concepts/stateful-agents
 
 ### Zep and Graphiti
+
 - Zep: https://www.getzep.com/
 - Graphiti: https://github.com/getzep/graphiti
 - Zep documents a temporal context graph for agent memory and enterprise context.
@@ -55,12 +60,15 @@ Sources:
 **Potential NEURON distinction to validate:** Personal ownership, portable client-side memory and encrypted sync, plus automatic consumer-facing integration.
 
 Sources:
+
 - https://help.getzep.com/overview
 - https://help.getzep.com/v2/understanding-the-graph
 - https://www.getzep.com/platform/graphiti/
 
 ### OpenMemory projects
+
 "OpenMemory" is used by multiple repositories and projects; it is not one unique implementation. Relevant variants include:
+
 - Mem0's OpenMemory project: https://mem0.ai/blog/introducing-openmemory-mcp
 - A Cloudflare-native open-source project: https://github.com/andrew-bierman/openmemory
 - Local MCP memory projects such as https://github.com/OpenTech-Lab/openmemory
@@ -72,23 +80,24 @@ These projects demonstrate that shared memory across MCP-compatible clients and 
 **Potential NEURON distinction to validate:** A carefully specified E2EE model with a consumer-grade setup experience, detailed source-grounded project dossiers, provider-specific automatic capture, and an open portable memory format.
 
 Sources:
+
 - https://mem0.ai/blog/introducing-openmemory-mcp
 - https://github.com/andrew-bierman/openmemory
 - https://github.com/OpenTech-Lab/openmemory
 
 ## 3. Competitive summary
 
-| Capability | Mem0 | Letta | Zep/Graphiti | OpenMemory variants | NEURON target |
-|---|---|---|---|---|---|
-| Persistent AI memory | Yes | Yes | Yes | Yes | Yes |
-| Structured/semantic retrieval | Yes | Yes | Yes | Varies | Yes |
-| Detailed project dossiers | Can be built | Agent memory | Context graph | Varies | First-class goal |
-| MCP integration | Available integrations | Ecosystem integrations | Integrations vary | Core focus in several variants | Core adapter |
-| Cross-assistant portability | Possible through integration | Primarily agent ecosystem | Possible via apps | Core focus | Core product goal |
-| Local/self-host option | Yes | Yes / local modes | Open-source Graphiti | Yes in multiple variants | Yes |
-| User-controlled E2EE cloud vault | Not assumed; verify per offering | Not assumed; verify per offering | Not assumed; verify per offering | Varies | Core security target |
-| Automatic browser capture | Repository documents browser-extension integration | Not primary focus | Not primary focus | Some variants | Planned, provider-specific |
-| Consumer one-time setup | Varies | Varies | Developer-oriented | Varies | Core UX goal |
+| Capability                       | Mem0                                               | Letta                            | Zep/Graphiti                     | OpenMemory variants            | NEURON target              |
+| -------------------------------- | -------------------------------------------------- | -------------------------------- | -------------------------------- | ------------------------------ | -------------------------- |
+| Persistent AI memory             | Yes                                                | Yes                              | Yes                              | Yes                            | Yes                        |
+| Structured/semantic retrieval    | Yes                                                | Yes                              | Yes                              | Varies                         | Yes                        |
+| Detailed project dossiers        | Can be built                                       | Agent memory                     | Context graph                    | Varies                         | First-class goal           |
+| MCP integration                  | Available integrations                             | Ecosystem integrations           | Integrations vary                | Core focus in several variants | Core adapter               |
+| Cross-assistant portability      | Possible through integration                       | Primarily agent ecosystem        | Possible via apps                | Core focus                     | Core product goal          |
+| Local/self-host option           | Yes                                                | Yes / local modes                | Open-source Graphiti             | Yes in multiple variants       | Yes                        |
+| User-controlled E2EE cloud vault | Not assumed; verify per offering                   | Not assumed; verify per offering | Not assumed; verify per offering | Varies                         | Core security target       |
+| Automatic browser capture        | Repository documents browser-extension integration | Not primary focus                | Not primary focus                | Some variants                  | Planned, provider-specific |
+| Consumer one-time setup          | Varies                                             | Varies                           | Developer-oriented               | Varies                         | Core UX goal               |
 
 Do not treat the table as a final product-by-product security certification. Each project's current implementation, plan, license, and security model must be reviewed before making comparative marketing claims.
 
@@ -99,6 +108,7 @@ The strongest thesis is not "a database that remembers." It is:
 **A personal memory ownership layer that feels automatic to consumers, is interoperable for developers, and is architected so the managed vault cannot read stored memories.**
 
 This thesis only holds if we can deliver all of the following:
+
 1. Reliable provider-specific capture, not just a manual save tool.
 2. High-quality detailed memory extraction with source grounding.
 3. Safe and relevant retrieval into a different AI assistant.

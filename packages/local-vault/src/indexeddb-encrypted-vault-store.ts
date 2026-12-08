@@ -170,7 +170,9 @@ export class IndexedDbEncryptedVaultStore implements EncryptedVaultStore {
         reject(failure ?? transaction.error ?? new Error("Unable to read local memory envelopes."));
       };
       transaction.onabort = () => {
-        reject(failure ?? transaction.error ?? new Error("Reading local memory envelopes was aborted."));
+        reject(
+          failure ?? transaction.error ?? new Error("Reading local memory envelopes was aborted.")
+        );
       };
 
       request.onsuccess = () => {
@@ -206,17 +208,19 @@ export class IndexedDbEncryptedVaultStore implements EncryptedVaultStore {
         else resolve(result ? cloneEnvelope(result) : null);
       };
       transaction.onerror = () => {
-        reject(failure ?? transaction.error ?? new Error("Unable to read a local memory envelope."));
+        reject(
+          failure ?? transaction.error ?? new Error("Unable to read a local memory envelope.")
+        );
       };
       transaction.onabort = () => {
-        reject(failure ?? transaction.error ?? new Error("Reading a local memory envelope was aborted."));
+        reject(
+          failure ?? transaction.error ?? new Error("Reading a local memory envelope was aborted.")
+        );
       };
 
       request.onsuccess = () => {
         try {
-          result = request.result === undefined
-            ? null
-            : parseStoredEnvelope(request.result);
+          result = request.result === undefined ? null : parseStoredEnvelope(request.result);
           if (result && result.lookupToken !== lookupToken) {
             throw new Error("The local vault returned a memory envelope for the wrong token.");
           }
@@ -294,7 +298,9 @@ export class IndexedDbEncryptedVaultStore implements EncryptedVaultStore {
         else resolve(!duplicate);
       };
       transaction.onerror = () => {
-        reject(failure ?? transaction.error ?? new Error("Unable to commit local vault ingestion."));
+        reject(
+          failure ?? transaction.error ?? new Error("Unable to commit local vault ingestion.")
+        );
       };
       transaction.onabort = () => {
         reject(failure ?? transaction.error ?? new Error("Local vault ingestion was aborted."));
@@ -331,7 +337,9 @@ export class IndexedDbEncryptedVaultStore implements EncryptedVaultStore {
 
     const updated = validateNewEnvelope(updatedInput);
     if (updated.lookupToken !== lookupToken || updated.recordVersion !== expectedVersion + 1) {
-      throw new Error("The updated envelope must match the lookup token and increment its version exactly once.");
+      throw new Error(
+        "The updated envelope must match the lookup token and increment its version exactly once."
+      );
     }
 
     const database = await this.databasePromise;
@@ -348,7 +356,9 @@ export class IndexedDbEncryptedVaultStore implements EncryptedVaultStore {
         else resolve(committed);
       };
       transaction.onerror = () => {
-        reject(failure ?? transaction.error ?? new Error("Unable to update a local memory envelope."));
+        reject(
+          failure ?? transaction.error ?? new Error("Unable to update a local memory envelope.")
+        );
       };
       transaction.onabort = () => {
         reject(failure ?? transaction.error ?? new Error("The local memory update was aborted."));

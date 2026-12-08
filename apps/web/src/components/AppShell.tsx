@@ -16,12 +16,14 @@ function pageFromPath(path: string): Page {
 export default function AppShell() {
   const activePage = pageFromPath(window.location.pathname);
   const [apiState, setApiState] = useState<ApiState>("checking");
-  const currentLabel = activePage === "project"
-    ? "Project dossier"
-    : navItems.find((item) => item.page === activePage)?.label ?? "Overview";
-  const projectId = activePage === "project"
-    ? decodeURIComponent(window.location.pathname.split("/")[3] ?? "")
-    : "";
+  const currentLabel =
+    activePage === "project"
+      ? "Project dossier"
+      : (navItems.find((item) => item.page === activePage)?.label ?? "Overview");
+  const projectId =
+    activePage === "project"
+      ? decodeURIComponent(window.location.pathname.split("/")[3] ?? "")
+      : "";
 
   useEffect(() => {
     let active = true;
@@ -30,9 +32,15 @@ export default function AppShell() {
         if (!response.ok) throw new Error("API health check failed");
         return response.json();
       })
-      .then(() => { if (active) setApiState("online"); })
-      .catch(() => { if (active) setApiState("offline"); });
-    return () => { active = false; };
+      .then(() => {
+        if (active) setApiState("online");
+      })
+      .catch(() => {
+        if (active) setApiState("offline");
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (
@@ -40,10 +48,34 @@ export default function AppShell() {
       <AppSidebar activePage={activePage} />
       <div className="app-main">
         <header className="topbar">
-          <div className="breadcrumb"><span>Workspace</span><Icon name="chevron-right" size={13} /><strong>{currentLabel}</strong></div>
+          <div className="breadcrumb">
+            <span>Workspace</span>
+            <Icon name="chevron-right" size={13} />
+            <strong>{currentLabel}</strong>
+          </div>
           <div className="topbar-actions">
-            <div className={`api-status api-status--${apiState}`}><StatusDot tone={apiState === "online" ? "success" : apiState === "offline" ? "warning" : "muted"} /><span>{apiState === "online" ? "API reachable" : apiState === "offline" ? "API unavailable" : "Checking API"}</span></div>
-            <button className="account-button" type="button" aria-label="Local preview account" title="Local preview account">P</button>
+            <div className={`api-status api-status--${apiState}`}>
+              <StatusDot
+                tone={
+                  apiState === "online" ? "success" : apiState === "offline" ? "warning" : "muted"
+                }
+              />
+              <span>
+                {apiState === "online"
+                  ? "API reachable"
+                  : apiState === "offline"
+                    ? "API unavailable"
+                    : "Checking API"}
+              </span>
+            </div>
+            <button
+              className="account-button"
+              type="button"
+              aria-label="Local preview account"
+              title="Local preview account"
+            >
+              P
+            </button>
           </div>
         </header>
         <main className="page-content">
@@ -54,7 +86,9 @@ export default function AppShell() {
           {activePage === "project" ? <ProjectDossierPage projectId={projectId} /> : null}
           <footer className="app-footer">
             <span>NEURON · Early development preview</span>
-            <a href="https://github.com/nhprince/neuron" target="_blank" rel="noreferrer">View repository <Icon name="external" size={13} /></a>
+            <a href="https://github.com/nhprince/neuron" target="_blank" rel="noreferrer">
+              View repository <Icon name="external" size={13} />
+            </a>
           </footer>
         </main>
       </div>

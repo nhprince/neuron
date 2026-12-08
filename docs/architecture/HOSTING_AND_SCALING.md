@@ -43,6 +43,7 @@ The trusted client must never send plaintext memory to the vault API. The cloud 
 ## 2. Initial tier (free)
 
 ### Cloudflare
+
 - Workers for short API calls.
 - Workers Static Assets for the React/Vite dashboard.
 - Hyperdrive for pooled access to external Postgres.
@@ -51,6 +52,7 @@ The trusted client must never send plaintext memory to the vault API. The cloud 
 - Hyperdrive Free documents a 100,000-query/day allowance.
 
 ### Neon
+
 - Standard PostgreSQL with free compute, storage, and network transfer quotas.
 - S3-compatible object storage with a free per-project allowance.
 - Choose the Singapore (`aws-ap-southeast-1`) region when provisioning if it is offered for both the selected Postgres project and Object Storage; it is geographically suitable for a Bangladesh-first beta.
@@ -58,6 +60,7 @@ The trusted client must never send plaintext memory to the vault API. The cloud 
 - Free quotas can suspend compute when exhausted; retain export/backup procedures and alerts.
 
 ### What runs where
+
 - Dashboard JS/CSS/images: Cloudflare static asset network.
 - Short auth and sync API routes: Cloudflare Worker.
 - PostgreSQL: Neon.
@@ -68,6 +71,7 @@ The trusted client must never send plaintext memory to the vault API. The cloud 
 ## 3. First paid tier
 
 Move to paid service before hard limits are reached:
+
 - Cloudflare Workers Standard: published $5/month minimum account charge, with 10 million requests and 30 million CPU milliseconds included; above-included usage is usage-based.
 - Neon Launch: no monthly minimum; metered compute/storage/network and Object Storage.
 - Configure spending notifications/limits and operational alerts.
@@ -76,12 +80,15 @@ Move to paid service before hard limits are reached:
 ## 4. Paid hosting path
 
 ### First paid step
+
 Keep the Workers architecture and upgrade only the services that are approaching limits:
+
 - Cloudflare Workers Standard starts at a $5/month account minimum and includes 10 million requests/month and 30 million CPU milliseconds/month. Additional usage is metered.
 - Neon Launch is usage-based with no monthly minimum; use its published rates and set spending controls.
 - Enable longer restore history and independent encrypted backups before real production data is stored.
 
 ### When a Node container becomes useful
+
 Move the Hono API to a container only when we need always-running processes, longer execution, custom runtimes, or predictable CPU/memory allocation.
 
 - Railway Hobby: $5/month minimum usage; resource-based billing and up to 5 replicas; 99.9% published availability target.
@@ -95,6 +102,7 @@ These are different operational models: managed container convenience versus VPS
 The same Hono application should run through `@hono/node-server` and a Docker image.
 
 Use this for:
+
 - CI integration tests.
 - Preview environments.
 - A Railway/Render deployment if needed.
@@ -106,10 +114,13 @@ Free Render and Railway services are not production-equivalent to Workers: they 
 ## 6. Storage abstractions
 
 ### PostgreSQL
+
 Use generic SQL and Drizzle migrations. Keep the Postgres schema portable. Avoid provider-specific auth, functions, extensions, and custom SQL in core flows unless introduced through a documented optional adapter.
 
 ### Object storage
+
 Expose a `BlobStore` interface with operations such as:
+
 - `putObject(key, body, contentType, metadata)`
 - `getObject(key)`
 - `deleteObject(key)`
@@ -119,11 +130,13 @@ Expose a `BlobStore` interface with operations such as:
 Use a tested S3-compatible subset. Migration targets include Neon Object Storage, Cloudflare R2, AWS S3, and Backblaze B2. Do not assume every provider implements every optional S3 feature.
 
 ### Background jobs
+
 Do not add a cloud queue until a cloud-side asynchronous workload exists. The first capture and extraction pipeline runs on the trusted client. If later needed, define a `JobQueue` port and add Cloudflare Queues or another provider adapter. Keep queue messages opaque/non-sensitive.
 
 ## 7. Regional design
 
 For a Bangladesh-first initial beta:
+
 - Prefer Singapore (`ap-southeast-1`) for the database and object store if supported by the chosen plan.
 - Cloudflare Workers execute at the edge; use Hyperdrive and database placement guidance for database-heavy requests.
 - Keep API routes short and avoid serial DB round trips.
@@ -133,6 +146,7 @@ For a Bangladesh-first initial beta:
 ## 8. Quota and cost monitoring
 
 Track without inspecting memory contents:
+
 - Worker requests, CPU time, error rate, and 429 responses.
 - Hyperdrive query consumption.
 - Neon compute-hour usage, storage, egress, connection saturation.
@@ -152,7 +166,6 @@ Alert before thresholds. A free-tier quota is a hard cap, not a guaranteed burst
 ## 10. Important operational truth
 
 When a free quota is exhausted, a vendor generally rejects or suspends the affected workload; it does not automatically migrate NEURON to another provider. Portability makes a planned migration possible, but reliable continuity requires alerts, budget, tested backups, and an explicit deployment change before the cap is hit.
-
 
 ## Source references
 

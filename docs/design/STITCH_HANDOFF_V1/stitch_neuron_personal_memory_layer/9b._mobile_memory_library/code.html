@@ -1,223 +1,352 @@
-<!DOCTYPE html><html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Memory Library (Mobile) — NEURON</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'ink': '#17202A',
-        'text': '#202A35',
-        'text-muted': '#556070',
-        'text-subtle': '#667085',
-        'canvas': '#F6F7F9',
-        'surface': '#FFFFFF',
-        'surface-soft': '#F0F2F5',
-        'border': '#E4E7EC',
-        'border-strong': '#D0D5DD',
-        'primary': '#405BD8',
-        'primary-hover': '#334CC0',
-        'primary-soft': '#EEF1FF',
-        'primary-contrast': '#FFFFFF',
-        'success': '#126E4B',
-        'success-soft': '#EAF7F0',
-        'warning': '#8F530B',
-        'warning-soft': '#FFF5E5',
-        'danger': '#C13B42',
-        'danger-soft': '#FFF0F0',
-        'info': '#3566A8',
-        'info-soft': '#EFF6FF',
-      },
-      borderRadius: {
-        'xs': '6px',
-        'sm': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '20px',
-        'pill': '999px',
-      },
-      spacing: {
-        'xs': '4px',
-        'sm': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '20px',
-        '2xl': '24px',
-        '3xl': '32px',
-        '4xl': '40px',
-        '5xl': '48px',
-        '6xl': '64px',
-      },
-      fontFamily: {
-        'display': ['"Inter"', 'sans-serif'],
-        'heading': ['"Inter"', 'sans-serif'],
-        'body': ['"Inter"', 'sans-serif'],
-        'label': ['"Inter"', 'sans-serif'],
-        'caption': ['"Inter"', 'sans-serif'],
-      },
-      fontSize: {
-        'display': ['36px', { lineHeight: '1.12', letterSpacing: '-0.035em', fontWeight: '650' }],
-        'display-mobile': ['28px', { lineHeight: '1.18', letterSpacing: '-0.025em', fontWeight: '650' }],
-        'heading-lg': ['24px', { lineHeight: '1.25', letterSpacing: '-0.025em', fontWeight: '650' }],
-        'heading-md': ['18px', { lineHeight: '1.35', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
-        'body': ['14px', { lineHeight: '1.55', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '1.5', fontWeight: '400' }],
-        'label': ['12px', { lineHeight: '1.4', fontWeight: '550' }],
-        'caption': ['12px', { lineHeight: '1.45', fontWeight: '400' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '220ms',
-        'surface-exit': '150ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
-</head>
-<body class="bg-canvas text-text font-body antialiased">
-  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
-    <!-- Mobile Top Bar -->
-    <header class="sticky top-0 z-20 bg-surface border-b border-border px-lg h-[56px] flex items-center justify-between">
-      <a href="../overview-mobile/OverviewMobile.html" class="inline-flex items-center gap-sm">
-        <span class="w-2xl h-2xl rounded-sm bg-primary text-primary-contrast inline-flex items-center justify-center">
-          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
-        </span>
-        <span class="font-heading text-heading-md text-ink">NEURON</span>
-      </a>
-      <a href="../project-dossier-mobile/ProjectDossierMobile.html" class="font-label text-caption text-primary px-sm py-xs rounded-md bg-primary-soft">Baksho Dossier</a>
-    </header>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory Library (Mobile) — NEURON</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              ink: "#17202A",
+              text: "#202A35",
+              "text-muted": "#556070",
+              "text-subtle": "#667085",
+              canvas: "#F6F7F9",
+              surface: "#FFFFFF",
+              "surface-soft": "#F0F2F5",
+              border: "#E4E7EC",
+              "border-strong": "#D0D5DD",
+              primary: "#405BD8",
+              "primary-hover": "#334CC0",
+              "primary-soft": "#EEF1FF",
+              "primary-contrast": "#FFFFFF",
+              success: "#126E4B",
+              "success-soft": "#EAF7F0",
+              warning: "#8F530B",
+              "warning-soft": "#FFF5E5",
+              danger: "#C13B42",
+              "danger-soft": "#FFF0F0",
+              info: "#3566A8",
+              "info-soft": "#EFF6FF"
+            },
+            borderRadius: {
+              xs: "6px",
+              sm: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              pill: "999px"
+            },
+            spacing: {
+              xs: "4px",
+              sm: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              "4xl": "40px",
+              "5xl": "48px",
+              "6xl": "64px"
+            },
+            fontFamily: {
+              display: ['"Inter"', "sans-serif"],
+              heading: ['"Inter"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+              caption: ['"Inter"', "sans-serif"]
+            },
+            fontSize: {
+              display: [
+                "36px",
+                { lineHeight: "1.12", letterSpacing: "-0.035em", fontWeight: "650" }
+              ],
+              "display-mobile": [
+                "28px",
+                { lineHeight: "1.18", letterSpacing: "-0.025em", fontWeight: "650" }
+              ],
+              "heading-lg": [
+                "24px",
+                { lineHeight: "1.25", letterSpacing: "-0.025em", fontWeight: "650" }
+              ],
+              "heading-md": ["18px", { lineHeight: "1.35", fontWeight: "600" }],
+              "body-lg": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+              body: ["14px", { lineHeight: "1.55", fontWeight: "400" }],
+              "body-sm": ["13px", { lineHeight: "1.5", fontWeight: "400" }],
+              label: ["12px", { lineHeight: "1.4", fontWeight: "550" }],
+              caption: ["12px", { lineHeight: "1.45", fontWeight: "400" }]
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "220ms",
+              "surface-exit": "150ms"
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms"
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)"
+            }
+          }
+        }
+      };
+      if (typeof module !== "undefined") module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body class="bg-canvas text-text font-body antialiased">
+    <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <!-- Mobile Top Bar -->
+      <header
+        class="sticky top-0 z-20 bg-surface border-b border-border px-lg h-[56px] flex items-center justify-between"
+      >
+        <a href="../overview-mobile/OverviewMobile.html" class="inline-flex items-center gap-sm">
+          <span
+            class="w-2xl h-2xl rounded-sm bg-primary text-primary-contrast inline-flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
+          </span>
+          <span class="font-heading text-heading-md text-ink">NEURON</span>
+        </a>
+        <a
+          href="../project-dossier-mobile/ProjectDossierMobile.html"
+          class="font-label text-caption text-primary px-sm py-xs rounded-md bg-primary-soft"
+          >Baksho Dossier</a
+        >
+      </header>
 
-    <!-- Main Content -->
-    <main class="flex-1 px-lg py-xl pb-[88px] flex flex-col gap-lg">
-      <div class="flex flex-col gap-xs">
-        <h1 class="font-heading text-heading-lg text-ink">Your Memory</h1>
-        <p class="font-body-sm text-body-sm text-text-muted">Everything NEURON remembers, organized in one place.</p>
+      <!-- Main Content -->
+      <main class="flex-1 px-lg py-xl pb-[88px] flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-heading text-heading-lg text-ink">Your Memory</h1>
+          <p class="font-body-sm text-body-sm text-text-muted">
+            Everything NEURON remembers, organized in one place.
+          </p>
+        </div>
+
+        <!-- Search & Category Select -->
+        <div class="flex flex-col gap-sm">
+          <div class="relative flex items-center">
+            <span
+              aria-hidden="true"
+              class="material-symbols-outlined text-[18px] text-text-muted absolute left-md pointer-events-none"
+              >search</span
+            >
+            <input
+              id="m-search"
+              type="search"
+              oninput="filterMobile()"
+              placeholder="Search your memories..."
+              aria-label="Search your memories"
+              class="w-full h-[44px] pl-4xl pr-md rounded-md bg-surface text-text border border-border-strong font-body text-body"
+            />
+          </div>
+          <select
+            id="m-cat"
+            onchange="filterMobile()"
+            aria-label="Filter category"
+            class="w-full h-[40px] px-md rounded-md bg-surface text-text border border-border-strong font-label text-label"
+          >
+            <option value="all">All categories</option>
+            <option value="Preferences">Preferences</option>
+            <option value="Decisions">Decisions</option>
+            <option value="Projects">Projects</option>
+            <option value="Personal information">Personal information</option>
+          </select>
+        </div>
+
+        <!-- Stacked Memory Cards -->
+        <section class="flex flex-col gap-md">
+          <article
+            class="m-card bg-surface border border-border rounded-lg p-lg flex flex-col gap-xs"
+            data-cat="Decisions"
+            onclick="openSheet(&#39;Prefers Drizzle ORM with explicit SQL migrations&#39;, &#39;Uses Drizzle ORM with explicit SQL migration files rather than automatic schema push in production.&#39;, &#39;Proposed&#39;, &#39;From Cursor · 14m ago&#39;)"
+          >
+            <div class="flex items-center justify-between gap-sm">
+              <span
+                class="px-sm py-xs rounded-pill bg-warning-soft text-warning font-label text-caption"
+                >Proposed</span
+              >
+              <span class="font-caption text-caption text-text-muted">Decisions</span>
+            </div>
+            <h2 class="font-heading text-body font-semibold text-ink">
+              Prefers Drizzle ORM with explicit SQL migrations
+            </h2>
+            <p class="font-body-sm text-body-sm text-text-muted">From Cursor · 14m ago</p>
+          </article>
+
+          <article
+            class="m-card bg-surface border border-border rounded-lg p-lg flex flex-col gap-xs"
+            data-cat="Preferences"
+            onclick="openSheet(&#39;Prefers TypeScript for web application development&#39;, &#39;Uses strict TypeScript across React frontends and Hono APIs.&#39;, &#39;Active&#39;, &#39;From Claude Desktop · 2h ago&#39;)"
+          >
+            <div class="flex items-center justify-between gap-sm">
+              <span
+                class="px-sm py-xs rounded-pill bg-success-soft text-success font-label text-caption"
+                >Active</span
+              >
+              <span class="font-caption text-caption text-text-muted">Preferences</span>
+            </div>
+            <h2 class="font-heading text-body font-semibold text-ink">
+              Prefers TypeScript for web application development
+            </h2>
+            <p class="font-body-sm text-body-sm text-text-muted">From Claude Desktop · 2h ago</p>
+          </article>
+
+          <article
+            class="m-card bg-surface border border-border rounded-lg p-lg flex flex-col gap-xs"
+            data-cat="Projects"
+            onclick="openSheet(&#39;Baksho uses chunked browser encryption before upload&#39;, &#39;Files are encrypted in 4 MB chunks using Web Crypto API prior to S3 presigned upload.&#39;, &#39;Active&#39;, &#39;From Cursor · 4h ago&#39;)"
+          >
+            <div class="flex items-center justify-between gap-sm">
+              <span
+                class="px-sm py-xs rounded-pill bg-success-soft text-success font-label text-caption"
+                >Active</span
+              >
+              <span class="font-caption text-caption text-text-muted">Projects</span>
+            </div>
+            <h2 class="font-heading text-body font-semibold text-ink">
+              Baksho uses chunked browser encryption before upload
+            </h2>
+            <p class="font-body-sm text-body-sm text-text-muted">From Cursor · 4h ago</p>
+          </article>
+        </section>
+      </main>
+
+      <!-- Mobile Memory Detail Bottom Sheet -->
+      <div
+        id="m-sheet"
+        class="hidden fixed inset-0 z-40 bg-ink/40 flex items-end"
+        role="dialog"
+        aria-modal="true"
+      >
+        <div
+          class="bg-surface w-full rounded-t-xl p-xl flex flex-col gap-md border-t border-border"
+        >
+          <div class="flex items-center justify-between">
+            <span
+              id="sheet-status"
+              class="px-sm py-xs rounded-pill bg-warning-soft text-warning font-label text-caption"
+              >Proposed</span
+            >
+            <button
+              type="button"
+              onclick="document.getElementById(&#39;m-sheet&#39;).classList.add(&#39;hidden&#39;)"
+              aria-label="Close detail"
+              class="w-3xl h-3xl rounded-md inline-flex items-center justify-center text-text-muted"
+            >
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <h2 id="sheet-title" class="font-heading text-heading-md text-ink">Title</h2>
+          <p id="sheet-body" class="font-body text-body text-text">Content</p>
+          <p id="sheet-source" class="font-caption text-caption text-text-muted">Source</p>
+          <div class="grid grid-cols-2 gap-sm pt-sm border-t border-border">
+            <button
+              type="button"
+              onclick="document.getElementById(&#39;m-sheet&#39;).classList.add(&#39;hidden&#39;)"
+              class="h-[40px] rounded-md bg-primary text-primary-contrast font-label text-label"
+            >
+              Confirm
+            </button>
+            <button
+              type="button"
+              onclick="document.getElementById(&#39;m-sheet&#39;).classList.add(&#39;hidden&#39;)"
+              class="h-[40px] rounded-md bg-danger-soft text-danger font-label text-label"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
       </div>
 
-      <!-- Search & Category Select -->
-      <div class="flex flex-col gap-sm">
-        <div class="relative flex items-center">
-          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-text-muted absolute left-md pointer-events-none">search</span>
-          <input id="m-search" type="search" oninput="filterMobile()" placeholder="Search your memories..." aria-label="Search your memories" class="w-full h-[44px] pl-4xl pr-md rounded-md bg-surface text-text border border-border-strong font-body text-body">
-        </div>
-        <select id="m-cat" onchange="filterMobile()" aria-label="Filter category" class="w-full h-[40px] px-md rounded-md bg-surface text-text border border-border-strong font-label text-label">
-          <option value="all">All categories</option>
-          <option value="Preferences">Preferences</option>
-          <option value="Decisions">Decisions</option>
-          <option value="Projects">Projects</option>
-          <option value="Personal information">Personal information</option>
-        </select>
-      </div>
-
-      <!-- Stacked Memory Cards -->
-      <section class="flex flex-col gap-md">
-        <article class="m-card bg-surface border border-border rounded-lg p-lg flex flex-col gap-xs" data-cat="Decisions" onclick="openSheet(&#39;Prefers Drizzle ORM with explicit SQL migrations&#39;, &#39;Uses Drizzle ORM with explicit SQL migration files rather than automatic schema push in production.&#39;, &#39;Proposed&#39;, &#39;From Cursor · 14m ago&#39;)">
-          <div class="flex items-center justify-between gap-sm">
-            <span class="px-sm py-xs rounded-pill bg-warning-soft text-warning font-label text-caption">Proposed</span>
-            <span class="font-caption text-caption text-text-muted">Decisions</span>
-          </div>
-          <h2 class="font-heading text-body font-semibold text-ink">Prefers Drizzle ORM with explicit SQL migrations</h2>
-          <p class="font-body-sm text-body-sm text-text-muted">From Cursor · 14m ago</p>
-        </article>
-
-        <article class="m-card bg-surface border border-border rounded-lg p-lg flex flex-col gap-xs" data-cat="Preferences" onclick="openSheet(&#39;Prefers TypeScript for web application development&#39;, &#39;Uses strict TypeScript across React frontends and Hono APIs.&#39;, &#39;Active&#39;, &#39;From Claude Desktop · 2h ago&#39;)">
-          <div class="flex items-center justify-between gap-sm">
-            <span class="px-sm py-xs rounded-pill bg-success-soft text-success font-label text-caption">Active</span>
-            <span class="font-caption text-caption text-text-muted">Preferences</span>
-          </div>
-          <h2 class="font-heading text-body font-semibold text-ink">Prefers TypeScript for web application development</h2>
-          <p class="font-body-sm text-body-sm text-text-muted">From Claude Desktop · 2h ago</p>
-        </article>
-
-        <article class="m-card bg-surface border border-border rounded-lg p-lg flex flex-col gap-xs" data-cat="Projects" onclick="openSheet(&#39;Baksho uses chunked browser encryption before upload&#39;, &#39;Files are encrypted in 4 MB chunks using Web Crypto API prior to S3 presigned upload.&#39;, &#39;Active&#39;, &#39;From Cursor · 4h ago&#39;)">
-          <div class="flex items-center justify-between gap-sm">
-            <span class="px-sm py-xs rounded-pill bg-success-soft text-success font-label text-caption">Active</span>
-            <span class="font-caption text-caption text-text-muted">Projects</span>
-          </div>
-          <h2 class="font-heading text-body font-semibold text-ink">Baksho uses chunked browser encryption before upload</h2>
-          <p class="font-body-sm text-body-sm text-text-muted">From Cursor · 4h ago</p>
-        </article>
-      </section>
-    </main>
-
-    <!-- Mobile Memory Detail Bottom Sheet -->
-    <div id="m-sheet" class="hidden fixed inset-0 z-40 bg-ink/40 flex items-end" role="dialog" aria-modal="true">
-      <div class="bg-surface w-full rounded-t-xl p-xl flex flex-col gap-md border-t border-border">
-        <div class="flex items-center justify-between">
-          <span id="sheet-status" class="px-sm py-xs rounded-pill bg-warning-soft text-warning font-label text-caption">Proposed</span>
-          <button type="button" onclick="document.getElementById(&#39;m-sheet&#39;).classList.add(&#39;hidden&#39;)" aria-label="Close detail" class="w-3xl h-3xl rounded-md inline-flex items-center justify-center text-text-muted">
-            <span class="material-symbols-outlined text-[20px]">close</span>
-          </button>
-        </div>
-        <h2 id="sheet-title" class="font-heading text-heading-md text-ink">Title</h2>
-        <p id="sheet-body" class="font-body text-body text-text">Content</p>
-        <p id="sheet-source" class="font-caption text-caption text-text-muted">Source</p>
-        <div class="grid grid-cols-2 gap-sm pt-sm border-t border-border">
-          <button type="button" onclick="document.getElementById(&#39;m-sheet&#39;).classList.add(&#39;hidden&#39;)" class="h-[40px] rounded-md bg-primary text-primary-contrast font-label text-label">Confirm</button>
-          <button type="button" onclick="document.getElementById(&#39;m-sheet&#39;).classList.add(&#39;hidden&#39;)" class="h-[40px] rounded-md bg-danger-soft text-danger font-label text-label">Delete</button>
-        </div>
-      </div>
+      <!-- Fixed Mobile Bottom Navigation -->
+      <nav
+        aria-label="Mobile navigation"
+        class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-border h-[64px] grid grid-cols-4"
+      >
+        <a
+          href="../overview-mobile/OverviewMobile.html"
+          class="flex flex-col items-center justify-center gap-xs text-text-muted"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span class="font-label text-caption">Overview</span>
+        </a>
+        <a
+          href="../memory-library-mobile/MemoryLibraryMobile.html"
+          aria-current="page"
+          class="flex flex-col items-center justify-center gap-xs text-primary"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span class="font-label text-caption">Memory</span>
+        </a>
+        <a
+          href="../connections-mobile/ConnectionsMobile.html"
+          class="flex flex-col items-center justify-center gap-xs text-text-muted"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">link</span>
+          <span class="font-label text-caption">Connections</span>
+        </a>
+        <a
+          href="../privacy-mobile/PrivacyMobile.html"
+          class="flex flex-col items-center justify-center gap-xs text-text-muted"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+          <span class="font-label text-caption">Privacy</span>
+        </a>
+      </nav>
     </div>
 
-    <!-- Fixed Mobile Bottom Navigation -->
-    <nav aria-label="Mobile navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-border h-[64px] grid grid-cols-4">
-      <a href="../overview-mobile/OverviewMobile.html" class="flex flex-col items-center justify-center gap-xs text-text-muted">
-        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
-        <span class="font-label text-caption">Overview</span>
-      </a>
-      <a href="../memory-library-mobile/MemoryLibraryMobile.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs text-primary">
-        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
-        <span class="font-label text-caption">Memory</span>
-      </a>
-      <a href="../connections-mobile/ConnectionsMobile.html" class="flex flex-col items-center justify-center gap-xs text-text-muted">
-        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">link</span>
-        <span class="font-label text-caption">Connections</span>
-      </a>
-      <a href="../privacy-mobile/PrivacyMobile.html" class="flex flex-col items-center justify-center gap-xs text-text-muted">
-        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
-        <span class="font-label text-caption">Privacy</span>
-      </a>
-    </nav>
-  </div>
-
-  <script>
-    function filterMobile() {
-      const q = document.getElementById('m-search').value.toLowerCase();
-      const c = document.getElementById('m-cat').value;
-      document.querySelectorAll('.m-card').forEach((card) => {
-        const matchQ = !q || card.textContent.toLowerCase().includes(q);
-        const matchC = c === 'all' || card.dataset.cat === c;
-        card.classList.toggle('hidden', !(matchQ && matchC));
-      });
-    }
-    function openSheet(title, body, status, source) {
-      document.getElementById('sheet-title').textContent = title;
-      document.getElementById('sheet-body').textContent = body;
-      document.getElementById('sheet-status').textContent = status;
-      document.getElementById('sheet-source').textContent = source;
-      document.getElementById('m-sheet').classList.remove('hidden');
-    }
-  </script>
-
-
-</body></html>
+    <script>
+      function filterMobile() {
+        const q = document.getElementById("m-search").value.toLowerCase();
+        const c = document.getElementById("m-cat").value;
+        document.querySelectorAll(".m-card").forEach((card) => {
+          const matchQ = !q || card.textContent.toLowerCase().includes(q);
+          const matchC = c === "all" || card.dataset.cat === c;
+          card.classList.toggle("hidden", !(matchQ && matchC));
+        });
+      }
+      function openSheet(title, body, status, source) {
+        document.getElementById("sheet-title").textContent = title;
+        document.getElementById("sheet-body").textContent = body;
+        document.getElementById("sheet-status").textContent = status;
+        document.getElementById("sheet-source").textContent = source;
+        document.getElementById("m-sheet").classList.remove("hidden");
+      }
+    </script>
+  </body>
+</html>

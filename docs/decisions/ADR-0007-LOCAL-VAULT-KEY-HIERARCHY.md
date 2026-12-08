@@ -21,10 +21,10 @@ Adopt a **local-first, envelope-encrypted vault** with a separately managed look
 
 Each vault has a random, non-secret 128-bit vault ID and a secret **Vault Key Bundle (VKB)**:
 
-| Secret | Size | Purpose | Rotation |
-|---|---:|---|---|
+| Secret        |     Size | Purpose                                           | Rotation                                                                                 |
+| ------------- | -------: | ------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | vaultIndexKey | 256 bits | Derives memory and source-event lookup-token keys | Stable across ordinary device-revocation epochs; rotate only with a full token migration |
-| vaultEpochKey | 256 bits | Derives per-envelope key-wrapping keys | New random key for every key epoch |
+| vaultEpochKey | 256 bits | Derives per-envelope key-wrapping keys            | New random key for every key epoch                                                       |
 
 Generate both keys independently with a cryptographically secure random number generator on the trusted client. Never derive one from the other. Neither key is uploaded in plaintext.
 
@@ -56,6 +56,7 @@ Do not concatenate variable-length strings without explicit lengths or use ordin
 ### 3. Lookup and idempotency tokens
 
 Derive two independent keys from vaultIndexKey using HKDF-SHA-256:
+
 - memory-lookup-v1;
 - source-event-lookup-v1.
 
@@ -70,6 +71,7 @@ If the index key itself is compromised, token rotation requires a complete, test
 Generate a separate, independent 256-bit recovery secret using the trusted client's CSPRNG. Present it as a BIP-39 English 24-word mnemonic representing 256 bits of random entropy plus the 8-bit checksum, using a maintained implementation. Decode the mnemonic to its 32-byte entropy and feed that entropy directly to the reviewed HKDF recovery derivation; do not use BIP-39 mnemonic-to-seed PBKDF2. Never create this secret from user-chosen words or an account password.
 
 Derive a recovery wrapping key with HKDF-SHA-256 using:
+
 - the decoded 256-bit recovery entropy as input key material;
 - a fresh random 256-bit salt;
 - a purpose label bound to the vault ID and recovery-envelope version.
@@ -99,6 +101,7 @@ Persistent per-device unlock is deferred. The future Tauri companion should use 
 ### 6. Epoch rotation and device revocation
 
 The epoch number is monotonic. On an authorized device revocation:
+
 1. Generate a fresh independent vaultEpochKey and increment the epoch.
 2. Derive new per-envelope wrapping keys.
 3. Re-wrap every retained record DEK under the new epoch key; the record ciphertext itself need not be re-encrypted.
@@ -127,6 +130,7 @@ Record type, project names, relationships, tags, source text, evidence, and sens
 ## Consequences
 
 ### Benefits
+
 - No dependency on a user-chosen password for the primary vault key.
 - Record content and DEK wrapping use authenticated encryption.
 - One-time DEKs avoid a global AES-GCM nonce counter for record content.
@@ -135,6 +139,7 @@ Record type, project names, relationships, tags, source text, evidence, and sens
 - Account authentication remains separate from memory confidentiality.
 
 ### Costs and limitations
+
 - Every record version carries key-wrap metadata and requires two authenticated-encryption operations.
 - Recovery requires the user to safeguard a high-entropy secret; loss of every device and the secret is permanent.
 - Browser sessions require explicit unlock until a separately reviewed device-unlock mechanism exists.
@@ -155,6 +160,7 @@ Record type, project names, relationships, tags, source text, evidence, and sens
 ## Required release gates
 
 Before connecting a production cipher to user data:
+
 - Independently review the protocol, key hierarchy, encoding, nonce/key lifecycle, recovery, and revocation design.
 - Select and review maintained implementation dependencies; prefer Web Crypto primitives where they meet the protocol and test actual target browsers.
 - Publish fixed test vectors for key derivation, content encryption, wrapping, AAD, and recovery.

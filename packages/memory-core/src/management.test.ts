@@ -131,22 +131,23 @@ describe("MemoryManagementService", () => {
     await expect(service.approveMemory("memory-1", 1)).rejects.toBeInstanceOf(MemoryLifecycleError);
 
     const deleted = await service.deleteMemory("memory-1", 1);
-    await expect(service.updateMemory("memory-1", deleted.version, { title: "Revive" }))
-      .rejects.toBeInstanceOf(MemoryLifecycleError);
+    await expect(
+      service.updateMemory("memory-1", deleted.version, { title: "Revive" })
+    ).rejects.toBeInstanceOf(MemoryLifecycleError);
   });
 
   it("uses optimistic concurrency to reject stale edits", async () => {
     const { service } = createService();
     await service.updateMemory("memory-1", 1, { title: "First edit" });
 
-    await expect(service.updateMemory("memory-1", 1, { title: "Stale edit" }))
-      .rejects.toBeInstanceOf(MemoryConflictError);
+    await expect(
+      service.updateMemory("memory-1", 1, { title: "Stale edit" })
+    ).rejects.toBeInstanceOf(MemoryConflictError);
   });
 
   it("returns not-found for an unknown memory", async () => {
     const { service } = createService();
-    await expect(service.archiveMemory("missing", 1))
-      .rejects.toBeInstanceOf(MemoryNotFoundError);
+    await expect(service.archiveMemory("missing", 1)).rejects.toBeInstanceOf(MemoryNotFoundError);
   });
 
   it("searches candidates and archived memories while excluding deleted records by default", async () => {

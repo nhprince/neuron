@@ -31,7 +31,12 @@ const sectionByKind = {
   risk: "risks",
   open_question: "openQuestions",
   next_step: "nextSteps"
-} as const satisfies Partial<Record<MemoryItem["kind"], keyof Omit<ProjectDossier, "schemaVersion" | "projectId" | "generatedAt" | "sourceMemoryCount">>>;
+} as const satisfies Partial<
+  Record<
+    MemoryItem["kind"],
+    keyof Omit<ProjectDossier, "schemaVersion" | "projectId" | "generatedAt" | "sourceMemoryCount">
+  >
+>;
 
 function isUsable(item: MemoryItem, now: number): boolean {
   if (item.lifecycle !== "active" && item.lifecycle !== "stale") return false;

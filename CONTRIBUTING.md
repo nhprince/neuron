@@ -24,6 +24,7 @@ Thanks for your interest in NEURON. The project is currently in a documentation-
 ## Pull requests
 
 A pull request should:
+
 - Explain the problem and intended outcome.
 - Link relevant issue(s).
 - Identify affected components and data flows.
@@ -39,7 +40,6 @@ Changes involving encryption, keys, authentication, device registration, permiss
 ## Development status
 
 No production stack has been selected yet. Do not introduce a framework or infrastructure dependency as if it were already approved. Propose material stack choices with a short ADR or technical spike first.
-
 
 ---
 

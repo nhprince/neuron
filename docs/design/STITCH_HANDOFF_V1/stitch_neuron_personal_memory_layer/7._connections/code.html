@@ -1,348 +1,565 @@
-<!DOCTYPE html><html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Connections — NEURON</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'ink': '#17202A',
-        'text': '#202A35',
-        'text-muted': '#556070',
-        'text-subtle': '#667085',
-        'canvas': '#F6F7F9',
-        'surface': '#FFFFFF',
-        'surface-soft': '#F0F2F5',
-        'border': '#E4E7EC',
-        'border-strong': '#D0D5DD',
-        'primary': '#405BD8',
-        'primary-hover': '#334CC0',
-        'primary-soft': '#EEF1FF',
-        'primary-contrast': '#FFFFFF',
-        'success': '#126E4B',
-        'success-soft': '#EAF7F0',
-        'warning': '#8F530B',
-        'warning-soft': '#FFF5E5',
-        'danger': '#C13B42',
-        'danger-soft': '#FFF0F0',
-        'info': '#3566A8',
-        'info-soft': '#EFF6FF',
-      },
-      borderRadius: {
-        'xs': '6px',
-        'sm': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '20px',
-        'pill': '999px',
-      },
-      spacing: {
-        'xs': '4px',
-        'sm': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '20px',
-        '2xl': '24px',
-        '3xl': '32px',
-        '4xl': '40px',
-        '5xl': '48px',
-        '6xl': '64px',
-      },
-      fontFamily: {
-        'display': ['"Inter"', 'sans-serif'],
-        'heading': ['"Inter"', 'sans-serif'],
-        'body': ['"Inter"', 'sans-serif'],
-        'label': ['"Inter"', 'sans-serif'],
-        'caption': ['"Inter"', 'sans-serif'],
-      },
-      fontSize: {
-        'display': ['36px', { lineHeight: '1.12', letterSpacing: '-0.035em', fontWeight: '650' }],
-        'display-mobile': ['28px', { lineHeight: '1.18', letterSpacing: '-0.025em', fontWeight: '650' }],
-        'heading-lg': ['24px', { lineHeight: '1.25', letterSpacing: '-0.025em', fontWeight: '650' }],
-        'heading-md': ['18px', { lineHeight: '1.35', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
-        'body': ['14px', { lineHeight: '1.55', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '1.5', fontWeight: '400' }],
-        'label': ['12px', { lineHeight: '1.4', fontWeight: '550' }],
-        'caption': ['12px', { lineHeight: '1.45', fontWeight: '400' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '220ms',
-        'surface-exit': '150ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
-</head>
-<body class="bg-canvas text-text font-body antialiased">
-  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
-    <!-- Persistent Left Sidebar (248px) -->
-    <aside class="w-[248px] shrink-0 bg-surface border-r border-border min-h-[1024px] flex flex-col justify-between p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
-      <div class="flex flex-col gap-2xl">
-        <div class="px-sm py-xs flex items-center justify-between">
-          <a href="../overview-populated/OverviewPopulated.html" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
-            <span class="w-2xl h-2xl rounded-sm bg-primary text-primary-contrast inline-flex items-center justify-center">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
-            </span>
-            <span data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">NEURON</span>
-          </a>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connections — NEURON</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              ink: "#17202A",
+              text: "#202A35",
+              "text-muted": "#556070",
+              "text-subtle": "#667085",
+              canvas: "#F6F7F9",
+              surface: "#FFFFFF",
+              "surface-soft": "#F0F2F5",
+              border: "#E4E7EC",
+              "border-strong": "#D0D5DD",
+              primary: "#405BD8",
+              "primary-hover": "#334CC0",
+              "primary-soft": "#EEF1FF",
+              "primary-contrast": "#FFFFFF",
+              success: "#126E4B",
+              "success-soft": "#EAF7F0",
+              warning: "#8F530B",
+              "warning-soft": "#FFF5E5",
+              danger: "#C13B42",
+              "danger-soft": "#FFF0F0",
+              info: "#3566A8",
+              "info-soft": "#EFF6FF"
+            },
+            borderRadius: {
+              xs: "6px",
+              sm: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              pill: "999px"
+            },
+            spacing: {
+              xs: "4px",
+              sm: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              "4xl": "40px",
+              "5xl": "48px",
+              "6xl": "64px"
+            },
+            fontFamily: {
+              display: ['"Inter"', "sans-serif"],
+              heading: ['"Inter"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+              caption: ['"Inter"', "sans-serif"]
+            },
+            fontSize: {
+              display: [
+                "36px",
+                { lineHeight: "1.12", letterSpacing: "-0.035em", fontWeight: "650" }
+              ],
+              "display-mobile": [
+                "28px",
+                { lineHeight: "1.18", letterSpacing: "-0.025em", fontWeight: "650" }
+              ],
+              "heading-lg": [
+                "24px",
+                { lineHeight: "1.25", letterSpacing: "-0.025em", fontWeight: "650" }
+              ],
+              "heading-md": ["18px", { lineHeight: "1.35", fontWeight: "600" }],
+              "body-lg": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+              body: ["14px", { lineHeight: "1.55", fontWeight: "400" }],
+              "body-sm": ["13px", { lineHeight: "1.5", fontWeight: "400" }],
+              label: ["12px", { lineHeight: "1.4", fontWeight: "550" }],
+              caption: ["12px", { lineHeight: "1.45", fontWeight: "400" }]
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "220ms",
+              "surface-exit": "150ms"
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms"
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)"
+            }
+          }
+        }
+      };
+      if (typeof module !== "undefined") module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body class="bg-canvas text-text font-body antialiased">
+    <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Persistent Left Sidebar (248px) -->
+      <aside
+        class="w-[248px] shrink-0 bg-surface border-r border-border min-h-[1024px] flex flex-col justify-between p-lg"
+        data-stitch-vh="min-h-[1024px]===min-h-screen"
+      >
+        <div class="flex flex-col gap-2xl">
+          <div class="px-sm py-xs flex items-center justify-between">
+            <a
+              href="../overview-populated/OverviewPopulated.html"
+              class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+            >
+              <span
+                class="w-2xl h-2xl rounded-sm bg-primary text-primary-contrast inline-flex items-center justify-center"
+              >
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
+              </span>
+              <span
+                data-design-text-token="heading-md"
+                class="font-heading text-heading-md text-ink"
+                >NEURON</span
+              >
+            </a>
+          </div>
+
+          <nav aria-label="Primary navigation" class="flex flex-col gap-xs">
+            <a
+              href="../overview-populated/OverviewPopulated.html"
+              class="flex items-center gap-md px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+              <span data-design-text-token="label">Overview</span>
+            </a>
+            <a
+              href="../memory-library/MemoryLibrary.html"
+              class="flex items-center justify-between px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change"
+            >
+              <span class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
+                  >inventory_2</span
+                >
+                <span data-design-text-token="label">Memory</span>
+              </span>
+              <span
+                class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-xs rounded-pill bg-warning-soft text-warning font-label text-caption tabular-nums"
+                >2</span
+              >
+            </a>
+            <a
+              href="../connections/Connections.html"
+              aria-current="page"
+              class="flex items-center gap-md px-md h-[40px] rounded-md bg-primary-soft text-primary font-label text-label"
+            >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+              <span data-design-text-token="label">Connections</span>
+            </a>
+            <a
+              href="../privacy-ownership/PrivacyOwnership.html"
+              class="flex items-center gap-md px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+              <span data-design-text-token="label">Privacy</span>
+            </a>
+          </nav>
         </div>
 
-        <nav aria-label="Primary navigation" class="flex flex-col gap-xs">
-          <a href="../overview-populated/OverviewPopulated.html" class="flex items-center gap-md px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
-            <span data-design-text-token="label">Overview</span>
+        <div class="pt-lg border-t border-border flex flex-col gap-xs">
+          <a
+            href="../privacy-ownership/PrivacyOwnership.html"
+            class="w-full flex items-center justify-between p-sm rounded-md hover:bg-surface-soft text-left"
+          >
+            <div class="flex items-center gap-sm">
+              <span
+                class="w-3xl h-3xl rounded-pill bg-primary-soft text-primary font-label text-label inline-flex items-center justify-center"
+                >ML</span
+              >
+              <div class="flex flex-col">
+                <span data-design-text-token="label" class="font-label text-label text-ink"
+                  >Maya Lin</span
+                >
+                <span
+                  data-design-text-token="caption"
+                  class="font-caption text-caption text-text-muted"
+                  >Personal Vault</span
+                >
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true"
+              >settings</span
+            >
           </a>
-          <a href="../memory-library/MemoryLibrary.html" class="flex items-center justify-between px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
-            <span class="flex items-center gap-md">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
-              <span data-design-text-token="label">Memory</span>
-            </span>
-            <span class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-xs rounded-pill bg-warning-soft text-warning font-label text-caption tabular-nums">2</span>
-          </a>
-          <a href="../connections/Connections.html" aria-current="page" class="flex items-center gap-md px-md h-[40px] rounded-md bg-primary-soft text-primary font-label text-label">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
-            <span data-design-text-token="label">Connections</span>
-          </a>
-          <a href="../privacy-ownership/PrivacyOwnership.html" class="flex items-center gap-md px-md h-[40px] rounded-md text-text-muted hover:text-ink hover:bg-surface-soft font-label text-label transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
-            <span data-design-text-token="label">Privacy</span>
-          </a>
-        </nav>
-      </div>
-
-      <div class="pt-lg border-t border-border flex flex-col gap-xs">
-        <a href="../privacy-ownership/PrivacyOwnership.html" class="w-full flex items-center justify-between p-sm rounded-md hover:bg-surface-soft text-left">
-          <div class="flex items-center gap-sm">
-            <span class="w-3xl h-3xl rounded-pill bg-primary-soft text-primary font-label text-label inline-flex items-center justify-center">ML</span>
-            <div class="flex flex-col">
-              <span data-design-text-token="label" class="font-label text-label text-ink">Maya Lin</span>
-              <span data-design-text-token="caption" class="font-caption text-caption text-text-muted">Personal Vault</span>
-            </div>
-          </div>
-          <span class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true">settings</span>
-        </a>
-      </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="flex-1 min-w-0 flex">
-      <div class="flex-1 min-w-0 max-w-[1040px] mx-auto px-3xl py-3xl flex flex-col gap-2xl">
-        <header class="flex flex-col gap-xs">
-          <h1 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Connections</h1>
-          <p data-design-text-token="body" class="font-body text-body text-text-muted">
-            Manage the tools that can contribute to or retrieve your memory. Capabilities vary by assistant.
-          </p>
-        </header>
-
-        <!-- Integration Cards -->
-        <section aria-label="Supported integrations" class="grid grid-cols-1 gap-lg">
-          <!-- Claude Desktop -->
-          <article class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
-            <div class="flex flex-wrap items-start justify-between gap-md">
-              <div class="flex items-start gap-md">
-                <span class="w-4xl h-4xl rounded-md bg-surface-soft border border-border inline-flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-[20px] text-ink" aria-hidden="true">chat_bubble_outline</span>
-                </span>
-                <div>
-                  <div class="flex flex-wrap items-center gap-sm">
-                    <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Claude Desktop</h2>
-                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-soft text-success font-label text-label">Connected</span>
-                  </div>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Last activity: Retrieved Baksho architecture 18m ago · Scope: Preferences &amp; Projects</p>
-                </div>
-              </div>
-              <button type="button" onclick="openManage(&#39;Claude Desktop&#39;, &#39;Connected&#39;, &#39;Preferences and Baksho project context&#39;)" class="h-[40px] px-lg rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label">Manage</button>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm pt-md border-t border-border">
-              <div class="bg-canvas rounded-md p-md">
-                <span class="font-caption text-caption text-text-muted">Importing</span>
-                <p class="font-label text-label text-success">Supported</p>
-              </div>
-              <div class="bg-canvas rounded-md p-md">
-                <span class="font-caption text-caption text-text-muted">Capturing</span>
-                <p class="font-label text-label text-ink">Explicit action</p>
-              </div>
-              <div class="bg-canvas rounded-md p-md">
-                <span class="font-caption text-caption text-text-muted">Retrieving context</span>
-                <p class="font-label text-label text-success">Supported</p>
-              </div>
-              <div class="bg-canvas rounded-md p-md">
-                <span class="font-caption text-caption text-text-muted">Background sync</span>
-                <p class="font-label text-label text-text-muted">Not supported</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- Cursor -->
-          <article class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
-            <div class="flex flex-wrap items-start justify-between gap-md">
-              <div class="flex items-start gap-md">
-                <span class="w-4xl h-4xl rounded-md bg-surface-soft border border-border inline-flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-[20px] text-ink" aria-hidden="true">code</span>
-                </span>
-                <div>
-                  <div class="flex flex-wrap items-center gap-sm">
-                    <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Cursor</h2>
-                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-soft text-success font-label text-label">Connected</span>
-                  </div>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Last activity: Proposed Drizzle migration decision 14m ago · Scope: Projects &amp; Decisions</p>
-                </div>
-              </div>
-              <button type="button" onclick="openManage(&#39;Cursor&#39;, &#39;Connected&#39;, &#39;Projects, Decisions, and coding preferences&#39;)" class="h-[40px] px-lg rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label">Manage</button>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm pt-md border-t border-border">
-              <div class="bg-canvas rounded-md p-md">
-                <span class="font-caption text-caption text-text-muted">Importing</span>
-                <p class="font-label text-label text-text-muted">Not supported</p>
-              </div>
-              <div class="bg-canvas rounded-md p-md">
-                <span class="font-caption text-caption text-text-muted">Capturing</span>
-                <p class="font-label text-label text-success">Supported</p>
-              </div>
-              <div class="bg-canvas rounded-md p-md">
-                <span class="font-caption text-caption text-text-muted">Retrieving context</span>
-                <p class="font-label text-label text-success">Supported</p>
-              </div>
-              <div class="bg-canvas rounded-md p-md">
-                <span class="font-caption text-caption text-text-muted">Background sync</span>
-                <p class="font-label text-label text-info">Active workspace</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- ChatGPT -->
-          <article class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
-            <div class="flex flex-wrap items-start justify-between gap-md">
-              <div class="flex items-start gap-md">
-                <span class="w-4xl h-4xl rounded-md bg-surface-soft border border-border inline-flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-[20px] text-ink" aria-hidden="true">forum</span>
-                </span>
-                <div>
-                  <div class="flex flex-wrap items-center gap-sm">
-                    <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">ChatGPT</h2>
-                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-danger-soft text-danger font-label text-label">Needs attention</span>
-                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-warning-soft text-warning font-label text-label">Limited support</span>
-                  </div>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Last activity: Archive imported 3 days ago · Token expired</p>
-                </div>
-              </div>
-              <button type="button" onclick="openManage(&#39;ChatGPT&#39;, &#39;Needs attention&#39;, &#39;Manual archive import only&#39;)" class="h-[40px] px-lg rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label">Reconnect</button>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm pt-md border-t border-border">
-              <div class="bg-canvas rounded-md p-md">
-                <span class="font-caption text-caption text-text-muted">Importing</span>
-                <p class="font-label text-label text-success">Archive file</p>
-              </div>
-              <div class="bg-canvas rounded-md p-md">
-                <span class="font-caption text-caption text-text-muted">Capturing</span>
-                <p class="font-label text-label text-text-muted">Manual export</p>
-              </div>
-              <div class="bg-canvas rounded-md p-md">
-                <span class="font-caption text-caption text-text-muted">Retrieving context</span>
-                <p class="font-label text-label text-text-muted">Not supported</p>
-              </div>
-              <div class="bg-canvas rounded-md p-md">
-                <span class="font-caption text-caption text-text-muted">Background sync</span>
-                <p class="font-label text-label text-text-muted">Not supported</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- Raycast AI -->
-          <article class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
-            <div class="flex flex-wrap items-start justify-between gap-md">
-              <div class="flex items-start gap-md">
-                <span class="w-4xl h-4xl rounded-md bg-surface-soft border border-border inline-flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-[20px] text-text-muted" aria-hidden="true">bolt</span>
-                </span>
-                <div>
-                  <div class="flex flex-wrap items-center gap-sm">
-                    <h2 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Raycast AI</h2>
-                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-surface-soft text-text-muted font-label text-label">Not connected</span>
-                  </div>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Quick-command context lookup via Raycast extension.</p>
-                </div>
-              </div>
-              <button type="button" onclick="openManage(&#39;Raycast AI&#39;, &#39;Not connected&#39;, &#39;Preferences only (read-only)&#39;)" class="h-[40px] px-lg rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label">Connect</button>
-            </div>
-          </article>
-        </section>
-      </div>
-
-      <!-- Integration Details Drawer -->
-      <aside id="integration-drawer" aria-label="Integration details" class="hidden lg:flex w-[360px] shrink-0 bg-surface border-l border-border min-h-[1024px] p-2xl flex-col justify-between gap-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
-        <div class="flex flex-col gap-xl">
-          <div class="flex items-center justify-between pb-md border-b border-border">
-            <span class="font-label text-label text-text-muted">Integration details</span>
-            <button type="button" onclick="document.getElementById(&#39;integration-drawer&#39;).classList.add(&#39;hidden&#39;)" aria-label="Close drawer" class="w-3xl h-3xl rounded-md inline-flex items-center justify-center text-text-muted hover:bg-surface-soft">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
-            </button>
-          </div>
-
-          <div class="flex flex-col gap-xs">
-            <h2 id="drawer-name" class="font-heading text-heading-md text-ink">Claude Desktop</h2>
-            <span id="drawer-status" class="w-fit inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-soft text-success font-label text-label">Connected</span>
-            <p id="drawer-scope" class="font-body-sm text-body-sm text-text-muted pt-xs">Preferences and Baksho project context</p>
-          </div>
-
-          <div class="flex flex-col gap-md">
-            <span class="font-label text-label text-ink">Granted permissions</span>
-            <label class="flex items-center justify-between gap-sm text-body-sm text-text">
-              <span>Read preferences</span>
-              <input type="checkbox" checked class="w-lg h-lg rounded-xs border-border-strong text-primary focus:ring-primary">
-            </label>
-            <label class="flex items-center justify-between gap-sm text-body-sm text-text">
-              <span>Read Baksho project dossier</span>
-              <input type="checkbox" checked class="w-lg h-lg rounded-xs border-border-strong text-primary focus:ring-primary">
-            </label>
-            <label class="flex items-center justify-between gap-sm text-body-sm text-text">
-              <span>Read personal/study info</span>
-              <input type="checkbox" class="w-lg h-lg rounded-xs border-border-strong text-primary focus:ring-primary">
-            </label>
-          </div>
-        </div>
-
-        <div class="pt-lg border-t border-border flex flex-col gap-sm">
-          <button type="button" onclick="alert(&#39;Permissions updated&#39;)" class="h-[40px] px-md rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label">Save permissions</button>
-          <button type="button" onclick="alert(&#39;Disconnected assistant&#39;)" class="h-[40px] px-md rounded-md text-danger hover:bg-danger-soft font-label text-label">Disconnect</button>
         </div>
       </aside>
-    </main>
-  </div>
 
-  <script>
-    function openManage(name, status, scope) {
-      const drawer = document.getElementById('integration-drawer');
-      drawer.classList.remove('hidden');
-      document.getElementById('drawer-name').textContent = name;
-      document.getElementById('drawer-status').textContent = status;
-      document.getElementById('drawer-scope').textContent = scope;
-    }
-  </script>
+      <!-- Main Content -->
+      <main class="flex-1 min-w-0 flex">
+        <div class="flex-1 min-w-0 max-w-[1040px] mx-auto px-3xl py-3xl flex flex-col gap-2xl">
+          <header class="flex flex-col gap-xs">
+            <h1 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">
+              Connections
+            </h1>
+            <p data-design-text-token="body" class="font-body text-body text-text-muted">
+              Manage the tools that can contribute to or retrieve your memory. Capabilities vary by
+              assistant.
+            </p>
+          </header>
 
+          <!-- Integration Cards -->
+          <section aria-label="Supported integrations" class="grid grid-cols-1 gap-lg">
+            <!-- Claude Desktop -->
+            <article class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
+              <div class="flex flex-wrap items-start justify-between gap-md">
+                <div class="flex items-start gap-md">
+                  <span
+                    class="w-4xl h-4xl rounded-md bg-surface-soft border border-border inline-flex items-center justify-center shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-[20px] text-ink" aria-hidden="true"
+                      >chat_bubble_outline</span
+                    >
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-sm">
+                      <h2
+                        data-design-text-token="heading-md"
+                        class="font-heading text-heading-md text-ink"
+                      >
+                        Claude Desktop
+                      </h2>
+                      <span
+                        class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-soft text-success font-label text-label"
+                        >Connected</span
+                      >
+                    </div>
+                    <p
+                      data-design-text-token="body-sm"
+                      class="font-body text-body-sm text-text-muted"
+                    >
+                      Last activity: Retrieved Baksho architecture 18m ago · Scope: Preferences
+                      &amp; Projects
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="openManage(&#39;Claude Desktop&#39;, &#39;Connected&#39;, &#39;Preferences and Baksho project context&#39;)"
+                  class="h-[40px] px-lg rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label"
+                >
+                  Manage
+                </button>
+              </div>
 
-</body></html>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm pt-md border-t border-border">
+                <div class="bg-canvas rounded-md p-md">
+                  <span class="font-caption text-caption text-text-muted">Importing</span>
+                  <p class="font-label text-label text-success">Supported</p>
+                </div>
+                <div class="bg-canvas rounded-md p-md">
+                  <span class="font-caption text-caption text-text-muted">Capturing</span>
+                  <p class="font-label text-label text-ink">Explicit action</p>
+                </div>
+                <div class="bg-canvas rounded-md p-md">
+                  <span class="font-caption text-caption text-text-muted">Retrieving context</span>
+                  <p class="font-label text-label text-success">Supported</p>
+                </div>
+                <div class="bg-canvas rounded-md p-md">
+                  <span class="font-caption text-caption text-text-muted">Background sync</span>
+                  <p class="font-label text-label text-text-muted">Not supported</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Cursor -->
+            <article class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
+              <div class="flex flex-wrap items-start justify-between gap-md">
+                <div class="flex items-start gap-md">
+                  <span
+                    class="w-4xl h-4xl rounded-md bg-surface-soft border border-border inline-flex items-center justify-center shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-[20px] text-ink" aria-hidden="true"
+                      >code</span
+                    >
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-sm">
+                      <h2
+                        data-design-text-token="heading-md"
+                        class="font-heading text-heading-md text-ink"
+                      >
+                        Cursor
+                      </h2>
+                      <span
+                        class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-soft text-success font-label text-label"
+                        >Connected</span
+                      >
+                    </div>
+                    <p
+                      data-design-text-token="body-sm"
+                      class="font-body text-body-sm text-text-muted"
+                    >
+                      Last activity: Proposed Drizzle migration decision 14m ago · Scope: Projects
+                      &amp; Decisions
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="openManage(&#39;Cursor&#39;, &#39;Connected&#39;, &#39;Projects, Decisions, and coding preferences&#39;)"
+                  class="h-[40px] px-lg rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label"
+                >
+                  Manage
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm pt-md border-t border-border">
+                <div class="bg-canvas rounded-md p-md">
+                  <span class="font-caption text-caption text-text-muted">Importing</span>
+                  <p class="font-label text-label text-text-muted">Not supported</p>
+                </div>
+                <div class="bg-canvas rounded-md p-md">
+                  <span class="font-caption text-caption text-text-muted">Capturing</span>
+                  <p class="font-label text-label text-success">Supported</p>
+                </div>
+                <div class="bg-canvas rounded-md p-md">
+                  <span class="font-caption text-caption text-text-muted">Retrieving context</span>
+                  <p class="font-label text-label text-success">Supported</p>
+                </div>
+                <div class="bg-canvas rounded-md p-md">
+                  <span class="font-caption text-caption text-text-muted">Background sync</span>
+                  <p class="font-label text-label text-info">Active workspace</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- ChatGPT -->
+            <article class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
+              <div class="flex flex-wrap items-start justify-between gap-md">
+                <div class="flex items-start gap-md">
+                  <span
+                    class="w-4xl h-4xl rounded-md bg-surface-soft border border-border inline-flex items-center justify-center shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-[20px] text-ink" aria-hidden="true"
+                      >forum</span
+                    >
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-sm">
+                      <h2
+                        data-design-text-token="heading-md"
+                        class="font-heading text-heading-md text-ink"
+                      >
+                        ChatGPT
+                      </h2>
+                      <span
+                        class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-danger-soft text-danger font-label text-label"
+                        >Needs attention</span
+                      >
+                      <span
+                        class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-warning-soft text-warning font-label text-label"
+                        >Limited support</span
+                      >
+                    </div>
+                    <p
+                      data-design-text-token="body-sm"
+                      class="font-body text-body-sm text-text-muted"
+                    >
+                      Last activity: Archive imported 3 days ago · Token expired
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="openManage(&#39;ChatGPT&#39;, &#39;Needs attention&#39;, &#39;Manual archive import only&#39;)"
+                  class="h-[40px] px-lg rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label"
+                >
+                  Reconnect
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm pt-md border-t border-border">
+                <div class="bg-canvas rounded-md p-md">
+                  <span class="font-caption text-caption text-text-muted">Importing</span>
+                  <p class="font-label text-label text-success">Archive file</p>
+                </div>
+                <div class="bg-canvas rounded-md p-md">
+                  <span class="font-caption text-caption text-text-muted">Capturing</span>
+                  <p class="font-label text-label text-text-muted">Manual export</p>
+                </div>
+                <div class="bg-canvas rounded-md p-md">
+                  <span class="font-caption text-caption text-text-muted">Retrieving context</span>
+                  <p class="font-label text-label text-text-muted">Not supported</p>
+                </div>
+                <div class="bg-canvas rounded-md p-md">
+                  <span class="font-caption text-caption text-text-muted">Background sync</span>
+                  <p class="font-label text-label text-text-muted">Not supported</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Raycast AI -->
+            <article class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
+              <div class="flex flex-wrap items-start justify-between gap-md">
+                <div class="flex items-start gap-md">
+                  <span
+                    class="w-4xl h-4xl rounded-md bg-surface-soft border border-border inline-flex items-center justify-center shrink-0"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[20px] text-text-muted"
+                      aria-hidden="true"
+                      >bolt</span
+                    >
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-sm">
+                      <h2
+                        data-design-text-token="heading-md"
+                        class="font-heading text-heading-md text-ink"
+                      >
+                        Raycast AI
+                      </h2>
+                      <span
+                        class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-surface-soft text-text-muted font-label text-label"
+                        >Not connected</span
+                      >
+                    </div>
+                    <p
+                      data-design-text-token="body-sm"
+                      class="font-body text-body-sm text-text-muted"
+                    >
+                      Quick-command context lookup via Raycast extension.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="openManage(&#39;Raycast AI&#39;, &#39;Not connected&#39;, &#39;Preferences only (read-only)&#39;)"
+                  class="h-[40px] px-lg rounded-md bg-surface text-text border border-border-strong hover:bg-surface-soft font-label text-label"
+                >
+                  Connect
+                </button>
+              </div>
+            </article>
+          </section>
+        </div>
+
+        <!-- Integration Details Drawer -->
+        <aside
+          id="integration-drawer"
+          aria-label="Integration details"
+          class="hidden lg:flex w-[360px] shrink-0 bg-surface border-l border-border min-h-[1024px] p-2xl flex-col justify-between gap-xl"
+          data-stitch-vh="min-h-[1024px]===min-h-screen"
+        >
+          <div class="flex flex-col gap-xl">
+            <div class="flex items-center justify-between pb-md border-b border-border">
+              <span class="font-label text-label text-text-muted">Integration details</span>
+              <button
+                type="button"
+                onclick="document.getElementById(&#39;integration-drawer&#39;).classList.add(&#39;hidden&#39;)"
+                aria-label="Close drawer"
+                class="w-3xl h-3xl rounded-md inline-flex items-center justify-center text-text-muted hover:bg-surface-soft"
+              >
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <h2 id="drawer-name" class="font-heading text-heading-md text-ink">Claude Desktop</h2>
+              <span
+                id="drawer-status"
+                class="w-fit inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-soft text-success font-label text-label"
+                >Connected</span
+              >
+              <p id="drawer-scope" class="font-body-sm text-body-sm text-text-muted pt-xs">
+                Preferences and Baksho project context
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-md">
+              <span class="font-label text-label text-ink">Granted permissions</span>
+              <label class="flex items-center justify-between gap-sm text-body-sm text-text">
+                <span>Read preferences</span>
+                <input
+                  type="checkbox"
+                  checked
+                  class="w-lg h-lg rounded-xs border-border-strong text-primary focus:ring-primary"
+                />
+              </label>
+              <label class="flex items-center justify-between gap-sm text-body-sm text-text">
+                <span>Read Baksho project dossier</span>
+                <input
+                  type="checkbox"
+                  checked
+                  class="w-lg h-lg rounded-xs border-border-strong text-primary focus:ring-primary"
+                />
+              </label>
+              <label class="flex items-center justify-between gap-sm text-body-sm text-text">
+                <span>Read personal/study info</span>
+                <input
+                  type="checkbox"
+                  class="w-lg h-lg rounded-xs border-border-strong text-primary focus:ring-primary"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-lg border-t border-border flex flex-col gap-sm">
+            <button
+              type="button"
+              onclick="alert(&#39;Permissions updated&#39;)"
+              class="h-[40px] px-md rounded-md bg-primary text-primary-contrast hover:bg-primary-hover font-label text-label"
+            >
+              Save permissions
+            </button>
+            <button
+              type="button"
+              onclick="alert(&#39;Disconnected assistant&#39;)"
+              class="h-[40px] px-md rounded-md text-danger hover:bg-danger-soft font-label text-label"
+            >
+              Disconnect
+            </button>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script>
+      function openManage(name, status, scope) {
+        const drawer = document.getElementById("integration-drawer");
+        drawer.classList.remove("hidden");
+        document.getElementById("drawer-name").textContent = name;
+        document.getElementById("drawer-status").textContent = status;
+        document.getElementById("drawer-scope").textContent = scope;
+      }
+    </script>
+  </body>
+</html>
