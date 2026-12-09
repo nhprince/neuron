@@ -94,4 +94,8 @@ The project is in its early implementation phase. Read the PRD, security require
 
 ## License
 
-License selection is intentionally pending maintainer decision. Do not assume this repository is licensed for reuse until a LICENSE file is added.
+NEURON is open-source software licensed under the **Apache License 2.0**. See [LICENSE](LICENSE) for the full terms.
+
+In plain terms: you can use, modify, distribute and build on this code commercially or otherwise, including inside a closed-source product, provided you keep the copyright and license notices and state what you changed. The license also includes an explicit grant of patent rights from contributors, and that grant ends for anyone who sues you claiming the work infringes a patent.
+
+Contributions are accepted under the same license; see [CONTRIBUTING.md](CONTRIBUTING.md) for the sign-off process.

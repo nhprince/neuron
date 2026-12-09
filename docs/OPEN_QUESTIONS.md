@@ -53,8 +53,7 @@ The key hierarchy and recovery direction are selected in ADR-0007. The following
 
 ### 7. Product scope and license
 
-- Choose initial release license: permissive (e.g. Apache-2.0) versus network-copyleft (e.g. AGPL-3.0), considering client, server, SDK, and hosted service.
-- Decide whether all components share one license or use separate licenses.
+- Resolved in ADR-0008: Apache-2.0 across the entire repository, with DCO sign-off for contributions. Revisit only if a dual-licensing or separate-component licensing arrangement is introduced.
 - Define contribution policy and CLA/DCO stance.
 
 ## P1 — Resolve during MVP validation
@@ -115,7 +114,7 @@ The key hierarchy and recovery direction are selected in ADR-0007. The following
 | Ownership           | Exportable, portable, self-hostable; no vendor lock-in                           | Product principle                                                    |
 | AI context sharing  | Relevant, scoped, permission-filtered                                            | Requirement                                                          |
 | Stack               | TypeScript/pnpm, React/Vite, Hono, Postgres/Drizzle, WXT, Tauri later            | Accepted in ADR-0003                                                 |
-| License             | Not selected                                                                     | Open                                                                 |
+| License             | Apache-2.0                                                                       | Accepted in ADR-0008                                                 |
 
 ## How to close an open question
 

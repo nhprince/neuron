@@ -9,6 +9,18 @@ Thanks for your interest in NEURON. The project is currently in a documentation-
 3. Check `docs/OPEN_QUESTIONS.md` and existing ADRs before proposing a new technical direction.
 4. Open an issue or discussion for substantial changes so product and security implications can be reviewed.
 
+## License and sign-off
+
+NEURON is licensed under the Apache License 2.0. By contributing you agree that your work is submitted under those terms.
+
+Every commit in a pull request must carry a `Signed-off-by` line:
+
+```
+Signed-off-by: Your Name <your.email@example.com>
+```
+
+Use `git commit -s` to add it. The sign-off records that you have the right to contribute this code under the Apache License 2.0, under the terms of the [Developer Certificate of Origin](https://developercertificate.org). This is a lightweight alternative to a contributor license agreement: no extra rights are transferred, so contributions stay frictionless.
+
 ## Contribution principles
 
 - Keep the product provider-neutral.
@@ -93,5 +105,6 @@ pnpm format:check
 - `apps/web`: React/Vite dashboard shell.
 - `packages/contracts`: shared Zod schemas and types.
 - `packages/memory-core`: provider-neutral memory domain logic.
+- `packages/sync-core`: ciphertext-only sync transport port and adapters.
 
 Do not add Cloudflare-specific imports to `packages/*`. Runtime/platform adapters belong in `apps/*` or a dedicated adapter package.
