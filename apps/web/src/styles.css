@@ -3920,3 +3920,228 @@ button:disabled {
 .activity-foot a:hover {
   color: var(--ink);
 }
+
+/* Connections -------------------------------------------------------------- */
+.page-title {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: clamp(28px, 3vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -1.4px;
+}
+
+.page-lede {
+  max-width: 64ch;
+  margin: 0 0 22px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.connections-honesty {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 22px;
+  padding: 15px 18px;
+  border: 1px solid var(--warning-soft);
+  border-radius: 12px;
+  background: var(--warning-soft);
+}
+
+.connections-honesty-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--warning);
+}
+
+.connections-honesty strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.connections-honesty p {
+  max-width: 78ch;
+  margin: 0;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.connection-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 17px 19px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.connection-form-field {
+  display: grid;
+  gap: 7px;
+  flex: 1;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.connection-form-field input {
+  height: 42px;
+  padding: 0 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 450;
+}
+
+.connection-form-field input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--focus);
+}
+
+.connection-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 11px 14px;
+  border: 1px solid var(--success-soft);
+  border-radius: 10px;
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 12px;
+}
+
+.connection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 13px;
+}
+
+.connection-card {
+  display: grid;
+  gap: 15px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+}
+
+.connection-card-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.connection-card-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text-muted);
+}
+
+.connection-card-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.connection-card-title strong {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.connection-card-id {
+  display: block;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--text-subtle);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.connection-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--text-meta);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.connection-state--connected,
+.connection-state--syncing {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.connection-state--needs-attention {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.connection-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px 16px;
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--border-soft);
+}
+
+.connection-stats dt {
+  color: var(--text-meta);
+  font-size: 11px;
+}
+
+.connection-stats dd {
+  margin: 3px 0 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.connection-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.connection-card-actions .button {
+  min-height: 34px;
+  padding: 0 11px;
+  font-size: 11px;
+}
+
+@media (max-width: 680px) {
+  .connection-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .connection-stats {
+    grid-template-columns: 1fr;
+  }
+}

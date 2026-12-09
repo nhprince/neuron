@@ -69,7 +69,7 @@ function OverviewPage({ apiState }: { apiState: ApiState }) {
       <PageHeading
         eyebrow="YOUR PERSONAL MEMORY"
         title="A little more continuity."
-        description="Your knowledge, preferences, and projects — ready to stay connected."
+        description="Your knowledge, preferences, and projects â€” ready to stay connected."
         action={
           <a className="button button-primary" href="/app/memory">
             Explore memory <Icon name="arrow-right" size={16} />
@@ -215,9 +215,9 @@ function OverviewPage({ apiState }: { apiState: ApiState }) {
                       <span>
                         {kindLabels[memory.kind] ?? memory.kind}
                         {memory.scope.type === "project"
-                          ? ` · Project · ${memory.scope.projectId}`
-                          : " · Personal memory"}
-                        {" · "}
+                          ? ` Â· Project Â· ${memory.scope.projectId}`
+                          : " Â· Personal memory"}
+                        {" Â· "}
                         {shortDate(memory.updatedAt)}
                       </span>
                     </div>
@@ -297,75 +297,6 @@ function OverviewPage({ apiState }: { apiState: ApiState }) {
   );
 }
 
-function ConnectionsPage() {
-  return (
-    <>
-      <PageHeading
-        eyebrow="YOUR AI TOOLKIT"
-        title="Connections"
-        description="Choose which supported tools can contribute to or retrieve your memory."
-      />
-      <div className="page-notice">
-        <span className="notice-icon">
-          <Icon name="info" size={17} />
-        </span>
-        <p>
-          <strong>No assistant integrations are connected.</strong> Provider adapters and their
-          permission flows are not implemented in this build. We will only show a connection as
-          available after its capabilities have been verified.
-        </p>
-      </div>
-      <section className="capability-intro">
-        <div>
-          <span className="capability-mark">
-            <Icon name="connections" size={21} />
-          </span>
-        </div>
-        <div>
-          <h2>One connection can have different capabilities.</h2>
-          <p>
-            NEURON will show capture and context retrieval separately, so you know exactly what each
-            integration can do.
-          </p>
-        </div>
-      </section>
-      <div className="capability-grid">
-        <article className="capability-card">
-          <span className="capability-icon">
-            <Icon name="download" size={18} />
-          </span>
-          <h3>Capture information</h3>
-          <p>Receive selected or supported conversation information with permission.</p>
-          <span className="capability-state">Not available yet</span>
-        </article>
-        <article className="capability-card">
-          <span className="capability-icon">
-            <Icon name="search" size={18} />
-          </span>
-          <h3>Retrieve context</h3>
-          <p>Provide relevant memory to an assistant when an authorized request is made.</p>
-          <span className="capability-state">Not available yet</span>
-        </article>
-        <article className="capability-card">
-          <span className="capability-icon">
-            <Icon name="activity" size={18} />
-          </span>
-          <h3>Background activity</h3>
-          <p>Understand when an integration is active, paused, or needs attention.</p>
-          <span className="capability-state">Not available yet</span>
-        </article>
-      </div>
-      <div className="memory-empty-panel compact-empty">
-        <EmptyState
-          icon="connections"
-          title="Your connected tools will appear here"
-          description="Connection setup will become available when a supported provider adapter is ready."
-        />
-      </div>
-    </>
-  );
-}
-
 function PrivacyPage() {
   return (
     <>
@@ -438,4 +369,4 @@ function PrivacyPage() {
   );
 }
 
-export { OverviewPage, ConnectionsPage, PrivacyPage };
+export { OverviewPage, PrivacyPage };

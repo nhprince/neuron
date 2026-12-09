@@ -60,6 +60,9 @@ importers:
       '@neuron/memory-core':
         specifier: workspace:*
         version: link:../../packages/memory-core
+      '@neuron/sync-core':
+        specifier: workspace:*
+        version: link:../../packages/sync-core
       react:
         specifier: ^19.2.0
         version: 19.3.1

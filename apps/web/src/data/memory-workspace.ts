@@ -21,3 +21,10 @@ export const memoryService = new MemoryManagementService(memoryRepository);
 
 /** The raw store, for callers that need to ingest source events. */
 export const memoryStore = workspace.store;
+
+/**
+ * Idempotent upsert used by the sync path, re-exported so callers do not reach
+ * through to the repository's internals.
+ */
+export const upsertMemoryRecord = (record: Parameters<typeof memoryStore.upsertRecord>[0]) =>
+  memoryStore.upsertRecord(record);
