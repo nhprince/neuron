@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { MemoryItem } from "@neuron/contracts";
-import { createMemoryPreviewService } from "../dev/memory-preview";
+import { memoryService } from "../data/memory-workspace";
 import { EmptyState, Icon, PageHeading, StatusDot, type ApiState } from "../components/ui";
 
 const kindLabels: Record<string, string> = {
@@ -34,7 +34,7 @@ function shortDate(value: string): string {
 function OverviewPage({ apiState }: { apiState: ApiState }) {
   // Real domain service over the synthetic preview records, the same one the
   // Memory Library uses. Counts and activity are computed, never hardcoded.
-  const [service] = useState(() => createMemoryPreviewService());
+
   const [total, setTotal] = useState<number | null>(null);
   const [candidates, setCandidates] = useState(0);
   const [recent, setRecent] = useState<MemoryItem[]>([]);
@@ -42,7 +42,7 @@ function OverviewPage({ apiState }: { apiState: ApiState }) {
 
   useEffect(() => {
     let active = true;
-    void service
+    void memoryService
       .listMemories({ limit: 100 })
       .then((memories) => {
         if (!active) return;
@@ -60,7 +60,7 @@ function OverviewPage({ apiState }: { apiState: ApiState }) {
     return () => {
       active = false;
     };
-  }, [service]);
+  }, []);
 
   const hasMemories = (total ?? 0) > 0;
 
@@ -129,7 +129,7 @@ function OverviewPage({ apiState }: { apiState: ApiState }) {
                 <Icon name="memory" size={19} />
               </span>
               <span className="quiet-tag">
-                {total === null ? "LOADING" : `${total} DEMO RECORDS`}
+                {total === null ? "LOADING" : `${total} STORED LOCALLY`}
               </span>
             </div>
             <h3>Memory library</h3>

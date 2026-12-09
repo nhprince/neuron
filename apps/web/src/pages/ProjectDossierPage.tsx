@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { MemoryItem, ContextRequest } from "@neuron/contracts";
 import { buildContextPacket, buildProjectDossier } from "@neuron/memory-core";
-import { getMemoryPreviewRecords } from "../dev/memory-preview";
+import { memoryRepository } from "../data/memory-workspace";
 import { EmptyState, Icon, PageHeading } from "../components/ui";
 
 function dateLabel(value: string): string {
@@ -70,7 +70,8 @@ export default function ProjectDossierPage({ projectId }: { projectId: string })
 
   useEffect(() => {
     let active = true;
-    void getMemoryPreviewRecords()
+    void memoryRepository
+      .listMemories()
       .then((next) => {
         if (active) setRecords(next);
       })
@@ -199,14 +200,14 @@ export default function ProjectDossierPage({ projectId }: { projectId: string })
       <div className="dossier-preview-notice">
         <Icon name="info" size={16} />
         <div>
-          <strong>Interactive dossier preview</strong>
+          <strong>Assembled from memories stored in this browser</strong>
           <p>
-            This page is assembled from synthetic memory records using NEURON's project-dossier and
-            context-packing logic. It is not a persisted user project and no context is sent to an
+            This page groups the records that persist locally using NEURON's project-dossier and
+            context-packing logic. It is unencrypted browser storage, and no context is sent to an
             assistant.
           </p>
         </div>
-        <span>DEMO DATA</span>
+        <span>LOCAL · UNENCRYPTED</span>
       </div>
 
       <section className="dossier-hero">
