@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import type { MemoryItem, MemoryKind, MemoryLifecycle } from "@neuron/contracts";
-import { createMemoryPreviewService } from "../dev/memory-preview";
+import { memoryService } from "../data/memory-workspace";
 import { EmptyState, Icon, PageHeading } from "../components/ui";
 
 type StatusFilter = "all" | MemoryLifecycle;
@@ -75,7 +75,6 @@ function scopeLabel(memory: MemoryItem): string {
 }
 
 export default function MemoryLibraryPage() {
-  const [service] = useState(() => createMemoryPreviewService());
   const [memories, setMemories] = useState<MemoryItem[]>([]);
   const [totalCount, setTotalCount] = useState(0);
   const [candidateCount, setCandidateCount] = useState(0);
@@ -99,8 +98,8 @@ export default function MemoryLibraryPage() {
       limit: 100
     };
     const [next, all] = await Promise.all([
-      service.searchMemories(query, options),
-      service.listMemories({ limit: 100 })
+      memoryService.searchMemories(query, options),
+      memoryService.listMemories({ limit: 100 })
     ]);
     setMemories(next);
     setTotalCount(all.length);
@@ -109,7 +108,7 @@ export default function MemoryLibraryPage() {
       next.some((memory) => memory.id === current) ? current : (next[0]?.id ?? null)
     );
     return next;
-  }, [kindFilter, query, service, statusFilter]);
+  }, [kindFilter, query, statusFilter]);
 
   useEffect(() => {
     let active = true;
@@ -121,8 +120,8 @@ export default function MemoryLibraryPage() {
           limit: 100
         };
         const [next, all] = await Promise.all([
-          service.searchMemories(query, options),
-          service.listMemories({ limit: 100 })
+          memoryService.searchMemories(query, options),
+          memoryService.listMemories({ limit: 100 })
         ]);
         if (!active) return;
         setMemories(next);
@@ -139,7 +138,7 @@ export default function MemoryLibraryPage() {
     return () => {
       active = false;
     };
-  }, [kindFilter, query, service, statusFilter]);
+  }, [kindFilter, query, statusFilter]);
 
   const selected = memories.find((memory) => memory.id === selectedId) ?? null;
 
@@ -177,7 +176,7 @@ export default function MemoryLibraryPage() {
     if (!selected) return;
     await runOperation(
       () =>
-        service.updateMemory(selected.id, selected.version, {
+        memoryService.updateMemory(selected.id, selected.version, {
           title: draftTitle,
           content: draftContent,
           tags: draftTags.split(",")
@@ -206,19 +205,19 @@ export default function MemoryLibraryPage() {
         }
       />
 
-      <div className="memory-preview-notice">
-        <span className="memory-preview-notice-icon">
+      <div className="memory-preview-note">
+        <span className="memory-preview-note-icon">
           <Icon name="info" size={16} />
         </span>
         <div>
-          <strong>Interactive development preview</strong>
+          <strong>Stored on this device, and not encrypted yet</strong>
           <p>
-            These are synthetic examples. Changes work through NEURON's memory-management service,
-            but they live only in this page session and reset on refresh. No personal data is
-            stored.
+            These memories persist in this browser and survive a reload. They are stored as plain
+            text in browser storage: clearing site data clears them, and anyone with access to this
+            browser profile can read them. Encryption is waiting on a security review.
           </p>
         </div>
-        <span className="memory-preview-label">DEMO DATA</span>
+        <span className="memory-preview-label">LOCAL · UNENCRYPTED</span>
       </div>
 
       <div className="memory-library-toolbar">
@@ -388,7 +387,7 @@ export default function MemoryLibraryPage() {
                       type="button"
                       onClick={() =>
                         void runOperation(
-                          () => service.approveMemory(selected.id, selected.version),
+                          () => memoryService.approveMemory(selected.id, selected.version),
                           "Memory approved. Its original evidence classification is unchanged."
                         )
                       }
@@ -402,7 +401,7 @@ export default function MemoryLibraryPage() {
                         type="button"
                         onClick={() =>
                           void runOperation(
-                            () => service.confirmMemory(selected.id, selected.version),
+                            () => memoryService.confirmMemory(selected.id, selected.version),
                             "Memory confirmed by the user."
                           )
                         }
@@ -419,7 +418,7 @@ export default function MemoryLibraryPage() {
                     type="button"
                     onClick={() =>
                       void runOperation(
-                        () => service.restoreMemory(selected.id, selected.version),
+                        () => memoryService.restoreMemory(selected.id, selected.version),
                         "Memory restored to active status."
                       )
                     }
@@ -434,7 +433,7 @@ export default function MemoryLibraryPage() {
                     type="button"
                     onClick={() =>
                       void runOperation(
-                        () => service.archiveMemory(selected.id, selected.version),
+                        () => memoryService.archiveMemory(selected.id, selected.version),
                         "Memory archived."
                       )
                     }
@@ -633,7 +632,7 @@ export default function MemoryLibraryPage() {
                 type="button"
                 onClick={() =>
                   void runOperation(
-                    () => service.deleteMemory(selected.id, selected.version),
+                    () => memoryService.deleteMemory(selected.id, selected.version),
                     "Memory deletion tombstone created in this preview."
                   )
                 }
