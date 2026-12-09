@@ -42,6 +42,24 @@ jobs:
       - name: Build
         run: pnpm build
 
+  python-reference-vectors:
+    name: Protocol vectors in an independent implementation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install verification dependencies
+        run: pip install -r scripts/protocol-v1-reference-python/requirements.txt
+
+      - name: Reproduce Protocol V1 vectors independently
+        run: python scripts/protocol-v1-reference-python/verify_protocol_v1.py
+
   browser-vectors:
     name: Protocol vectors in Chromium, Firefox and WebKit
     runs-on: ubuntu-latest

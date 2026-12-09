@@ -1,0 +1,4 @@
+# Independent cross-verification of Protocol V1. Only AES-256-GCM comes from a
+# third-party library; HKDF, HMAC and JCS are implemented from their RFCs.
+# This is verification tooling, not a runtime dependency of the application.
+pycryptodome==3.24.0
