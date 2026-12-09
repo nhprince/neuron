@@ -6,3 +6,5 @@ export * from "./management.js";
 export * from "./store.js";
 
 export * from "./rule-based-extractor.js";
+
+export * from "./structured-extractor.js";
