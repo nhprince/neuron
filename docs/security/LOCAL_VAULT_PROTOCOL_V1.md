@@ -276,6 +276,13 @@ The integrated vector uses intentionally predictable synthetic values. It proves
 
 This V1 specification requires independent review before code implementation. In particular, review the random one-use DEK/wrap-key assumptions, GCM usage bounds, HKDF context construction, deterministic token leakage, recovery UX, BIP-39 entropy handling, header exposure, and the exact AAD format.
 
+Two defects found by self-audit against the review checklist remain open and should be closed before or alongside the independent review:
+
+- The lookup-token message layout is easy to misread as carrying a second NUL separator; it carries exactly one. See SELF-1 in the self-audit. State the layout as a single byte sequence with a worked hex example.
+- The `sourceEventStorageKey` tuple is defined by reference to `JSON.stringify`, whose escaping is not identical to the JCS rules being cited, notably for U+2028 and U+2029. See SELF-2. Specify the escape set directly, and add a tuple vector containing those characters.
+
+An epoch-rotation test required by §11 item 11 is also absent. See SELF-3.
+
 - [RFC 5869 — HKDF](https://www.rfc-editor.org/rfc/rfc5869.html)
 - [RFC 4231 — HMAC test vectors](https://www.rfc-editor.org/rfc/rfc4231.html)
 - [RFC 8785 — JSON Canonicalization Scheme](https://www.rfc-editor.org/rfc/rfc8785.html)

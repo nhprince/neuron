@@ -62,6 +62,14 @@ The reviewer should have practical experience with cryptographic protocol design
 
 Review the machine-readable vectors and the test code. Reproduce the results independently rather than trusting the committed outputs.
 
+Evidence currently available, all reproduced from the specification rather than from each other:
+
+- `packages/local-vault/src/protocol-v1-vectors.test.ts` — Node Web Crypto, 5 tests.
+- `scripts/verify-local-vault-v1-browsers.mjs` — Playwright-pinned Chromium, Firefox and WebKit, 11 checks in each engine.
+- `scripts/protocol-v1-reference-python/verify_protocol_v1.py` — an independent third implementation. HKDF and HMAC hand-rolled from RFC 5869/4231, AES-256-GCM via pycryptodome, RFC 8785 JCS implemented locally. 38 checks, including packed NVM1 and NVR1 bytes and the fail-closed cases. Runs in CI.
+
+A self-audit against this checklist exists at [PROTOCOL_V1_SELF_AUDIT_2026-12-09.md](PROTOCOL_V1_SELF_AUDIT_2026-12-09.md). It is explicitly **not** an independent review and does not satisfy the release gate; read it as preparation, and re-derive its findings rather than trusting them.
+
 - RFC 5869 HKDF-SHA-256 test case 1.
 - RFC 4231 HMAC-SHA-256 test case 1.
 - NIST SP 800-38D AES-256-GCM test case 14.
