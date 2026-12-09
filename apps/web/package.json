@@ -11,8 +11,9 @@
   "dependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "@neuron/contracts": "workspace:*",
     "@neuron/memory-core": "workspace:*",
-    "@neuron/contracts": "workspace:*"
+    "@neuron/sync-core": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^19.2.2",

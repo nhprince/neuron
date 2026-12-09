@@ -248,6 +248,28 @@ export class LocalMemoryRepository implements MemoryStore, MemoryRepository {
     await this.store.put(updated);
     return true;
   }
+
+  /**
+   * Idempotent upsert for records arriving from a sync peer.
+   *
+   * compareAndSwap cannot create a record - it needs a current version to
+   * compare against - so a record new to this store had no way in. This is the
+   * write path a pulled record takes. A record already present with identical
+   * content is a no-op, and one present with different content is refused rather
+   * than overwritten, which is what lets the synchroniser report a conflict.
+   */
+  async upsertRecord(record: MemoryItem): Promise<"accepted" | "duplicate" | "conflict"> {
+    await this.seed();
+    const existing = await this.store.get(record.id);
+    if (!existing) {
+      await this.store.put(record);
+      return "accepted";
+    }
+    if (existing.version === record.version && existing.updatedAt === record.updatedAt) {
+      return "duplicate";
+    }
+    return "conflict";
+  }
 }
 
 /**

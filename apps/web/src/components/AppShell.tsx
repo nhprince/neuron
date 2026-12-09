@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { AppSidebar, MobileNav } from "./AppNavigation";
 import { Icon, navItems, StatusDot, type ApiState, type Page } from "./ui";
-import { ConnectionsPage, OverviewPage, PrivacyPage } from "../pages/WorkspacePages";
+import { ConnectionsPage } from "../pages/ConnectionsPage";
+import { OverviewPage, PrivacyPage } from "../pages/WorkspacePages";
 import MemoryLibraryPage from "../pages/MemoryLibraryPage";
 import ProjectDossierPage from "../pages/ProjectDossierPage";
 
