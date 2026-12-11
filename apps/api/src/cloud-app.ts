@@ -1,0 +1,244 @@
+import { createHash, randomBytes, randomUUID } from "node:crypto";
+import {
+  cloudSourceEventSchema,
+  connectorRegistrationSchema,
+  type ConnectorScope
+} from "@neuron/contracts";
+import {
+  CloudIngestionError,
+  CloudIngestionService,
+  ConnectorService,
+  type CloudDatabase
+} from "@neuron/db";
+import { sql } from "drizzle-orm";
+import { Hono } from "hono";
+import type { BetterAuth } from "./auth.js";
+
+interface CloudVariables {
+  accountId: string;
+  connectorId: string;
+  credentialId: string;
+}
+
+export interface CloudAppDependencies {
+  auth: BetterAuth;
+  db: CloudDatabase;
+  idFactory?(kind: string): string;
+  secretFactory?(): string;
+  clock?(): Date;
+}
+
+function hashSecret(secret: string): string {
+  return createHash("sha256").update(secret, "utf8").digest("hex");
+}
+
+function jsonError(
+  context: {
+    json: (body: { error: { code: string; message: string } }, status?: number) => Response;
+  },
+  code: string,
+  message: string,
+  status: number
+) {
+  return context.json({ error: { code, message } }, status);
+}
+
+export function createCloudApp(dependencies: CloudAppDependencies) {
+  const idFactory = dependencies.idFactory ?? ((kind: string) => `${kind}-${randomUUID()}`);
+  const secretFactory =
+    dependencies.secretFactory ?? (() => `nrn_conn_${randomBytes(32).toString("base64url")}`);
+  const clock = dependencies.clock ?? (() => new Date());
+  const connectorService = new ConnectorService(dependencies.db, { idFactory, clock });
+  const ingestionService = new CloudIngestionService(dependencies.db, { idFactory, clock });
+  const app = new Hono<{ Variables: CloudVariables }>();
+
+  app.get("/", (context) =>
+    context.json({
+      name: "NEURON Cloud API",
+      tagline: "One memory. Every intelligence.",
+      status: "cloud-foundation"
+    })
+  );
+
+  app.get("/health", async (context) => {
+    try {
+      await dependencies.db.execute(sql`select 1 as ok`);
+      return context.json({
+        ok: true,
+        service: "neuron-cloud-api",
+        version: "0.1.0",
+        timestamp: clock().toISOString()
+      });
+    } catch {
+      return context.json({ ok: false, service: "neuron-cloud-api" }, 503);
+    }
+  });
+
+  app.get("/v1/capabilities", (context) =>
+    context.json({
+      apiVersion: "v1",
+      phase: "cloud-foundation",
+      capabilities: {
+        authentication: true,
+        connectorRegistration: true,
+        rawCloudIngestion: true,
+        memoryExtraction: false,
+        memoryRetrieval: false,
+        hostedMcp: false,
+        providerIntegrations: []
+      },
+      note: "Raw cloud ingestion is durable and authenticated. Extraction, retrieval, hosted MCP, and verified provider connectors are still in progress. The initial cloud processes plaintext and does not claim E2EE."
+    })
+  );
+
+  app.on(["GET", "POST"], "/api/auth/*", (context) => dependencies.auth.handler(context.req.raw));
+
+  const requireDashboardUser = async (
+    context: {
+      req: { raw: Request };
+      set: (key: "accountId", value: string) => void;
+    },
+    next: () => Promise<void>
+  ) => {
+    const session = await dependencies.auth.api.getSession({
+      headers: context.req.raw.headers
+    });
+    if (!session) {
+      return jsonError(
+        context as never,
+        "AUTH_REQUIRED",
+        "Sign in to manage NEURON connectors.",
+        401
+      );
+    }
+    context.set("accountId", session.user.id);
+    await next();
+  };
+
+  app.use("/v1/account", requireDashboardUser);
+  app.use("/v1/connectors", requireDashboardUser);
+  app.use("/v1/connectors/*", requireDashboardUser);
+
+  app.get("/v1/account", async (context) => {
+    const accountId = context.get("accountId");
+    await connectorService.ensureAccount(accountId);
+    return context.json({ schemaVersion: 1, accountId });
+  });
+
+  app.post("/v1/connectors", async (context) => {
+    const body = await context.req.json().catch(() => null);
+    const parsed = connectorRegistrationSchema.safeParse(body);
+    if (!parsed.success) {
+      return jsonError(context, "INVALID_REQUEST", "The connector registration is malformed.", 400);
+    }
+
+    const secret = secretFactory();
+    const result = await connectorService.register(
+      context.get("accountId"),
+      parsed.data,
+      hashSecret(secret)
+    );
+    return context.json(
+      {
+        schemaVersion: 1,
+        connector: result.connector,
+        credential: {
+          ...result.credential,
+          secret,
+          note: "Store this credential securely. It is shown only once and stored only as a hash."
+        }
+      },
+      201
+    );
+  });
+
+  app.get("/v1/connectors", async (context) =>
+    context.json({
+      schemaVersion: 1,
+      connectors: await connectorService.list(context.get("accountId"))
+    })
+  );
+
+  app.delete("/v1/connectors/:id", async (context) => {
+    const revoked = await connectorService.revoke(
+      context.get("accountId"),
+      context.req.param("id")
+    );
+    if (!revoked) {
+      return jsonError(context, "NOT_FOUND", "The connector was not found.", 404);
+    }
+    return context.json({ schemaVersion: 1, revoked: true });
+  });
+
+  const requireConnectorScope = (scope: ConnectorScope) =>
+    async function (
+      context: {
+        req: { header(name: string): string | undefined };
+        set: {
+          (key: "accountId", value: string): void;
+          (key: "connectorId", value: string): void;
+          (key: "credentialId", value: string): void;
+        };
+      },
+      next: () => Promise<void>
+    ) {
+      const authorization = context.req.header("authorization");
+      const secret = authorization?.startsWith("Bearer nrn_conn_")
+        ? authorization.slice("Bearer ".length)
+        : null;
+      const authenticated = secret
+        ? await connectorService.authenticate(hashSecret(secret), scope)
+        : null;
+      if (!authenticated) {
+        return jsonError(
+          context as never,
+          "CONNECTOR_UNAUTHORIZED",
+          "A valid connector credential with the required scope is needed.",
+          401
+        );
+      }
+      context.set("accountId", authenticated.accountId);
+      context.set("connectorId", authenticated.connectorId);
+      context.set("credentialId", authenticated.credentialId);
+      await next();
+    };
+
+  app.use("/v1/ingest", requireConnectorScope("capture:write"));
+
+  app.post("/v1/ingest", async (context) => {
+    const body = await context.req.json().catch(() => null);
+    const parsed = cloudSourceEventSchema.safeParse(body);
+    if (!parsed.success) {
+      return jsonError(context, "INVALID_REQUEST", "The source event is malformed.", 400);
+    }
+
+    try {
+      const receipt = await ingestionService.ingest({
+        accountId: context.get("accountId"),
+        connectorId: context.get("connectorId"),
+        event: parsed.data
+      });
+      return context.json(receipt, receipt.status === "stored" ? 201 : 200);
+    } catch (error) {
+      if (error instanceof CloudIngestionError) {
+        const status = error.code === "IDEMPOTENCY_CONFLICT" ? 409 : 403;
+        return jsonError(context, error.code, "The source event could not be accepted.", status);
+      }
+      throw error;
+    }
+  });
+
+  app.notFound((context) =>
+    jsonError(context, "NOT_FOUND", "The requested API route does not exist.", 404)
+  );
+
+  app.onError((error, context) => {
+    // Never log request bodies, source content, credentials, or authorization headers.
+    console.error("Unhandled cloud API error", { name: error.name });
+    return jsonError(context, "INTERNAL_ERROR", "An unexpected error occurred.", 500);
+  });
+
+  return app;
+}
+
+export type CloudAppType = ReturnType<typeof createCloudApp>;

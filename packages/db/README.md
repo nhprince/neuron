@@ -12,6 +12,7 @@ Do not write operational logs containing source text, memory content, access tok
 
 - `accounts`: application-owned account identity.
 - `connectors`: provider/surface installations, verified capabilities, status, and revocation.
+- `connector_credentials`: scoped SHA-256 credential hashes, expiry, last-use, and revocation; never plaintext secrets.
 - `projects`: user-owned project identities.
 - `conversations`: provider conversations and connector-supplied project hints.
 - `source_messages`: canonical raw messages, content hashes, and provider-scoped idempotency keys.

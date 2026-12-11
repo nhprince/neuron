@@ -50,6 +50,19 @@ export const cloudIngestionReceiptSchema = z.object({
   acceptedAt: z.string().datetime({ offset: true })
 });
 
+export const connectorScopeSchema = z.enum(["capture:write", "context:read"]);
+
+/** Dashboard-initiated connector registration. Capabilities are verified separately. */
+export const connectorRegistrationSchema = z.object({
+  providerId: cloudIdSchema,
+  surface: cloudIdSchema,
+  installationId: cloudIdSchema,
+  adapterVersion: z.string().min(1).max(100),
+  scopes: z.array(connectorScopeSchema).min(1).default(["capture:write"])
+});
+
+export type ConnectorScope = z.infer<typeof connectorScopeSchema>;
+export type ConnectorRegistration = z.infer<typeof connectorRegistrationSchema>;
 export type CloudProjectHint = z.infer<typeof cloudProjectHintSchema>;
 export type CloudSourceEvent = z.infer<typeof cloudSourceEventSchema>;
 export type CloudIngestionCommand = z.infer<typeof cloudIngestionCommandSchema>;

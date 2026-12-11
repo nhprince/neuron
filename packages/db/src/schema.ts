@@ -1,6 +1,7 @@
 import type {
   CloudProjectHint,
   CloudSourceEvent,
+  ConnectorScope,
   EpistemicStatus,
   MemoryKind,
   MemoryLifecycle,
@@ -71,6 +72,35 @@ export const connectors = pgTable(
       table.installationId
     ),
     accountLookup: index("connectors_account_idx").on(table.accountId)
+  })
+);
+
+/** Only credential hashes are stored. Plaintext connector secrets are returned once by the API. */
+export const connectorCredentials = pgTable(
+  "connector_credentials",
+  {
+    id: text("id").notNull(),
+    accountId: text("account_id").notNull(),
+    connectorId: text("connector_id").notNull(),
+    secretHash: text("secret_hash").notNull(),
+    scopes: jsonb("scopes").$type<ConnectorScope[]>().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    lastUsedAt: timestamp("last_used_at", { withTimezone: true }),
+    expiresAt: timestamp("expires_at", { withTimezone: true }),
+    revokedAt: timestamp("revoked_at", { withTimezone: true })
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.accountId, table.id] }),
+    connectorFk: foreignKey({
+      name: "connector_credentials_connector_fk",
+      columns: [table.accountId, table.connectorId],
+      foreignColumns: [connectors.accountId, connectors.id]
+    }).onDelete("cascade"),
+    secretLookup: uniqueIndex("connector_credentials_secret_uidx").on(table.secretHash),
+    connectorLookup: index("connector_credentials_connector_idx").on(
+      table.accountId,
+      table.connectorId
+    )
   })
 );
 
@@ -361,6 +391,7 @@ export const conversationProjects = pgTable(
 
 export type AccountRow = typeof accounts.$inferSelect;
 export type ConnectorRow = typeof connectors.$inferSelect;
+export type ConnectorCredentialRow = typeof connectorCredentials.$inferSelect;
 export type ConversationRow = typeof conversations.$inferSelect;
 export type SourceMessageRow = typeof sourceMessages.$inferSelect;
 export type ExtractionJobRow = typeof extractionJobs.$inferSelect;

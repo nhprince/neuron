@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
 import type { CloudIngestionCommand, CloudSourceEvent } from "@neuron/contracts";
 import { and, eq } from "drizzle-orm";
@@ -8,7 +8,7 @@ import type { CloudDatabase } from "./ingestion.js";
 import { CloudIngestionService } from "./ingestion.js";
 import { accounts, connectors, conversations, extractionJobs, sourceMessages } from "./schema.js";
 
-const migrationUrl = new URL("../migrations/0000_legal_quasar.sql", import.meta.url);
+const migrationsUrl = new URL("../migrations/", import.meta.url);
 const NOW = new Date("2026-12-11T12:00:00.000Z");
 
 function event(overrides: Partial<CloudSourceEvent> = {}): CloudSourceEvent {
@@ -47,8 +47,12 @@ describe("CloudIngestionService", () => {
 
   beforeEach(async () => {
     const client = new PGlite();
-    const migration = await readFile(migrationUrl, "utf8");
-    await client.exec(migration);
+    const migrationFiles = (await readdir(migrationsUrl))
+      .filter((file) => file.endsWith(".sql"))
+      .sort();
+    for (const file of migrationFiles) {
+      await client.exec(await readFile(new URL(file, migrationsUrl), "utf8"));
+    }
     // PGlite and node-postgres expose the same Drizzle PG operations used here.
     // The production adapter remains node-postgres; this tests real SQL/migrations.
     db = drizzle(client) as unknown as CloudDatabase;

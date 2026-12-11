@@ -1,6 +1,6 @@
 # Contributing to NEURON
 
-Thanks for your interest in NEURON. The project is currently in a documentation-first discovery phase.
+Thanks for your interest in NEURON. The project is implementing its cloud-first personal MVP. Read the cloud-first master plan and ADR-0009 before proposing architecture changes.
 
 ## Before contributing
 
@@ -51,7 +51,7 @@ Changes involving encryption, keys, authentication, device registration, permiss
 
 ## Development status
 
-No production stack has been selected yet. Do not introduce a framework or infrastructure dependency as if it were already approved. Propose material stack choices with a short ADR or technical spike first.
+ADR-0009 selects the initial cloud stack and connector strategy. Do not return to the paused local-vault/E2EE track or introduce a conflicting runtime without a new ADR. The initial cloud processes plaintext and must not be described as E2EE or zero knowledge.
 
 ---
 
@@ -74,6 +74,13 @@ pnpm install
 If pnpm is not available and you use Corepack, enabling its shims may require an elevated terminal because Node is often installed under `C:\\Program Files\\nodejs`. A Corepack `EPERM` error does not mean the repository or pnpm install is broken.
 
 ## Run locally
+
+Copy `.env.example` to `.env`, configure PostgreSQL and a new Better Auth secret, then apply both schema families:
+
+```bash
+pnpm --filter @neuron/db db:migrate
+pnpm --filter @neuron/api auth:migrate
+```
 
 Start the API and dashboard together:
 

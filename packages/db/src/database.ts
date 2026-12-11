@@ -10,7 +10,11 @@ export interface CloudDatabaseHandle {
 
 /** Standard Node PostgreSQL adapter used by the cloud API and worker. */
 export function createCloudDatabase(connectionString: string): CloudDatabaseHandle {
-  const pool = new Pool({ connectionString });
+  return createCloudDatabaseFromPool(new Pool({ connectionString }));
+}
+
+/** Share a pool with Better Auth instead of opening two pools per API process. */
+export function createCloudDatabaseFromPool(pool: Pool): CloudDatabaseHandle {
   return {
     db: drizzle(pool),
     pool,
