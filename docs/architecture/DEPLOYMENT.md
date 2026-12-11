@@ -1,5 +1,7 @@
 # NEURON — Deployment Guide
 
+> **2026-12-11:** ADR-0009 selects a portable Node.js API/background worker and Neon PostgreSQL for the first cloud deployment. Cloudflare Workers is optional future infrastructure and R2 remains unapproved. Update the concrete provider/domain sections after the owner selects the initial host.
+
 ## Current stage
 
 The API and dashboard scaffold can be built locally. The cloud deployment resources have not yet been provisioned. Do not assume a live site or production database exists.

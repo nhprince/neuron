@@ -1,6 +1,8 @@
 # NEURON — Integration Strategy
 
-**Status:** Proposed; provider capability matrix must be validated continuously.
+**Status:** Historical integration principles; the active researched capability register is [CONNECTOR_STRATEGY.md](CONNECTOR_STRATEGY.md).
+
+> The initial sequence is Codex and Claude Code lifecycle hooks, then OpenCode and hosted MCP, followed by the broader coding-assistant register and browser adapters. All unimplemented integrations remain planned/unknown rather than supported.
 
 ## 1. Why multiple integration methods are necessary
 

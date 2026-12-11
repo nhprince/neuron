@@ -1,6 +1,8 @@
 # NEURON — Roadmap
 
-**Status:** Proposed sequence; estimates intentionally omitted until scope and platform tests are complete.
+**Status:** Historical discovery roadmap; the accepted execution sequence is [CLOUD_FIRST_MASTER_PLAN.md](CLOUD_FIRST_MASTER_PLAN.md).
+
+> The cloud walking skeleton comes first, followed by the Codex → Claude Code automatic proof, OpenCode and hosted MCP, the major coding-assistant adapter register, browser connectors, and public-readiness work. The staged local-encryption-first sequence below is retained for historical context.
 
 ## Guiding strategy
 

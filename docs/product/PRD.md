@@ -1,10 +1,12 @@
 # NEURON — Product Requirements Document (PRD)
 
 **Version:** 0.1  
-**Status:** Draft for discovery  
+**Status:** Historical discovery requirements; cloud-first implementation is defined in [CLOUD_FIRST_MASTER_PLAN.md](CLOUD_FIRST_MASTER_PLAN.md)
 **Product name:** NEURON  
 **Product category:** Universal AI memory layer  
 **Primary outcome:** Persistent, portable context across supported AI assistants
+
+> **2026-12-11 direction update:** the initial product uses cloud-canonical storage and cloud processing rather than local-only encrypted storage. Codex and Claude Code form the first automatic proof, with OpenCode required in the initial coding-assistant release. Where this draft conflicts with the accepted master plan or ADR-0009, those newer documents take precedence.
 
 ## 1. Executive summary
 

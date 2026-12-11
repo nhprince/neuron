@@ -2,6 +2,31 @@
 
 This document is the active list of assumptions that still require validation. Resolve material items through a decision, experiment, or ADR.
 
+## Direction resolved on 2026-12-11
+
+- Cloud storage is canonical; local data is only tokens, cache, and pending outbox.
+- The initial cloud performs plaintext extraction and retrieval and does not claim E2EE/zero knowledge.
+- Codex and Claude Code are the first automatic proof; OpenCode is required in the initial coding-assistant release.
+- Hosted MCP provides broad tool-based compatibility, followed by major coding-assistant adapters and browser extensions.
+- The first runtime is portable Node.js + Neon PostgreSQL, not Workers-first.
+- Better Auth is the initial dashboard/OAuth-MCP/device-authorization direction.
+- The full implementation plan is `docs/product/CLOUD_FIRST_MASTER_PLAN.md`; the decision is ADR-0009.
+
+## Remaining P0 implementation questions
+
+1. Which exact model/provider and structured-output profile gives the best extraction cost, latency, and dossier quality?
+2. Which current OpenCode plugin API version should be pinned, and what exact events provide prompt/response capture and context injection?
+3. Which Node hosting provider/account and custom domain will serve the owner's first deployment?
+4. Which Better Auth social login and OAuth/MCP profile should be enabled for the first personal deployment?
+5. What extraction batching and consolidation intervals meet the continuity target without excessive model cost?
+6. What context latency budget should automatic hooks target, and when should they fail open without context?
+7. Which backup schedule and separate export destination satisfy the owner's durability requirement?
+8. After Codex, Claude Code, and OpenCode, which assistants in the coverage register does the owner use daily and prioritize next?
+
+## Earlier discovery questions
+
+The register below contains earlier local-first questions. Items about local key custody, Protocol V1, multi-device HPKE enrollment, and local-only persistence belong to the paused E2EE research track unless they also apply to conventional cloud security.
+
 ## P0 — Resolve before implementation choices are locked
 
 ### 1. Initial provider pair

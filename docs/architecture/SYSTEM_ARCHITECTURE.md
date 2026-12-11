@@ -1,7 +1,10 @@
 # NEURON — System Architecture
 
-**Status:** Proposed architecture for validation  
-**Architecture direction:** Hybrid trusted-client processing with optional encrypted cloud synchronization
+**Status:** Historical architecture proposal; superseded for the initial product by [ADR-0009](../decisions/ADR-0009-CLOUD-CANONICAL-MEMORY.md)
+
+**Current architecture direction:** Cloud-canonical storage and processing with capability-specific connectors, defined in [CLOUD_FIRST_MASTER_PLAN.md](../product/CLOUD_FIRST_MASTER_PLAN.md)
+
+> The trusted-client/E2EE material below is retained for future research. It is not the initial implementation architecture. Local replicas are not the canonical store, and the initial cloud does not claim E2EE.
 
 ## 1. Design objective
 
