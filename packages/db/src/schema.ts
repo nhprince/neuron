@@ -1,29 +1,28 @@
+import type {
+  CloudProjectHint,
+  CloudSourceEvent,
+  EpistemicStatus,
+  MemoryKind,
+  MemoryLifecycle,
+  Sensitivity,
+  SourceSegment
+} from "@neuron/contracts";
 import {
-  bigint,
-  bigserial,
-  customType,
+  doublePrecision,
   foreignKey,
   index,
   integer,
+  jsonb,
   pgTable,
   primaryKey,
-  smallint,
   text,
   timestamp,
   uniqueIndex
 } from "drizzle-orm/pg-core";
 
-const binary = customType<{ data: Uint8Array; driverData: Uint8Array }>({
-  dataType() {
-    return "bytea";
-  }
-});
-
 /**
- * Application-owned account identity.
- *
- * Authentication-provider tables are intentionally separate. The account ID
- * is an opaque identifier used by all NEURON-owned data.
+ * Application-owned account identity. Authentication-provider tables remain separate.
+ * IDs are supplied by the application/auth boundary rather than database-generated.
  */
 export const accounts = pgTable("accounts", {
   id: text("id").primaryKey(),
@@ -31,144 +30,339 @@ export const accounts = pgTable("accounts", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow()
 });
 
-/**
- * Device public keys are not secret. Private keys and plaintext vault keys
- * must never be written to this table.
- */
-export const devices = pgTable(
-  "devices",
+export type ConnectorCapability =
+  "automatic" | "tool_based" | "session_based" | "manual" | "unknown" | "unsupported";
+
+export const connectors = pgTable(
+  "connectors",
   {
     id: text("id").notNull(),
     accountId: text("account_id")
       .notNull()
       .references(() => accounts.id, { onDelete: "cascade" }),
-    label: text("label"),
-    publicKey: binary("public_key").notNull(),
-    keyAgreementVersion: smallint("key_agreement_version").notNull(),
-    enrolledAt: timestamp("enrolled_at", { withTimezone: true }).notNull().defaultNow(),
+    providerId: text("provider_id").notNull(),
+    surface: text("surface").notNull(),
+    installationId: text("installation_id").notNull(),
+    adapterVersion: text("adapter_version").notNull(),
+    captureCapability: text("capture_capability")
+      .$type<ConnectorCapability>()
+      .notNull()
+      .default("unknown"),
+    retrievalCapability: text("retrieval_capability")
+      .$type<ConnectorCapability>()
+      .notNull()
+      .default("unknown"),
+    status: text("status")
+      .$type<"active" | "paused" | "needs_attention" | "revoked">()
+      .notNull()
+      .default("active"),
+    capabilitiesVerifiedAt: timestamp("capabilities_verified_at", { withTimezone: true }),
     lastSeenAt: timestamp("last_seen_at", { withTimezone: true }),
-    revokedAt: timestamp("revoked_at", { withTimezone: true })
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow()
   },
   (table) => ({
     pk: primaryKey({ columns: [table.accountId, table.id] }),
-    accountLookup: index("devices_account_id_idx").on(table.accountId)
+    installation: uniqueIndex("connectors_installation_uidx").on(
+      table.accountId,
+      table.providerId,
+      table.surface,
+      table.installationId
+    ),
+    accountLookup: index("connectors_account_idx").on(table.accountId)
   })
 );
 
-/**
- * A vault-key envelope is encrypted for a specific recipient device.
- * The server may store and deliver this ciphertext but cannot unwrap it.
- */
-export const vaultKeyEnvelopes = pgTable(
-  "vault_key_envelopes",
+export const projects = pgTable(
+  "projects",
+  {
+    id: text("id").notNull(),
+    accountId: text("account_id")
+      .notNull()
+      .references(() => accounts.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    repositoryUri: text("repository_uri"),
+    summary: text("summary"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.accountId, table.id] }),
+    accountLookup: index("projects_account_idx").on(table.accountId)
+  })
+);
+
+export const conversations = pgTable(
+  "conversations",
   {
     id: text("id").notNull(),
     accountId: text("account_id").notNull(),
-    recipientDeviceId: text("recipient_device_id").notNull(),
-    keyEpoch: integer("key_epoch").notNull(),
-    envelopeVersion: smallint("envelope_version").notNull(),
-    ciphertext: binary("ciphertext").notNull(),
+    connectorId: text("connector_id").notNull(),
+    providerConversationId: text("provider_conversation_id").notNull(),
+    title: text("title"),
+    projectHint: jsonb("project_hint").$type<CloudProjectHint>(),
+    lastMessageAt: timestamp("last_message_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.accountId, table.id] }),
+    accountFk: foreignKey({
+      name: "conversations_account_fk",
+      columns: [table.accountId],
+      foreignColumns: [accounts.id]
+    }).onDelete("cascade"),
+    connectorFk: foreignKey({
+      name: "conversations_connector_fk",
+      columns: [table.accountId, table.connectorId],
+      foreignColumns: [connectors.accountId, connectors.id]
+    }).onDelete("cascade"),
+    providerConversation: uniqueIndex("conversations_provider_uidx").on(
+      table.accountId,
+      table.connectorId,
+      table.providerConversationId
+    ),
+    recentLookup: index("conversations_recent_idx").on(table.accountId, table.lastMessageAt)
+  })
+);
+
+/** Raw source text is canonical cloud data; derived memories never replace it. */
+export const sourceMessages = pgTable(
+  "source_messages",
+  {
+    id: text("id").notNull(),
+    accountId: text("account_id").notNull(),
+    conversationId: text("conversation_id").notNull(),
+    connectorId: text("connector_id").notNull(),
+    providerMessageId: text("provider_message_id"),
+    idempotencyKey: text("idempotency_key").notNull(),
+    contentHash: text("content_hash").notNull(),
+    role: text("role").$type<CloudSourceEvent["role"]>().notNull(),
+    segments: jsonb("segments").$type<SourceSegment[]>().notNull(),
+    textContent: text("text_content").notNull(),
+    occurredAt: timestamp("occurred_at", { withTimezone: true }).notNull(),
+    capturedAt: timestamp("captured_at", { withTimezone: true }).notNull(),
+    sourceUri: text("source_uri"),
+    adapterVersion: text("adapter_version").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
   },
   (table) => ({
     pk: primaryKey({ columns: [table.accountId, table.id] }),
-    recipientDeviceFk: foreignKey({
-      name: "vault_key_envelopes_device_fk",
-      columns: [table.accountId, table.recipientDeviceId],
-      foreignColumns: [devices.accountId, devices.id]
-    }),
-    recipientDeviceLookup: index("vault_key_envelopes_device_idx").on(
+    conversationFk: foreignKey({
+      name: "source_messages_conversation_fk",
+      columns: [table.accountId, table.conversationId],
+      foreignColumns: [conversations.accountId, conversations.id]
+    }).onDelete("cascade"),
+    connectorFk: foreignKey({
+      name: "source_messages_connector_fk",
+      columns: [table.accountId, table.connectorId],
+      foreignColumns: [connectors.accountId, connectors.id]
+    }).onDelete("cascade"),
+    idempotency: uniqueIndex("source_messages_idempotency_uidx").on(
       table.accountId,
-      table.recipientDeviceId
+      table.connectorId,
+      table.idempotencyKey
     ),
-    uniqueEpoch: uniqueIndex("vault_key_envelopes_epoch_uidx").on(
+    conversationOrder: index("source_messages_conversation_order_idx").on(
       table.accountId,
-      table.recipientDeviceId,
-      table.keyEpoch
+      table.conversationId,
+      table.occurredAt
+    ),
+    contentHashLookup: index("source_messages_content_hash_idx").on(
+      table.accountId,
+      table.contentHash
     )
   })
 );
 
-/**
- * Append-only encrypted sync log.
- *
- * The event payload contains the operation, record identifiers, versions and
- * encrypted memory data. The server only sees the opaque ciphertext, device
- * identity, account ownership and the monotonic cursor needed for sync.
- */
-export const vaultEvents = pgTable(
-  "vault_events",
+/** Transactional extraction outbox. Errors use classes/codes, never raw content logs. */
+export const extractionJobs = pgTable(
+  "extraction_jobs",
   {
-    cursor: bigserial("cursor", { mode: "number" }).primaryKey(),
-    accountId: text("account_id")
+    id: text("id").notNull(),
+    accountId: text("account_id").notNull(),
+    sourceMessageId: text("source_message_id").notNull(),
+    kind: text("kind").$type<"memory_extraction">().notNull().default("memory_extraction"),
+    status: text("status")
+      .$type<"pending" | "running" | "completed" | "failed">()
       .notNull()
-      .references(() => accounts.id, { onDelete: "cascade" }),
-    eventId: text("event_id").notNull(),
-    deviceId: text("device_id").notNull(),
-    envelopeVersion: smallint("envelope_version").notNull(),
-    ciphertext: binary("ciphertext").notNull(),
-    ciphertextBytes: integer("ciphertext_bytes").notNull(),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+      .default("pending"),
+    attempts: integer("attempts").notNull().default(0),
+    maxAttempts: integer("max_attempts").notNull().default(5),
+    availableAt: timestamp("available_at", { withTimezone: true }).notNull().defaultNow(),
+    lockedAt: timestamp("locked_at", { withTimezone: true }),
+    lockedBy: text("locked_by"),
+    lastErrorCode: text("last_error_code"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    completedAt: timestamp("completed_at", { withTimezone: true })
   },
   (table) => ({
-    idempotency: uniqueIndex("vault_events_idempotency_uidx").on(table.accountId, table.eventId),
-    accountCursor: index("vault_events_account_cursor_idx").on(table.accountId, table.cursor),
-    deviceFk: foreignKey({
-      name: "vault_events_device_fk",
-      columns: [table.accountId, table.deviceId],
-      foreignColumns: [devices.accountId, devices.id]
-    }),
-    deviceLookup: index("vault_events_device_idx").on(table.accountId, table.deviceId)
+    pk: primaryKey({ columns: [table.accountId, table.id] }),
+    sourceMessageFk: foreignKey({
+      name: "extraction_jobs_source_message_fk",
+      columns: [table.accountId, table.sourceMessageId],
+      foreignColumns: [sourceMessages.accountId, sourceMessages.id]
+    }).onDelete("cascade"),
+    messageKind: uniqueIndex("extraction_jobs_message_kind_uidx").on(
+      table.accountId,
+      table.sourceMessageId,
+      table.kind
+    ),
+    workLookup: index("extraction_jobs_work_idx").on(table.status, table.availableAt)
   })
 );
 
-/**
- * Encrypted attachments/source archives live in S3-compatible object storage.
- * The object key is random and contains no user or project names.
- */
-export const encryptedBlobs = pgTable(
-  "encrypted_blobs",
+export const extractionRuns = pgTable(
+  "extraction_runs",
   {
     id: text("id").notNull(),
     accountId: text("account_id")
       .notNull()
       .references(() => accounts.id, { onDelete: "cascade" }),
-    objectKey: text("object_key").notNull(),
-    envelopeVersion: smallint("envelope_version").notNull(),
-    ciphertextBytes: integer("ciphertext_bytes").notNull(),
+    provider: text("provider").notNull(),
+    model: text("model").notNull(),
+    promptVersion: text("prompt_version").notNull(),
+    schemaVersion: integer("schema_version").notNull(),
+    status: text("status").$type<"running" | "completed" | "failed">().notNull(),
+    sourceMessageCount: integer("source_message_count").notNull().default(0),
+    candidateCount: integer("candidate_count").notNull().default(0),
+    errorCode: text("error_code"),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+    completedAt: timestamp("completed_at", { withTimezone: true })
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.accountId, table.id] }),
+    accountLookup: index("extraction_runs_account_idx").on(table.accountId, table.startedAt)
+  })
+);
+
+export const memories = pgTable(
+  "memories",
+  {
+    id: text("id").notNull(),
+    accountId: text("account_id").notNull(),
+    projectId: text("project_id"),
+    kind: text("kind").$type<MemoryKind>().notNull(),
+    currentVersion: integer("current_version").notNull().default(1),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.accountId, table.id] }),
+    accountFk: foreignKey({
+      name: "memories_account_fk",
+      columns: [table.accountId],
+      foreignColumns: [accounts.id]
+    }).onDelete("cascade"),
+    projectFk: foreignKey({
+      name: "memories_project_fk",
+      columns: [table.accountId, table.projectId],
+      foreignColumns: [projects.accountId, projects.id]
+    }),
+    projectLookup: index("memories_project_idx").on(table.accountId, table.projectId)
+  })
+);
+
+export const memoryRevisions = pgTable(
+  "memory_revisions",
+  {
+    memoryId: text("memory_id").notNull(),
+    accountId: text("account_id").notNull(),
+    version: integer("version").notNull(),
+    title: text("title").notNull(),
+    content: text("content").notNull(),
+    tags: jsonb("tags").$type<string[]>().notNull().default([]),
+    epistemicStatus: text("epistemic_status").$type<EpistemicStatus>().notNull(),
+    confidence: doublePrecision("confidence").notNull(),
+    sensitivity: text("sensitivity").$type<Sensitivity>().notNull(),
+    lifecycle: text("lifecycle").$type<MemoryLifecycle>().notNull(),
+    validFrom: timestamp("valid_from", { withTimezone: true }),
+    validUntil: timestamp("valid_until", { withTimezone: true }),
+    expiresAt: timestamp("expires_at", { withTimezone: true }),
+    extractionRunId: text("extraction_run_id"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.accountId, table.memoryId, table.version] }),
+    memoryFk: foreignKey({
+      name: "memory_revisions_memory_fk",
+      columns: [table.accountId, table.memoryId],
+      foreignColumns: [memories.accountId, memories.id]
+    }).onDelete("cascade"),
+    extractionRunFk: foreignKey({
+      name: "memory_revisions_extraction_run_fk",
+      columns: [table.accountId, table.extractionRunId],
+      foreignColumns: [extractionRuns.accountId, extractionRuns.id]
+    }),
+    currentLookup: index("memory_revisions_current_idx").on(
+      table.accountId,
+      table.memoryId,
+      table.version
+    )
+  })
+);
+
+export const memoryEvidence = pgTable(
+  "memory_evidence",
+  {
+    id: text("id").notNull(),
+    accountId: text("account_id").notNull(),
+    memoryId: text("memory_id").notNull(),
+    memoryVersion: integer("memory_version").notNull(),
+    sourceMessageId: text("source_message_id").notNull(),
+    excerpt: text("excerpt"),
+    startOffset: integer("start_offset"),
+    endOffset: integer("end_offset"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
   },
   (table) => ({
     pk: primaryKey({ columns: [table.accountId, table.id] }),
-    objectKeyUnique: uniqueIndex("encrypted_blobs_object_key_uidx").on(table.objectKey),
-    accountLookup: index("encrypted_blobs_account_id_idx").on(table.accountId)
+    revisionFk: foreignKey({
+      name: "memory_evidence_revision_fk",
+      columns: [table.accountId, table.memoryId, table.memoryVersion],
+      foreignColumns: [memoryRevisions.accountId, memoryRevisions.memoryId, memoryRevisions.version]
+    }).onDelete("cascade"),
+    sourceMessageFk: foreignKey({
+      name: "memory_evidence_source_message_fk",
+      columns: [table.accountId, table.sourceMessageId],
+      foreignColumns: [sourceMessages.accountId, sourceMessages.id]
+    }).onDelete("cascade"),
+    sourceLookup: index("memory_evidence_source_idx").on(table.accountId, table.sourceMessageId)
   })
 );
 
-/** Per-device sync checkpoint. The client stores its cursor locally as well. */
-export const syncCursors = pgTable(
-  "sync_cursors",
+export const conversationProjects = pgTable(
+  "conversation_projects",
   {
-    accountId: text("account_id")
-      .notNull()
-      .references(() => accounts.id, { onDelete: "cascade" }),
-    deviceId: text("device_id").notNull(),
-    lastAcknowledgedCursor: bigint("last_acknowledged_cursor", { mode: "number" })
-      .notNull()
-      .default(0),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow()
+    accountId: text("account_id").notNull(),
+    conversationId: text("conversation_id").notNull(),
+    projectId: text("project_id").notNull(),
+    assignedBy: text("assigned_by").$type<"user" | "connector" | "model">().notNull(),
+    confidence: doublePrecision("confidence"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
   },
   (table) => ({
-    pk: primaryKey({ columns: [table.accountId, table.deviceId] }),
-    deviceFk: foreignKey({
-      name: "sync_cursors_device_fk",
-      columns: [table.accountId, table.deviceId],
-      foreignColumns: [devices.accountId, devices.id]
-    })
+    pk: primaryKey({ columns: [table.accountId, table.conversationId, table.projectId] }),
+    conversationFk: foreignKey({
+      name: "conversation_projects_conversation_fk",
+      columns: [table.accountId, table.conversationId],
+      foreignColumns: [conversations.accountId, conversations.id]
+    }).onDelete("cascade"),
+    projectFk: foreignKey({
+      name: "conversation_projects_project_fk",
+      columns: [table.accountId, table.projectId],
+      foreignColumns: [projects.accountId, projects.id]
+    }).onDelete("cascade"),
+    projectLookup: index("conversation_projects_project_idx").on(table.accountId, table.projectId)
   })
 );
 
 export type AccountRow = typeof accounts.$inferSelect;
-export type DeviceRow = typeof devices.$inferSelect;
-export type VaultEventRow = typeof vaultEvents.$inferSelect;
-export type EncryptedBlobRow = typeof encryptedBlobs.$inferSelect;
+export type ConnectorRow = typeof connectors.$inferSelect;
+export type ConversationRow = typeof conversations.$inferSelect;
+export type SourceMessageRow = typeof sourceMessages.$inferSelect;
+export type ExtractionJobRow = typeof extractionJobs.$inferSelect;
+export type MemoryRow = typeof memories.$inferSelect;
+export type MemoryRevisionRow = typeof memoryRevisions.$inferSelect;
