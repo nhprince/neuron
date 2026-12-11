@@ -40,14 +40,29 @@ Dashboard ownership comes from the Better Auth session. Ingestion ownership come
 
 Connector plaintext secrets are generated with Node's CSPRNG, returned once, and stored only as SHA-256 hashes. Connector registration initially leaves capture/retrieval capabilities `unknown` until a real adapter verifies them.
 
+## Extraction worker
+
+Configure `OPENAI_API_KEY` and `EXTRACTION_MODEL`, then run the separate worker process:
+
+```bash
+pnpm --filter @neuron/api dev:worker
+```
+
+The worker claims pending extraction jobs transactionally, calls the provider-neutral `MemoryModelGateway`, and validates structured output with Zod. `OpenAiMemoryModelGateway` is the initial production adapter; a live provider call requires your own configured credentials and has not been performed by the synthetic test suite.
+
+Memory, immutable revisions, evidence, extraction-run completion, and job completion commit atomically. Provider failures use bounded exponential retries, stale worker leases are recoverable, and raw source messages survive terminal extraction failure. Logs contain outcome/error classes only, never source text or model responses.
+
 ## Validation
 
 `src/cloud-app.test.ts` runs canonical migrations and Better Auth migrations against PGlite, then verifies sign-up, sessions, registration, hashed-secret storage, scoped ingestion, duplicate handling, revocation, malformed input, health checks, and cross-account isolation.
 
 ```bash
 pnpm exec vitest run apps/api/src/cloud-app.test.ts
+pnpm exec vitest run apps/api/src/extraction-worker.test.ts
 ```
+
+The worker suite uses deterministic synthetic model gateways to test atomic writes, retries, terminal failure, stale-job recovery, invalid evidence, project-scope safety, rollback, and lock enforcement without any external API key.
 
 ## Still pending
 
-OAuth/device-flow setup, rate limits, social login, extraction worker/model gateway, context retrieval, hosted MCP, and verified Codex/Claude Code/OpenCode connectors. The initial cloud processes plaintext and does not claim E2EE or zero knowledge.
+Live model-provider verification, consolidation/deduplication, OAuth/device-flow setup, rate limits, social login, context retrieval, hosted MCP, and verified Codex/Claude Code/OpenCode connectors. The initial cloud processes plaintext and does not claim E2EE or zero knowledge.

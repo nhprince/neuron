@@ -8,20 +8,20 @@ This page distinguishes verified code from the accepted implementation plan. The
 
 The following code exists from the earlier preview architecture:
 
-| Area                                              | Verified state                                                                                                                             |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Workspace                                         | TypeScript/pnpm monorepo with strict checks                                                                                                |
-| Contracts                                         | Zod memory, source-event, context, and sync schemas                                                                                        |
-| Memory core                                       | Idempotent ingestion, evidence validation, lifecycle management, dossier assembly, lexical retrieval/context packing                       |
-| Extraction experiments                            | Rule-based and structure-first deterministic extractors with synthetic tests                                                               |
-| Preview persistence                               | Plaintext IndexedDB repository and local replica experiments; not the target architecture                                                  |
-| Sync experiments                                  | In-memory ciphertext transport and plaintext local-replica synchronization; not cloud-canonical memory                                     |
-| Local-vault research                              | Injected cipher boundary, ciphertext IndexedDB adapter, Protocol V1 vectors; no production cipher and paused for the initial cloud product |
-| API                                               | Hono Node/Worker shell and in-memory transport routes                                                                                      |
-| Database                                          | Initial Drizzle ciphertext-sync schema; no applied migrations or Neon connection                                                           |
-| Frontend                                          | React preview over synthetic/local records; not the cloud dashboard                                                                        |
-| Validation before the cloud reset                 | 166 tests in 15 files, typecheck, build, and formatting passed locally                                                                     |
-| Validation after initial cloud ingestion and auth | 181 tests in 17 files, including migration-backed ingestion and eight end-to-end Better Auth/cloud API tests                               |
+| Area                                                   | Verified state                                                                                                                             |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Workspace                                              | TypeScript/pnpm monorepo with strict checks                                                                                                |
+| Contracts                                              | Zod memory, source-event, context, and sync schemas                                                                                        |
+| Memory core                                            | Idempotent ingestion, evidence validation, lifecycle management, dossier assembly, lexical retrieval/context packing                       |
+| Extraction experiments                                 | Rule-based and structure-first deterministic extractors with synthetic tests                                                               |
+| Preview persistence                                    | Plaintext IndexedDB repository and local replica experiments; not the target architecture                                                  |
+| Sync experiments                                       | In-memory ciphertext transport and plaintext local-replica synchronization; not cloud-canonical memory                                     |
+| Local-vault research                                   | Injected cipher boundary, ciphertext IndexedDB adapter, Protocol V1 vectors; no production cipher and paused for the initial cloud product |
+| API                                                    | Hono Node/Worker shell and in-memory transport routes                                                                                      |
+| Database                                               | Initial Drizzle ciphertext-sync schema; no applied migrations or Neon connection                                                           |
+| Frontend                                               | React preview over synthetic/local records; not the cloud dashboard                                                                        |
+| Validation before the cloud reset                      | 166 tests in 15 files, typecheck, build, and formatting passed locally                                                                     |
+| Validation after cloud ingestion, auth, and extraction | 189 tests in 18 files, including migration-backed ingestion, Better Auth/cloud API, and eight extraction-worker tests                      |
 
 ## Accepted implementation now in progress
 
@@ -37,17 +37,21 @@ The following code exists from the earlier preview architecture:
 - [x] Transactional provider/account/connector-scoped idempotent raw ingestion
 - [x] Source conversation/message persistence before acknowledgement
 - [x] Transactional extraction-job outbox
-- [ ] Model gateway and asynchronous extraction worker
+- [x] Provider-neutral model gateway and OpenAI-compatible production adapter
+- [x] Transactional asynchronous extraction worker with retries and stale-lease recovery
+- [ ] Live model-provider verification and extraction quality evaluation on the cloud path
 - [x] Schema for structured memories, immutable revisions, and evidence
-- [ ] Memory/revision/evidence writes from model-backed extraction
+- [x] Atomic memory/revision/evidence writes with extraction-run and job completion
+- [ ] Memory consolidation, deduplication, and contradiction handling
 - [ ] Full-text/`pgvector` hybrid retrieval
 - [ ] Context-delivery API and audit metadata
 - [ ] Minimal cloud-backed dashboard
 - [x] Migration-backed PGlite ingestion, rollback, idempotency, and account/connector-scope tests
 - [x] Better Auth migration and cloud API tests covering scopes, revocation, and cross-account isolation
+- [x] Eight extraction-worker tests covering atomic writes, retries, stale recovery, rollback, evidence, and lock enforcement
 - [ ] Rate limits, abuse controls, and managed-PostgreSQL deployment/connectivity checks
 
-The initial implementation adds `packages/contracts/src/cloud.ts`, canonical schema/migrations, the standard Node PostgreSQL adapter, `CloudIngestionService`, Better Auth/Hono integration, scoped connector registration and credential management, and authenticated `/v1/ingest`. Plaintext connector secrets are returned once and only SHA-256 hashes are stored. Extraction, retrieval, OAuth device flow, rate limits, hosted MCP, and real provider adapters remain pending.
+The implementation now includes canonical ingestion, Better Auth/Hono integration, scoped connector credentials, authenticated `/v1/ingest`, a provider-neutral model boundary, an OpenAI-compatible structured-output adapter, and a transactional extraction worker. Memory/revision/evidence writes, extraction-run completion, and job completion are atomic. Plaintext connector secrets are returned once and only SHA-256 hashes are stored. Live model-provider verification, consolidation, retrieval, OAuth device flow, rate limits, hosted MCP, and real provider adapters remain pending.
 
 ### Milestone 2 — Automatic coding-assistant proof
 
@@ -74,7 +78,7 @@ Cursor, Gemini CLI/Antigravity, GitHub Copilot surfaces, Cline, Roo Code, Contin
 - Real assistant capture or context injection
 - Deployed production authentication or managed-Neon infrastructure
 - Applied migrations outside the test environment
-- Model-backed cloud extraction
+- Live production model-provider verification and memory consolidation
 - Semantic/vector retrieval
 - Hosted MCP
 - Codex, Claude Code, OpenCode, or other provider compatibility

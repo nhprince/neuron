@@ -12,6 +12,7 @@
   "scripts": {
     "dev": "pnpm --parallel --filter @neuron/api --filter @neuron/web dev",
     "dev:api": "pnpm --filter @neuron/api dev",
+    "dev:worker": "pnpm --filter @neuron/api dev:worker",
     "dev:web": "pnpm --filter @neuron/web dev",
     "build": "pnpm --recursive --if-present build",
     "typecheck": "pnpm --recursive --if-present typecheck",
