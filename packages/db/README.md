@@ -22,8 +22,9 @@ Do not write operational logs containing source text, memory content, access tok
 - `memory_revisions`: immutable content, confidence, sensitivity, lifecycle, and temporal state.
 - `memory_evidence`: revision-to-source evidence with optional excerpts/offsets.
 - `conversation_projects`: explicit, connector, or model project association.
+- `context_deliveries`: request metadata, delivered memory/source IDs, token counts, and omissions without duplicating full context packets.
 
-Full-text/`pgvector` indexes are added with the retrieval milestone after the initial embedding profile is selected.
+Full-text/`pgvector` indexes are deferred until the embedding profile is selected; lexical/project retrieval and delivery audit are already implemented.
 
 ## Durable ingestion
 

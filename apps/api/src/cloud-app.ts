@@ -1,12 +1,15 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import {
+  cloudContextRequestSchema,
   cloudSourceEventSchema,
   connectorRegistrationSchema,
   type ConnectorScope
 } from "@neuron/contracts";
 import {
+  CloudContextService,
   CloudIngestionError,
   CloudIngestionService,
+  CloudProjectNotFoundError,
   ConnectorService,
   type CloudDatabase
 } from "@neuron/db";
@@ -50,6 +53,7 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
   const clock = dependencies.clock ?? (() => new Date());
   const connectorService = new ConnectorService(dependencies.db, { idFactory, clock });
   const ingestionService = new CloudIngestionService(dependencies.db, { idFactory, clock });
+  const contextService = new CloudContextService(dependencies.db, { idFactory, clock });
   const app = new Hono<{ Variables: CloudVariables }>();
 
   app.get("/", (context) =>
@@ -83,11 +87,13 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
         connectorRegistration: true,
         rawCloudIngestion: true,
         memoryExtraction: false,
-        memoryRetrieval: false,
+        memoryRetrieval: true,
+        projectDossiers: true,
+        contextDeliveryAudit: true,
         hostedMcp: false,
         providerIntegrations: []
       },
-      note: "Raw cloud ingestion is durable and authenticated. Extraction, retrieval, hosted MCP, and verified provider connectors are still in progress. The initial cloud processes plaintext and does not claim E2EE."
+      note: "Raw ingestion, lexical context retrieval, project dossiers, and delivery audit are available. The extraction worker awaits live provider verification; vector search, hosted MCP, and verified provider connectors are still pending. The initial cloud processes plaintext and does not claim E2EE."
     })
   );
 
@@ -226,6 +232,39 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
       }
       throw error;
     }
+  });
+
+  app.use("/v1/context", requireConnectorScope("context:read"));
+  app.use("/v1/projects/*", requireConnectorScope("context:read"));
+
+  app.post("/v1/context", async (context) => {
+    const body = await context.req.json().catch(() => null);
+    const parsed = cloudContextRequestSchema.safeParse(body);
+    if (!parsed.success) {
+      return jsonError(context, "INVALID_REQUEST", "The context request is malformed.", 400);
+    }
+    try {
+      const result = await contextService.buildContext(
+        context.get("accountId"),
+        context.get("connectorId"),
+        parsed.data
+      );
+      return context.json(result);
+    } catch (error) {
+      if (error instanceof CloudProjectNotFoundError) {
+        return jsonError(context, "NOT_FOUND", "The project was not found.", 404);
+      }
+      throw error;
+    }
+  });
+
+  app.get("/v1/projects/:id/dossier", async (context) => {
+    const result = await contextService.getProjectDossier(
+      context.get("accountId"),
+      context.req.param("id")
+    );
+    if (!result) return jsonError(context, "NOT_FOUND", "The project was not found.", 404);
+    return context.json(result);
   });
 
   app.notFound((context) =>

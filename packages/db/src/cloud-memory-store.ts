@@ -2,6 +2,7 @@ import type { MemoryItem } from "@neuron/contracts";
 import type { IngestionCommit, MemoryStore } from "@neuron/memory-core";
 import { and, eq } from "drizzle-orm";
 import type { CloudDatabase } from "./ingestion.js";
+import { listCloudMemories } from "./memory-reader.js";
 import {
   extractionJobs,
   extractionRuns,
@@ -27,53 +28,7 @@ export class CloudMemoryStore implements MemoryStore {
   ) {}
 
   async listMemories(): Promise<MemoryItem[]> {
-    const { accountId } = this.options;
-    const rows = await this.db
-      .select({ memory: memories, revision: memoryRevisions })
-      .from(memories)
-      .innerJoin(
-        memoryRevisions,
-        and(
-          eq(memories.accountId, memoryRevisions.accountId),
-          eq(memories.id, memoryRevisions.memoryId),
-          eq(memories.currentVersion, memoryRevisions.version)
-        )
-      )
-      .where(eq(memories.accountId, accountId));
-    const evidence = await this.db
-      .select()
-      .from(memoryEvidence)
-      .where(eq(memoryEvidence.accountId, accountId));
-
-    return rows.map(({ memory, revision }) => {
-      const sourceRefs = evidence
-        .filter((item) => item.memoryId === memory.id && item.memoryVersion === revision.version)
-        .map((item) => item.sourceMessageId);
-      if (sourceRefs.length === 0) throw new Error("Cloud memory revision has no evidence");
-
-      return {
-        schemaVersion: 1,
-        id: memory.id,
-        kind: memory.kind,
-        scope: memory.projectId
-          ? { type: "project", projectId: memory.projectId }
-          : { type: "global" },
-        title: revision.title,
-        content: revision.content,
-        tags: revision.tags,
-        sourceRefs,
-        epistemicStatus: revision.epistemicStatus,
-        confidence: revision.confidence,
-        sensitivity: revision.sensitivity,
-        lifecycle: revision.lifecycle,
-        createdAt: memory.createdAt.toISOString(),
-        updatedAt: revision.createdAt.toISOString(),
-        ...(revision.validFrom ? { validFrom: revision.validFrom.toISOString() } : {}),
-        ...(revision.validUntil ? { validUntil: revision.validUntil.toISOString() } : {}),
-        ...(revision.expiresAt ? { expiresAt: revision.expiresAt.toISOString() } : {}),
-        version: revision.version
-      } satisfies MemoryItem;
-    });
+    return listCloudMemories(this.db, this.options.accountId);
   }
 
   async hasProcessedEvent(_eventKey: string): Promise<boolean> {

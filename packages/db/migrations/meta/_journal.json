@@ -15,6 +15,13 @@
       "when": 1797001767943,
       "tag": "0001_chief_misty_knight",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797010232183,
+      "tag": "0002_chubby_captain_universe",
+      "breakpoints": true
     }
   ]
 }

@@ -9,6 +9,7 @@ import type {
   SourceSegment
 } from "@neuron/contracts";
 import {
+  boolean,
   doublePrecision,
   foreignKey,
   index,
@@ -386,6 +387,43 @@ export const conversationProjects = pgTable(
       foreignColumns: [projects.accountId, projects.id]
     }).onDelete("cascade"),
     projectLookup: index("conversation_projects_project_idx").on(table.accountId, table.projectId)
+  })
+);
+
+/** Delivery metadata only; the full context packet is not duplicated into an audit log. */
+export const contextDeliveries = pgTable(
+  "context_deliveries",
+  {
+    id: text("id").notNull(),
+    accountId: text("account_id").notNull(),
+    connectorId: text("connector_id").notNull(),
+    projectId: text("project_id"),
+    query: text("query").notNull(),
+    allowedSensitivities: jsonb("allowed_sensitivities").$type<Sensitivity[]>().notNull(),
+    includeInferred: boolean("include_inferred").notNull(),
+    includeRecentSources: boolean("include_recent_sources").notNull(),
+    maxTokens: integer("max_tokens").notNull(),
+    maxItems: integer("max_items").notNull(),
+    memoryIds: jsonb("memory_ids").$type<string[]>().notNull(),
+    recentSourceIds: jsonb("recent_source_ids").$type<string[]>().notNull(),
+    estimatedTokens: integer("estimated_tokens").notNull(),
+    omittedItems: integer("omitted_items").notNull(),
+    omittedSources: integer("omitted_sources").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.accountId, table.id] }),
+    connectorFk: foreignKey({
+      name: "context_deliveries_connector_fk",
+      columns: [table.accountId, table.connectorId],
+      foreignColumns: [connectors.accountId, connectors.id]
+    }).onDelete("cascade"),
+    projectFk: foreignKey({
+      name: "context_deliveries_project_fk",
+      columns: [table.accountId, table.projectId],
+      foreignColumns: [projects.accountId, projects.id]
+    }),
+    accountLookup: index("context_deliveries_account_idx").on(table.accountId, table.createdAt)
   })
 );
 

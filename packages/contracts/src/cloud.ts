@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { sourceSegmentSchema } from "./memory.js";
+import { contextRequestSchema, sourceSegmentSchema, type ContextPacket } from "./memory.js";
 
 const cloudIdSchema = z.string().min(1).max(512);
 
@@ -61,6 +61,28 @@ export const connectorRegistrationSchema = z.object({
   scopes: z.array(connectorScopeSchema).min(1).default(["capture:write"])
 });
 
+export const cloudContextRequestSchema = contextRequestSchema
+  .omit({ requestId: true, integrationId: true, requestedAt: true })
+  .extend({ includeRecentSources: z.boolean().default(true) });
+
+export interface RecentSourceContext {
+  sourceMessageId: string;
+  conversationId: string;
+  role: "user" | "assistant";
+  content: string;
+  occurredAt: string;
+}
+
+export interface CloudContextResult {
+  schemaVersion: 1;
+  requestId: string;
+  packet: ContextPacket;
+  recentSources: RecentSourceContext[];
+  estimatedTokens: number;
+  omittedSources: number;
+}
+
+export type CloudContextRequest = z.infer<typeof cloudContextRequestSchema>;
 export type ConnectorScope = z.infer<typeof connectorScopeSchema>;
 export type ConnectorRegistration = z.infer<typeof connectorRegistrationSchema>;
 export type CloudProjectHint = z.infer<typeof cloudProjectHintSchema>;

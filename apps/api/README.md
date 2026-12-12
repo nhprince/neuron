@@ -35,6 +35,8 @@ The first command applies the reviewed canonical Drizzle migrations. The second 
 - `GET /v1/connectors` — lists only the authenticated account's connectors and no credential hashes.
 - `DELETE /v1/connectors/:id` — revokes the connector and all its credentials.
 - `POST /v1/ingest` — accepts a source event with `Authorization: Bearer nrn_conn_...` and `capture:write` scope.
+- `POST /v1/context` — returns a token-budgeted memory packet and optional recent project sources with `context:read` scope.
+- `GET /v1/projects/:id/dossier` — builds a detailed project dossier with `context:read` scope.
 
 Dashboard ownership comes from the Better Auth session. Ingestion ownership comes from the hashed connector credential. Account and connector IDs are never accepted from untrusted request bodies.
 
@@ -52,6 +54,12 @@ The worker claims pending extraction jobs transactionally, calls the provider-ne
 
 Memory, immutable revisions, evidence, extraction-run completion, and job completion commit atomically. Provider failures use bounded exponential retries, stale worker leases are recoverable, and raw source messages survive terminal extraction failure. Logs contain outcome/error classes only, never source text or model responses.
 
+## Context and dossiers
+
+Context retrieval uses the existing domain ranking and token packer over current cloud revisions. It enforces project, lifecycle, temporal, sensitivity, and epistemic filters. Recent raw sources can supplement extraction still in progress, but only for the requested project; credential-shaped source text is excluded and raw sources share the same total token budget. This is currently lexical/project retrieval, not vector search.
+
+`context_deliveries` stores request metadata, delivered memory/source IDs, token counts, and omissions. It does not duplicate the complete context packet. Project and connector ownership always come from authenticated credentials.
+
 ## Validation
 
 `src/cloud-app.test.ts` runs canonical migrations and Better Auth migrations against PGlite, then verifies sign-up, sessions, registration, hashed-secret storage, scoped ingestion, duplicate handling, revocation, malformed input, health checks, and cross-account isolation.
@@ -59,10 +67,11 @@ Memory, immutable revisions, evidence, extraction-run completion, and job comple
 ```bash
 pnpm exec vitest run apps/api/src/cloud-app.test.ts
 pnpm exec vitest run apps/api/src/extraction-worker.test.ts
+pnpm exec vitest run apps/api/src/cloud-context.test.ts
 ```
 
-The worker suite uses deterministic synthetic model gateways to test atomic writes, retries, terminal failure, stale-job recovery, invalid evidence, project-scope safety, rollback, and lock enforcement without any external API key.
+The worker suite uses deterministic synthetic model gateways to test atomic writes, retries, terminal failure, stale-job recovery, invalid evidence, project-scope safety, rollback, and lock enforcement without any external API key. The context suite covers relevance, sensitivity/epistemic/project filters, token budgets, raw-source fallback, credential exclusion, dossier generation, missing projects, delivery audits, and `context:read` enforcement.
 
 ## Still pending
 
-Live model-provider verification, consolidation/deduplication, OAuth/device-flow setup, rate limits, social login, context retrieval, hosted MCP, and verified Codex/Claude Code/OpenCode connectors. The initial cloud processes plaintext and does not claim E2EE or zero knowledge.
+Live model-provider verification, consolidation/deduplication, full-text/`pgvector` indexing, OAuth/device-flow setup, rate limits, social login, hosted MCP, and verified Codex/Claude Code/OpenCode connectors. The initial cloud processes plaintext and does not claim E2EE or zero knowledge.
