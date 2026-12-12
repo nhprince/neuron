@@ -1,5 +1,7 @@
 # NEURON — Database Schema
 
+> **2026-12-11:** ADR-0009 selects cloud-canonical raw conversations, memories, revisions, projects, indexes, jobs, and connector state. The ciphertext-only synchronization schema below is historical research, not the initial cloud schema. The canonical model and implementation sequence are defined in `docs/product/CLOUD_FIRST_MASTER_PLAN.md`.
+
 **Implementation:** `packages/db`  
 **Database:** Standard PostgreSQL  
 **ORM:** Drizzle ORM  

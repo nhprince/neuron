@@ -1,7 +1,12 @@
 # NEURON — Security and Privacy Requirements
 
-**Status:** Initial security requirements, not a completed security audit  
-**Security target:** User-controlled end-to-end encrypted memory synchronization
+**Status:** Security requirements, not a completed security audit
+
+**Initial cloud security model:** authenticated cloud processing with conventional transport/storage protections, tenant isolation, export/deletion, backups, and no-plaintext logging
+
+**Future research target:** a separate user-controlled E2EE mode; not implemented or claimed by the initial cloud product
+
+> **ADR-0009 applies:** the initial managed cloud can technically process plaintext memory. Do not describe it as E2EE or zero knowledge. Basic cloud authentication and tenant isolation are required now; Protocol V1 and custom recovery/key-enrollment work are paused. The threat assets, prompt-injection controls, metadata minimization, logging restrictions, and release-gate principles below still apply where relevant.
 
 ## 1. Security promise to pursue
 

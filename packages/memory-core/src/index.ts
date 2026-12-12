@@ -8,3 +8,4 @@ export * from "./store.js";
 export * from "./rule-based-extractor.js";
 
 export * from "./structured-extractor.js";
+export * from "./model-backed-extractor.js";

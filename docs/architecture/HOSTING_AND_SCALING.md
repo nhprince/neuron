@@ -1,8 +1,12 @@
 # NEURON — Hosting, Scaling, and Portability
 
-**Checked:** 2026-12-03  
-**Initial deployment:** Cloudflare Workers + Neon  
+**Checked:** 2026-12-03; superseded for initial runtime selection on 2026-12-11
+
+**Initial deployment:** portable Node.js API/background worker + Neon PostgreSQL, per [ADR-0009](../decisions/ADR-0009-CLOUD-CANONICAL-MEMORY.md)
+
 **Principle:** Cloud provider is replaceable; data formats and interfaces are not.
+
+> The initial managed cloud performs extraction and retrieval, so a portable Node runtime is the simplest first deployment. Cloudflare Workers remains a possible future adapter, not a prerequisite. Neon PostgreSQL remains canonical and Cloudflare R2 remains unapproved.
 
 ## 1. Deployment topology
 

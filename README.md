@@ -6,7 +6,7 @@ NEURON is an open-source, privacy-first memory layer designed to help people car
 
 It aims to capture meaningful knowledge from supported AI interactions, organize it into a durable personal memory, and make relevant context available to other connected assistants—with user ownership, portability, and strong encryption as foundational principles.
 
-> **Project status:** Early implementation foundation. Core contracts, memory orchestration, context retrieval, database schema, API shell, responsive frontend foundation, and CI exist. The ciphertext-only IndexedDB store adapter is implemented but not connected to the app; production encryption, user-facing persistent memory, cloud sync, and provider integrations are not implemented yet.
+> **Accepted direction (2026-12-11):** cloud-canonical memory with official lifecycle hooks, plugins, MCP, SDK, and browser connectors. The cloud stores raw sources, structured memories, revisions, projects, and indexes. Codex and Claude Code form the first automatic proof, with OpenCode required in the initial coding-assistant release. Read the [cloud-first master plan](docs/product/CLOUD_FIRST_MASTER_PLAN.md) and [ADR-0009](docs/decisions/ADR-0009-CLOUD-CANONICAL-MEMORY.md). The current code is still an earlier preview and does not yet implement this cloud architecture.
 
 ## Why NEURON?
 
@@ -26,28 +26,31 @@ NEURON explores an independent memory layer so supported assistants can work fro
 
 ## Intended experience
 
-1. Create a NEURON account and establish a recoverable encryption identity.
-2. Install or activate the NEURON companion and connect supported assistants.
-3. Grant clearly scoped permissions to each integration.
-4. NEURON automatically extracts and maintains useful memories where the integration permits it.
-5. When another connected assistant needs context, NEURON retrieves only relevant information and supplies it through an authorized path.
-6. The user can inspect, correct, export, restrict, or delete their memories at any time.
+1. Create a NEURON cloud account.
+2. Run the guided connector setup or add NEURON through a supported MCP/plugin/extension flow.
+3. Grant only the permissions required by the selected integration.
+4. NEURON durably stores authorized source events and extracts detailed memories in the cloud.
+5. When another connected assistant needs context, NEURON retrieves only relevant information and supplies it through the best supported path.
+6. The user can inspect evidence, correct, export, restrict, or delete memories at any time.
 
-The target is a cloud-first-feeling hybrid experience: local/trusted processing for sensitive memory operations, with optional encrypted cloud synchronization for availability and multi-device use. The setup should hide unnecessary infrastructure choices from ordinary users.
+The initial managed cloud processes plaintext memory and is not marketed as E2EE or zero knowledge. Local devices hold only tokens, short-lived caches, and pending outbound events; they are not the canonical memory store.
 
 ## Initial scope
 
-The first milestone is a reliable vertical slice:
+The first milestone is a reliable cloud vertical slice:
 
-- Capture a supported conversation or explicit conversation event.
-- Extract a detailed, structured project memory with source references.
-- Persist it locally and encrypt it before remote synchronization.
-- Connect a second supported assistant.
-- Retrieve a relevant project context package within the second assistant's context budget.
-- Demonstrate that the second assistant can accurately continue the work without the user repeating the project background.
+- Capture a real Codex conversation through official lifecycle hooks.
+- Persist raw messages durably before asynchronous extraction.
+- Extract a detailed, structured project memory with source references and immutable revisions.
+- Connect Claude Code and supply relevant project context through its official lifecycle hooks.
+- Demonstrate automatic continuity without manual memory-tool invocation or dossier copying.
+- Add OpenCode through its verified plugin API in the initial coding-assistant release, then expose hosted MCP and additional major coding-assistant adapters.
 
 ## Documentation
 
+- **[Cloud-first master plan](docs/product/CLOUD_FIRST_MASTER_PLAN.md)**
+- **[Connector strategy and capability register](docs/architecture/CONNECTOR_STRATEGY.md)**
+- **[ADR-0009: cloud-canonical memory](docs/decisions/ADR-0009-CLOUD-CANONICAL-MEMORY.md)**
 - [Product requirements](docs/product/PRD.md)
 - [Project vision and principles](docs/vision/PRODUCT_VISION.md)
 - [Personas and user journeys](docs/product/USER_PERSONAS_AND_JOURNEYS.md)
@@ -74,17 +77,17 @@ The first milestone is a reliable vertical slice:
 
 ## Initial technology direction
 
-NEURON uses a TypeScript-first pnpm monorepo, React/Vite dashboard, Hono API, PostgreSQL/Drizzle, Cloudflare Workers, Neon Postgres/Object Storage, and provider-neutral adapters. See the [stack ADR](docs/decisions/ADR-0003-PORTABLE-TYPESCRIPT-STACK.md) and [hosting plan](docs/architecture/HOSTING_AND_SCALING.md).
+NEURON uses a TypeScript-first pnpm monorepo, React/Vite dashboard, Hono on Node.js, Better Auth, Neon PostgreSQL/Drizzle with full-text search and `pgvector`, provider-neutral connectors, and WXT for browser integrations. The portable Node runtime comes first; Cloudflare Workers remains a possible future adapter. Cloudflare R2 is not approved. See [ADR-0009](docs/decisions/ADR-0009-CLOUD-CANONICAL-MEMORY.md).
 
 ## Current implementation
 
-The local web preview serves the public marketing entry at `http://localhost:5173/` and the workspace at `http://localhost:5173/app`. Main routes are `/app/memory`, `/app/projects/neuron`, `/app/connections`, and `/app/privacy`. The Memory Library and Project Dossier use the real memory-domain service and retrieval/dossier builders over synthetic in-memory development records. Changes reset on refresh; no personal data is stored. Authentication, user-facing encrypted persistence, and provider integrations are not wired yet. A standalone IndexedDB adapter accepts ciphertext envelopes only; it is not connected until a reviewed production cipher is available.
+The repository currently contains the earlier preview foundation: shared Zod contracts, provider-neutral memory operations, deterministic extractors, project dossier and lexical context builders, lifecycle management, local IndexedDB experiments, a Hono shell with in-memory sync transport, an initial Drizzle schema, a responsive React preview, and Protocol V1 research. Those local-preview and ciphertext-sync experiments are not the accepted cloud runtime.
 
-The repository now includes a pnpm/TypeScript workspace, shared Zod contracts, a provider-neutral memory engine with evidence validation and idempotent ingestion, versioned memory management with lifecycle/tombstone operations, project dossier assembly, context ranking/packing, an encrypted local repository boundary with injected cipher and storage ports, a ciphertext-only Drizzle PostgreSQL schema, a Hono API with Worker/Node entry points, a responsive React/Vite frontend foundation with a public landing entry and workspace routes, Docker/Compose development files, GitHub Actions CI, and an archived Google Stitch handoff retained as a UX reference. See [implementation status](docs/architecture/IMPLEMENTATION_STATUS.md) for what is and is not implemented.
+Implementation has started on the cloud walking skeleton defined in the master plan: canonical cloud schema/migrations, durable idempotent ingestion, authentication, cloud extraction, evidence/revisions, retrieval/context, and then Codex, Claude Code, and OpenCode connectors. See [implementation status](docs/architecture/IMPLEMENTATION_STATUS.md) for the verified code state and [the connector register](docs/architecture/CONNECTOR_STRATEGY.md) for planned versus verified integrations.
 
 ## Status and non-goals
 
-NEURON is not currently claiming universal compatibility, invisible capture on every chatbot, zero-knowledge processing by an untrusted cloud service, or the ability to recover lost encryption keys without a recovery mechanism. Those are design constraints to solve and validate—not claims to market prematurely.
+NEURON does not claim universal compatibility, identical automation on every assistant, E2EE, zero-knowledge processing, or lossless recovery without backups. Automatic behavior is offered only through verified lifecycle hooks, plugins, SDKs, or authorized extensions; MCP-only and manual paths are labeled separately.
 
 The initial release is not intended to replace the underlying AI assistants, train foundation models on user memories, sell personal data, or retain every raw conversation indefinitely.
 
