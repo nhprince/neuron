@@ -40,7 +40,8 @@ export class CloudContextService {
   async buildContext(
     accountId: string,
     connectorId: string,
-    request: CloudContextRequest
+    request: CloudContextRequest,
+    options: { excludeSourceMessageIds?: string[] } = {}
   ): Promise<CloudContextResult> {
     const input = cloudContextRequestSchema.parse(request);
     if (input.projectId) await this.assertProjectExists(accountId, input.projectId);
@@ -71,9 +72,14 @@ export class CloudContextService {
       ? await this.recentProjectSources(accountId, input.projectId as string)
       : [];
     const recentSources: RecentSourceContext[] = [];
+    const excludedSources = new Set(options.excludeSourceMessageIds ?? []);
     let recentTokens = 0;
     let omittedSources = 0;
     for (const candidate of recentCandidates) {
+      if (excludedSources.has(candidate.sourceMessageId)) {
+        omittedSources += 1;
+        continue;
+      }
       const cost = estimateTokens(candidate.content);
       const remaining = input.maxTokens - packet.estimatedTokens - recentTokens;
       if (recentSources.length >= 5 || cost > remaining) {

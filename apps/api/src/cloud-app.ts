@@ -1,5 +1,13 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import {
+  formatAdditionalContext,
+  stopHookSchema,
+  stopSourceEvent,
+  userPromptHookSchema,
+  userPromptSourceEvent,
+  type CodingAssistant
+} from "@neuron/connectors";
+import {
   cloudContextRequestSchema,
   cloudSourceEventSchema,
   connectorRegistrationSchema,
@@ -10,18 +18,26 @@ import {
   CloudIngestionError,
   CloudIngestionService,
   CloudProjectNotFoundError,
+  CloudProjectResolutionError,
+  CloudProjectService,
   ConnectorService,
   type CloudDatabase
 } from "@neuron/db";
 import { sql } from "drizzle-orm";
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import type { BetterAuth } from "./auth.js";
 
 interface CloudVariables {
   accountId: string;
   connectorId: string;
   credentialId: string;
+  providerId: string;
+  surface: string;
+  installationId: string;
+  adapterVersion: string;
 }
+
+type CloudContext = Context<{ Variables: CloudVariables }>;
 
 export interface CloudAppDependencies {
   auth: BetterAuth;
@@ -54,6 +70,7 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
   const connectorService = new ConnectorService(dependencies.db, { idFactory, clock });
   const ingestionService = new CloudIngestionService(dependencies.db, { idFactory, clock });
   const contextService = new CloudContextService(dependencies.db, { idFactory, clock });
+  const projectService = new CloudProjectService(dependencies.db, { idFactory, clock });
   const app = new Hono<{ Variables: CloudVariables }>();
 
   app.get("/", (context) =>
@@ -90,10 +107,11 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
         memoryRetrieval: true,
         projectDossiers: true,
         contextDeliveryAudit: true,
+        lifecycleHooks: true,
         hostedMcp: false,
-        providerIntegrations: []
+        providerIntegrations: ["codex-hooks", "claude-code-hooks"]
       },
-      note: "Raw ingestion, lexical context retrieval, project dossiers, and delivery audit are available. The extraction worker awaits live provider verification; vector search, hosted MCP, and verified provider connectors are still pending. The initial cloud processes plaintext and does not claim E2EE."
+      note: "Raw ingestion, lexical context retrieval, project dossiers, delivery audit, and Codex/Claude Code hook API adapters are implemented. Live provider/model verification and real-client verification remain pending. Vector search and hosted MCP are not available. The initial cloud processes plaintext and does not claim E2EE."
     })
   );
 
@@ -176,7 +194,7 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
     return context.json({ schemaVersion: 1, revoked: true });
   });
 
-  const requireConnectorScope = (scope: ConnectorScope) =>
+  const requireConnectorScope = (scope: ConnectorScope | ConnectorScope[]) =>
     async function (
       context: {
         req: { header(name: string): string | undefined };
@@ -184,6 +202,10 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
           (key: "accountId", value: string): void;
           (key: "connectorId", value: string): void;
           (key: "credentialId", value: string): void;
+          (key: "providerId", value: string): void;
+          (key: "surface", value: string): void;
+          (key: "installationId", value: string): void;
+          (key: "adapterVersion", value: string): void;
         };
       },
       next: () => Promise<void>
@@ -206,6 +228,10 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
       context.set("accountId", authenticated.accountId);
       context.set("connectorId", authenticated.connectorId);
       context.set("credentialId", authenticated.credentialId);
+      context.set("providerId", authenticated.providerId);
+      context.set("surface", authenticated.surface);
+      context.set("installationId", authenticated.installationId);
+      context.set("adapterVersion", authenticated.adapterVersion);
       await next();
     };
 
@@ -266,6 +292,137 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
     if (!result) return jsonError(context, "NOT_FOUND", "The project was not found.", 404);
     return context.json(result);
   });
+
+  const hookIdentity = (context: CloudContext) => ({
+    providerId: context.get("providerId"),
+    surface: context.get("surface"),
+    installationId: context.get("installationId"),
+    adapterVersion: context.get("adapterVersion")
+  });
+
+  const resolveProjectHint = async (context: CloudContext, cwd?: string) =>
+    projectService.resolve(context.get("accountId"), cwd ? { cwd } : undefined);
+
+  const handleUserPrompt = async (assistant: CodingAssistant, context: CloudContext) => {
+    if (context.get("providerId") !== assistant) {
+      return jsonError(
+        context,
+        "PROVIDER_MISMATCH",
+        "The connector is for a different assistant.",
+        403
+      );
+    }
+    const body = await context.req.json().catch(() => null);
+    const parsed = userPromptHookSchema.safeParse(body);
+    if (!parsed.success) {
+      return jsonError(context, "INVALID_REQUEST", "The prompt hook payload is malformed.", 400);
+    }
+    const hook = parsed.data;
+    const now = clock().toISOString();
+    try {
+      const projectHint = await resolveProjectHint(context, hook.cwd);
+      const sourceEvent = userPromptSourceEvent(hook, {
+        assistant,
+        identity: hookIdentity(context),
+        contentHash: hashSecret(
+          JSON.stringify([assistant, hook.session_id, hook.turn_id, "user", hook.prompt])
+        ),
+        now,
+        ...(projectHint ? { projectHint } : {})
+      });
+      const receipt = await ingestionService.ingest({
+        accountId: context.get("accountId"),
+        connectorId: context.get("connectorId"),
+        event: sourceEvent
+      });
+      const result = await contextService.buildContext(
+        context.get("accountId"),
+        context.get("connectorId"),
+        {
+          query: hook.prompt,
+          ...(sourceEvent.projectHint?.projectId
+            ? { projectId: sourceEvent.projectHint.projectId }
+            : {}),
+          allowedSensitivities: ["public", "personal"],
+          includeInferred: false,
+          maxTokens: 1800,
+          maxItems: 12,
+          includeRecentSources: true
+        },
+        { excludeSourceMessageIds: [receipt.sourceMessageId] }
+      );
+      const additionalContext = formatAdditionalContext(result);
+      return additionalContext
+        ? context.json({
+            hookSpecificOutput: {
+              hookEventName: "UserPromptSubmit",
+              additionalContext
+            }
+          })
+        : context.json({});
+    } catch (error) {
+      if (
+        error instanceof CloudProjectResolutionError ||
+        error instanceof CloudProjectNotFoundError
+      ) {
+        return jsonError(context, "NOT_FOUND", "The project was not found.", 404);
+      }
+      throw error;
+    }
+  };
+
+  const handleStop = async (assistant: CodingAssistant, context: CloudContext) => {
+    if (context.get("providerId") !== assistant) {
+      return jsonError(
+        context,
+        "PROVIDER_MISMATCH",
+        "The connector is for a different assistant.",
+        403
+      );
+    }
+    const body = await context.req.json().catch(() => null);
+    const parsed = stopHookSchema.safeParse(body);
+    if (!parsed.success) {
+      return jsonError(context, "INVALID_REQUEST", "The stop hook payload is malformed.", 400);
+    }
+    const hook = parsed.data;
+    const now = clock().toISOString();
+    const projectHint = await resolveProjectHint(context, hook.cwd);
+    const sourceEvent = stopSourceEvent(hook, {
+      assistant,
+      identity: hookIdentity(context),
+      contentHash: hashSecret(
+        JSON.stringify([
+          assistant,
+          hook.session_id,
+          hook.turn_id,
+          "assistant",
+          hook.last_assistant_message
+        ])
+      ),
+      now,
+      ...(projectHint ? { projectHint } : {})
+    });
+    if (!sourceEvent) return context.json({});
+    await ingestionService.ingest({
+      accountId: context.get("accountId"),
+      connectorId: context.get("connectorId"),
+      event: sourceEvent
+    });
+    return context.json({});
+  };
+
+  for (const assistant of ["codex", "claude-code"] as const) {
+    app.use(
+      `/v1/hooks/${assistant}/user-prompt-submit`,
+      requireConnectorScope(["capture:write", "context:read"])
+    );
+    app.use(`/v1/hooks/${assistant}/stop`, requireConnectorScope("capture:write"));
+    app.post(`/v1/hooks/${assistant}/user-prompt-submit`, (context) =>
+      handleUserPrompt(assistant, context)
+    );
+    app.post(`/v1/hooks/${assistant}/stop`, (context) => handleStop(assistant, context));
+  }
 
   app.notFound((context) =>
     jsonError(context, "NOT_FOUND", "The requested API route does not exist.", 404)

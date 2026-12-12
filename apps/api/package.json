@@ -15,6 +15,7 @@
   "dependencies": {
     "@ai-sdk/openai": "^4.0.133",
     "@hono/node-server": "^1.19.5",
+    "@neuron/connectors": "workspace:*",
     "@neuron/contracts": "workspace:*",
     "@neuron/db": "workspace:*",
     "@neuron/memory-core": "workspace:*",

@@ -114,13 +114,19 @@ export const projects = pgTable(
       .references(() => accounts.id, { onDelete: "cascade" }),
     name: text("name").notNull(),
     repositoryUri: text("repository_uri"),
+    workspacePath: text("workspace_path"),
     summary: text("summary"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow()
   },
   (table) => ({
     pk: primaryKey({ columns: [table.accountId, table.id] }),
-    accountLookup: index("projects_account_idx").on(table.accountId)
+    accountLookup: index("projects_account_idx").on(table.accountId),
+    repositoryLookup: uniqueIndex("projects_repository_uidx").on(
+      table.accountId,
+      table.repositoryUri
+    ),
+    workspaceLookup: uniqueIndex("projects_workspace_uidx").on(table.accountId, table.workspacePath)
   })
 );
 

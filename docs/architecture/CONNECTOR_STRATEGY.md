@@ -46,6 +46,8 @@ NEURON adapter:
 
 Source: [OpenAI Codex Hooks](https://developers.openai.com/codex/hooks)
 
+**Implementation on 2026-12-12:** cloud API adapters and CLI hook installation are implemented. A synthetic Codex → Claude Code continuity test passes. Live branded-client setup and behavior remain to be verified.
+
 ### Claude Code
 
 **Initial priority:** P0 automatic proof.
@@ -61,6 +63,8 @@ NEURON adapter:
 - Preserve fail-open assistant behavior when cloud retrieval is unavailable, while showing connector failure state.
 
 Source: [Claude Code Hooks Reference](https://code.claude.com/docs/en/hooks)
+
+**Implementation on 2026-12-12:** cloud API adapters and CLI hook installation are implemented. The shared synthetic continuity test passes. Live branded-client setup and behavior remain to be verified.
 
 ### OpenCode
 
@@ -150,29 +154,29 @@ Sources:
 
 The initial release sequence starts with Codex, Claude Code, and OpenCode. The following register is the broader coverage backlog. Each row requires implementation and recorded verification before its status changes from `unknown/planned`.
 
-| Assistant/surface                | Preferred integration path                   | Automatic capture target               | Automatic context target                 | Current implementation status |
-| -------------------------------- | -------------------------------------------- | -------------------------------------- | ---------------------------------------- | ----------------------------- |
-| OpenAI Codex local/Desktop/IDE   | Official plugin and lifecycle hooks          | Yes                                    | Yes, per prompt/session                  | Planned P0                    |
-| Claude Code terminal/IDE/Desktop | Official HTTP/plugin hooks and MCP           | Yes                                    | Yes, per prompt/session                  | Planned P0                    |
-| OpenCode                         | Official plugin lifecycle hooks              | Verify                                 | Verify                                   | Required initial release      |
-| Cursor Agents/IDE                | Official hooks + MCP                         | Yes                                    | Session start + MCP; verify per prompt   | Planned                       |
-| Cursor cloud agents              | Repository/project hooks where documented    | Verify by event                        | Verify                                   | Planned separately            |
-| Gemini CLI                       | Official extension hooks                     | Yes, where current runtime supports it | Yes, `BeforeAgent` or current equivalent | Runtime verification required |
-| Antigravity                      | Current official plugin/hook/MCP surface     | Verify                                 | Verify                                   | Research required             |
-| GitHub Copilot in VS Code        | Official extension/MCP/agent APIs            | Verify                                 | MCP/tools or extension context           | Research required             |
-| GitHub Copilot CLI/coding agent  | Official CLI/agent configuration and MCP     | Verify by surface                      | Verify by surface                        | Research required             |
-| Cline                            | Official extension/MCP APIs                  | Verify                                 | Verify                                   | Planned                       |
-| Roo Code                         | Official extension/MCP APIs                  | Verify                                 | Verify                                   | Planned                       |
-| Continue                         | Official extension/configuration/MCP APIs    | Verify                                 | Verify                                   | Planned                       |
-| Windsurf                         | Official plugin/MCP/extension APIs           | Verify                                 | Verify                                   | Research required             |
-| Zed                              | Official extension/MCP/context-server APIs   | Verify                                 | Verify                                   | Research required             |
-| Aider                            | Official scripting/watch/MCP or wrapper path | SDK/CLI instrumentation preferred      | SDK/CLI instrumentation preferred        | Research required             |
-| JetBrains AI Assistant/Junie     | Official JetBrains plugin/agent APIs         | Verify                                 | Verify                                   | Research required             |
-| Amazon Q Developer               | Official IDE/CLI extension APIs              | Verify                                 | Verify                                   | Research required             |
-| Sourcegraph coding assistants    | Official extension/agent/MCP APIs            | Verify                                 | Verify                                   | Research required             |
-| Custom OpenAI agents             | SDK middleware + remote MCP                  | Yes                                    | Yes                                      | Planned                       |
-| Custom Anthropic agents          | Agent SDK/hooks/middleware + MCP             | Yes                                    | Yes                                      | Planned                       |
-| Custom Gemini agents             | SDK middleware + remote MCP                  | Yes                                    | Yes                                      | Planned                       |
+| Assistant/surface                | Preferred integration path                   | Automatic capture target               | Automatic context target                 | Current implementation status                                                         |
+| -------------------------------- | -------------------------------------------- | -------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------- |
+| OpenAI Codex local/Desktop/IDE   | Official plugin and lifecycle hooks          | Yes                                    | Yes, per prompt/session                  | API hooks + CLI implemented; synthetic proof passes; real-client verification pending |
+| Claude Code terminal/IDE/Desktop | Official HTTP/plugin hooks and MCP           | Yes                                    | Yes, per prompt/session                  | API hooks + CLI implemented; synthetic proof passes; real-client verification pending |
+| OpenCode                         | Official plugin lifecycle hooks              | Verify                                 | Verify                                   | Required initial release                                                              |
+| Cursor Agents/IDE                | Official hooks + MCP                         | Yes                                    | Session start + MCP; verify per prompt   | Planned                                                                               |
+| Cursor cloud agents              | Repository/project hooks where documented    | Verify by event                        | Verify                                   | Planned separately                                                                    |
+| Gemini CLI                       | Official extension hooks                     | Yes, where current runtime supports it | Yes, `BeforeAgent` or current equivalent | Runtime verification required                                                         |
+| Antigravity                      | Current official plugin/hook/MCP surface     | Verify                                 | Verify                                   | Research required                                                                     |
+| GitHub Copilot in VS Code        | Official extension/MCP/agent APIs            | Verify                                 | MCP/tools or extension context           | Research required                                                                     |
+| GitHub Copilot CLI/coding agent  | Official CLI/agent configuration and MCP     | Verify by surface                      | Verify by surface                        | Research required                                                                     |
+| Cline                            | Official extension/MCP APIs                  | Verify                                 | Verify                                   | Planned                                                                               |
+| Roo Code                         | Official extension/MCP APIs                  | Verify                                 | Verify                                   | Planned                                                                               |
+| Continue                         | Official extension/configuration/MCP APIs    | Verify                                 | Verify                                   | Planned                                                                               |
+| Windsurf                         | Official plugin/MCP/extension APIs           | Verify                                 | Verify                                   | Research required                                                                     |
+| Zed                              | Official extension/MCP/context-server APIs   | Verify                                 | Verify                                   | Research required                                                                     |
+| Aider                            | Official scripting/watch/MCP or wrapper path | SDK/CLI instrumentation preferred      | SDK/CLI instrumentation preferred        | Research required                                                                     |
+| JetBrains AI Assistant/Junie     | Official JetBrains plugin/agent APIs         | Verify                                 | Verify                                   | Research required                                                                     |
+| Amazon Q Developer               | Official IDE/CLI extension APIs              | Verify                                 | Verify                                   | Research required                                                                     |
+| Sourcegraph coding assistants    | Official extension/agent/MCP APIs            | Verify                                 | Verify                                   | Research required                                                                     |
+| Custom OpenAI agents             | SDK middleware + remote MCP                  | Yes                                    | Yes                                      | Planned                                                                               |
+| Custom Anthropic agents          | Agent SDK/hooks/middleware + MCP             | Yes                                    | Yes                                      | Planned                                                                               |
+| Custom Gemini agents             | SDK middleware + remote MCP                  | Yes                                    | Yes                                      | Planned                                                                               |
 
 ## 5. Consumer-assistant coverage
 

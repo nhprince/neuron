@@ -37,6 +37,10 @@ The first command applies the reviewed canonical Drizzle migrations. The second 
 - `POST /v1/ingest` — accepts a source event with `Authorization: Bearer nrn_conn_...` and `capture:write` scope.
 - `POST /v1/context` — returns a token-budgeted memory packet and optional recent project sources with `context:read` scope.
 - `GET /v1/projects/:id/dossier` — builds a detailed project dossier with `context:read` scope.
+- `POST /v1/hooks/codex/user-prompt-submit` — Codex prompt capture plus context injection; requires both scopes.
+- `POST /v1/hooks/codex/stop` — Codex response capture with `capture:write`.
+- `POST /v1/hooks/claude-code/user-prompt-submit` — Claude Code prompt capture plus context injection; requires both scopes.
+- `POST /v1/hooks/claude-code/stop` — Claude Code response capture with `capture:write`.
 
 Dashboard ownership comes from the Better Auth session. Ingestion ownership comes from the hashed connector credential. Account and connector IDs are never accepted from untrusted request bodies.
 
@@ -60,6 +64,12 @@ Context retrieval uses the existing domain ranking and token packer over current
 
 `context_deliveries` stores request metadata, delivered memory/source IDs, token counts, and omissions. It does not duplicate the complete context packet. Project and connector ownership always come from authenticated credentials.
 
+## Coding-assistant hooks
+
+`@neuron/connectors` validates official Codex and Claude Code hook payloads and maps them to idempotent cloud source events. Workspace/repository resolution reuses one canonical project across assistants. Prompt events are durably ingested before context retrieval; the current prompt is excluded from its own fallback packet. `additionalContext` is JSON-labelled as untrusted user-owned reference data, and successful stop events return `{}`.
+
+`apps/cli` installs and runs these hooks. The API can also be called directly by compatible command/HTTP hook configurations. Synthetic end-to-end tests prove Codex prompt/response capture → extraction → Claude Code context → Claude response capture. Real branded-client verification still needs to be performed with the owner's configured deployment.
+
 ## Validation
 
 `src/cloud-app.test.ts` runs canonical migrations and Better Auth migrations against PGlite, then verifies sign-up, sessions, registration, hashed-secret storage, scoped ingestion, duplicate handling, revocation, malformed input, health checks, and cross-account isolation.
@@ -68,6 +78,7 @@ Context retrieval uses the existing domain ranking and token packer over current
 pnpm exec vitest run apps/api/src/cloud-app.test.ts
 pnpm exec vitest run apps/api/src/extraction-worker.test.ts
 pnpm exec vitest run apps/api/src/cloud-context.test.ts
+pnpm exec vitest run apps/api/src/coding-hooks.test.ts
 ```
 
 The worker suite uses deterministic synthetic model gateways to test atomic writes, retries, terminal failure, stale-job recovery, invalid evidence, project-scope safety, rollback, and lock enforcement without any external API key. The context suite covers relevance, sensitivity/epistemic/project filters, token budgets, raw-source fallback, credential exclusion, dossier generation, missing projects, delivery audits, and `context:read` enforcement.

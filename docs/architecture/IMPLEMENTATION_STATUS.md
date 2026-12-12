@@ -1,6 +1,6 @@
 # NEURON — Implementation Status
 
-Updated: 2026-12-11
+Updated: 2026-12-12
 
 This page distinguishes verified code from the accepted implementation plan. The source of truth for the target is `docs/product/CLOUD_FIRST_MASTER_PLAN.md`; ADR-0009 records the cloud-first reset.
 
@@ -8,20 +8,20 @@ This page distinguishes verified code from the accepted implementation plan. The
 
 The following code exists from the earlier preview architecture:
 
-| Area                                                            | Verified state                                                                                                                             |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Workspace                                                       | TypeScript/pnpm monorepo with strict checks                                                                                                |
-| Contracts                                                       | Zod memory, source-event, context, and sync schemas                                                                                        |
-| Memory core                                                     | Idempotent ingestion, evidence validation, lifecycle management, dossier assembly, lexical retrieval/context packing                       |
-| Extraction experiments                                          | Rule-based and structure-first deterministic extractors with synthetic tests                                                               |
-| Preview persistence                                             | Plaintext IndexedDB repository and local replica experiments; not the target architecture                                                  |
-| Sync experiments                                                | In-memory ciphertext transport and plaintext local-replica synchronization; not cloud-canonical memory                                     |
-| Local-vault research                                            | Injected cipher boundary, ciphertext IndexedDB adapter, Protocol V1 vectors; no production cipher and paused for the initial cloud product |
-| API                                                             | Hono Node/Worker shell and in-memory transport routes                                                                                      |
-| Database                                                        | Initial Drizzle ciphertext-sync schema; no applied migrations or Neon connection                                                           |
-| Frontend                                                        | React preview over synthetic/local records; not the cloud dashboard                                                                        |
-| Validation before the cloud reset                               | 166 tests in 15 files, typecheck, build, and formatting passed locally                                                                     |
-| Validation after cloud ingestion, auth, extraction, and context | 196 tests in 19 files, including ingestion, Better Auth, extraction worker, and seven context/dossier tests                                |
+| Area                                      | Verified state                                                                                                                             |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Workspace                                 | TypeScript/pnpm monorepo with strict checks                                                                                                |
+| Contracts                                 | Zod memory, source-event, context, and sync schemas                                                                                        |
+| Memory core                               | Idempotent ingestion, evidence validation, lifecycle management, dossier assembly, lexical retrieval/context packing                       |
+| Extraction experiments                    | Rule-based and structure-first deterministic extractors with synthetic tests                                                               |
+| Preview persistence                       | Plaintext IndexedDB repository and local replica experiments; not the target architecture                                                  |
+| Sync experiments                          | In-memory ciphertext transport and plaintext local-replica synchronization; not cloud-canonical memory                                     |
+| Local-vault research                      | Injected cipher boundary, ciphertext IndexedDB adapter, Protocol V1 vectors; no production cipher and paused for the initial cloud product |
+| API                                       | Hono Node/Worker shell and in-memory transport routes                                                                                      |
+| Database                                  | Initial Drizzle ciphertext-sync schema; no applied migrations or Neon connection                                                           |
+| Frontend                                  | React preview over synthetic/local records; not the cloud dashboard                                                                        |
+| Validation before the cloud reset         | 166 tests in 15 files, typecheck, build, and formatting passed locally                                                                     |
+| Validation after context and coding hooks | 205 tests in 22 files, including the synthetic Codex → Claude Code continuity proof and five CLI tests                                     |
 
 ## Accepted implementation now in progress
 
@@ -52,17 +52,23 @@ The following code exists from the earlier preview architecture:
 - [x] Better Auth migration and cloud API tests covering scopes, revocation, and cross-account isolation
 - [x] Eight extraction-worker tests covering atomic writes, retries, stale recovery, rollback, evidence, and lock enforcement
 - [x] Seven context/dossier tests covering filters, budgets, raw fallback, missing projects, audits, and `context:read`
+- [x] Four coding-hook tests including the synthetic Codex → Claude Code proof, scopes, mismatch handling, and empty stops
+- [x] Five CLI tests covering idempotent installation, credential forwarding, and fail-open behavior
 - [ ] Rate limits, abuse controls, and managed-PostgreSQL deployment/connectivity checks
 
-The implementation now includes canonical ingestion, Better Auth/Hono integration, scoped connector credentials, authenticated `/v1/ingest`, a provider-neutral model boundary, an OpenAI-compatible structured-output adapter, and a transactional extraction worker. Memory/revision/evidence writes, extraction-run completion, and job completion are atomic. Plaintext connector secrets are returned once and only SHA-256 hashes are stored. Lexical context packets, project dossiers, recent-source fallback, and delivery audits are implemented. Live model-provider verification, consolidation, full-text/vector indexing, OAuth device flow, rate limits, hosted MCP, and real provider adapters remain pending.
+The implementation now includes canonical ingestion, Better Auth/Hono integration, scoped connector credentials, authenticated `/v1/ingest`, a provider-neutral model boundary, an OpenAI-compatible structured-output adapter, and a transactional extraction worker. Memory/revision/evidence writes, extraction-run completion, and job completion are atomic. Plaintext connector secrets are returned once and only SHA-256 hashes are stored. Lexical context packets, project dossiers, recent-source fallback, and delivery audits are implemented. Codex and Claude Code hook APIs plus initial CLI setup are implemented and synthetically verified. Live model-provider verification, live branded-client verification, consolidation, full-text/vector indexing, OAuth device flow, rate limits, hosted MCP, and additional provider adapters remain pending.
 
 ### Milestone 2 — Automatic coding-assistant proof
 
-- [ ] Codex lifecycle-hook connector
-- [ ] Claude Code HTTP/plugin-hook connector
-- [ ] `npx @neuron/cli setup`
-- [ ] Device authorization
-- [ ] Real Codex → Claude Code automatic continuity test
+- [x] Codex lifecycle-hook API connector and payload validation
+- [x] Claude Code lifecycle-hook API connector and payload validation
+- [x] Workspace/repository project resolution shared across assistants
+- [x] Initial CLI setup, credential storage, and idempotent Codex/Claude Code hook installation
+- [x] Fail-open CLI hook runner with scoped credentials and official response forwarding
+- [x] Synthetic Codex → Claude Code automatic continuity test through ingestion, extraction, context, and dossier APIs
+- [ ] OAuth device authorization and social sign-in
+- [ ] Published `npx @neuron/cli setup` package
+- [ ] Live branded Codex and Claude Code installation/behavior verification
 
 ### Milestone 3 — OpenCode and hosted MCP
 

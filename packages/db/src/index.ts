@@ -5,4 +5,5 @@ export * from "./extraction-jobs.js";
 export * from "./cloud-memory-store.js";
 export * from "./memory-reader.js";
 export * from "./context.js";
+export * from "./project-service.js";
 export * from "./database.js";

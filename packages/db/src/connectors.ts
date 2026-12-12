@@ -20,6 +20,10 @@ export interface AuthenticatedConnector {
   accountId: string;
   connectorId: string;
   credentialId: string;
+  providerId: string;
+  surface: string;
+  installationId: string;
+  adapterVersion: string;
   scopes: ConnectorScope[];
 }
 
@@ -147,7 +151,7 @@ export class ConnectorService {
 
   async authenticate(
     secretHash: string,
-    requiredScope: ConnectorScope
+    requiredScope: ConnectorScope | ConnectorScope[]
   ): Promise<AuthenticatedConnector | null> {
     const now = this.options.clock();
     const rows = await this.db
@@ -157,7 +161,11 @@ export class ConnectorService {
         credentialId: connectorCredentials.id,
         scopes: connectorCredentials.scopes,
         expiresAt: connectorCredentials.expiresAt,
-        status: connectors.status
+        status: connectors.status,
+        providerId: connectors.providerId,
+        surface: connectors.surface,
+        installationId: connectors.installationId,
+        adapterVersion: connectors.adapterVersion
       })
       .from(connectorCredentials)
       .innerJoin(
@@ -177,10 +185,12 @@ export class ConnectorService {
       .limit(1);
 
     const credential = rows[0];
+    const requiredScopes = Array.isArray(requiredScope) ? requiredScope : [requiredScope];
+    const grantedScopes = credential?.scopes ?? [];
     if (
       !credential ||
       credential.status !== "active" ||
-      !credential.scopes.includes(requiredScope)
+      !requiredScopes.every((scope) => grantedScopes.includes(scope))
     ) {
       return null;
     }
@@ -199,6 +209,10 @@ export class ConnectorService {
       accountId: credential.accountId,
       connectorId: credential.connectorId,
       credentialId: credential.credentialId,
+      providerId: credential.providerId,
+      surface: credential.surface,
+      installationId: credential.installationId,
+      adapterVersion: credential.adapterVersion,
       scopes: credential.scopes
     };
   }
