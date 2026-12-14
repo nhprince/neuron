@@ -6,7 +6,8 @@ The CLI provides guided connector setup and the lifecycle-hook runner for Codex 
 
 - Interactive email/password sign-in or first-account sign-up through Better Auth.
 - Connector registration with both `capture:write` and `context:read` scopes.
-- Idempotent installation of `UserPromptSubmit` and `Stop` hooks.
+- Idempotent installation of `UserPromptSubmit` and `Stop` hooks for Codex and Claude Code.
+- Non-destructive OpenCode V2 plugin installation with `prompt`, `context`, and `session.idle` integration.
 - Preservation of unrelated existing hook configuration.
 - Credential storage only in `~/.neuron/credentials.json` with mode `0600` on supporting platforms.
 - No credentials in project hook files.
@@ -14,6 +15,14 @@ The CLI provides guided connector setup and the lifecycle-hook runner for Codex 
 - No prompt, response, credential, or response-body logging.
 
 OAuth device authorization, social sign-in, automatic assistant detection, plugin-marketplace distribution, and live branded-client verification are still pending.
+
+## OpenCode
+
+Use `--provider opencode` to register the plugin and merge it into the V2 configuration at `$XDG_CONFIG_HOME/opencode/opencode.json` or `~/.config/opencode/opencode.json`. Unrelated settings and plugins are preserved. OpenCode watches configuration changes, so use `/reload` only if you want to force a reload; no restart is required.
+
+The development setup resolves `apps/opencode-plugin` automatically. Override it with `NEURON_OPENCODE_PLUGIN_PATH`. OpenCode's plugin reads the shared credential file and supports `NEURON_API_URL` and `NEURON_TOKEN`.
+
+Using `--provider all` configures Codex, Claude Code, and OpenCode.
 
 ## Development usage
 
@@ -61,6 +70,8 @@ neuron hook --provider codex --event user-prompt-submit
 neuron hook --provider codex --event stop
 neuron hook --provider claude-code --event user-prompt-submit
 neuron hook --provider claude-code --event stop
+neuron hook --provider opencode --event user-prompt-submit
+neuron hook --provider opencode --event stop
 ```
 
 The runner reads the official hook JSON from stdin, forwards it with the scoped connector credential, and returns the official response unchanged. Prompt requests have a 20-second timeout; stop requests have a 10-second timeout. Failures return `{}` so the assistant can continue without NEURON context.

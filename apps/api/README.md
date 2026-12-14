@@ -41,6 +41,8 @@ The first command applies the reviewed canonical Drizzle migrations. The second 
 - `POST /v1/hooks/codex/stop` — Codex response capture with `capture:write`.
 - `POST /v1/hooks/claude-code/user-prompt-submit` — Claude Code prompt capture plus context injection; requires both scopes.
 - `POST /v1/hooks/claude-code/stop` — Claude Code response capture with `capture:write`.
+- `POST /v1/hooks/opencode/user-prompt-submit` — OpenCode prompt capture plus context injection; requires both scopes.
+- `POST /v1/hooks/opencode/stop` — OpenCode response capture with `capture:write`.
 
 Dashboard ownership comes from the Better Auth session. Ingestion ownership comes from the hashed connector credential. Account and connector IDs are never accepted from untrusted request bodies.
 
@@ -66,9 +68,9 @@ Context retrieval uses the existing domain ranking and token packer over current
 
 ## Coding-assistant hooks
 
-`@neuron/connectors` validates official Codex and Claude Code hook payloads and maps them to idempotent cloud source events. Workspace/repository resolution reuses one canonical project across assistants. Prompt events are durably ingested before context retrieval; the current prompt is excluded from its own fallback packet. `additionalContext` is JSON-labelled as untrusted user-owned reference data, and successful stop events return `{}`.
+`@neuron/connectors` validates official Codex, Claude Code, and OpenCode hook payloads and maps them to idempotent cloud source events. Workspace/repository resolution reuses one canonical project across assistants. Prompt events are durably ingested before context retrieval; the current prompt is excluded from its own fallback packet. `additionalContext` is JSON-labelled as untrusted user-owned reference data, and successful stop events return `{}`.
 
-`apps/cli` installs and runs these hooks. The API can also be called directly by compatible command/HTTP hook configurations. Synthetic end-to-end tests prove Codex prompt/response capture → extraction → Claude Code context → Claude response capture. Real branded-client verification still needs to be performed with the owner's configured deployment.
+`apps/cli` installs and runs Codex/Claude Code hooks and installs the OpenCode V2 plugin. OpenCode uses `prompt` and `context` hooks plus `session.idle` response capture rather than provider-stream parsing. Synthetic end-to-end tests prove Codex prompt/response capture → extraction → Claude Code context → Claude response capture, plus OpenCode prompt/stop APIs and plugin behavior. Real branded-client verification still needs to be performed with the owner's configured deployment.
 
 ## Validation
 

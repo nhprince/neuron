@@ -109,9 +109,9 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
         contextDeliveryAudit: true,
         lifecycleHooks: true,
         hostedMcp: false,
-        providerIntegrations: ["codex-hooks", "claude-code-hooks"]
+        providerIntegrations: ["codex-hooks", "claude-code-hooks", "opencode-plugin"]
       },
-      note: "Raw ingestion, lexical context retrieval, project dossiers, delivery audit, and Codex/Claude Code hook API adapters are implemented. Live provider/model verification and real-client verification remain pending. Vector search and hosted MCP are not available. The initial cloud processes plaintext and does not claim E2EE."
+      note: "Raw ingestion, lexical context retrieval, project dossiers, delivery audit, and Codex/Claude Code/OpenCode hook adapters are implemented. Live provider/model and real-client verification remain pending. Vector search and hosted MCP are not available. The initial cloud processes plaintext and does not claim E2EE."
     })
   );
 
@@ -412,7 +412,7 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
     return context.json({});
   };
 
-  for (const assistant of ["codex", "claude-code"] as const) {
+  for (const assistant of ["codex", "claude-code", "opencode"] as const) {
     app.use(
       `/v1/hooks/${assistant}/user-prompt-submit`,
       requireConnectorScope(["capture:write", "context:read"])

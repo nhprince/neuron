@@ -17,6 +17,8 @@ export interface NeuronCredentials {
 export const defaultCredentialsPath = () => join(homedir(), ".neuron", "credentials.json");
 export const codexHooksPath = () => join(homedir(), ".codex", "hooks.json");
 export const claudeSettingsPath = () => join(homedir(), ".claude", "settings.json");
+export const opencodeConfigPath = () =>
+  join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "opencode", "opencode.json");
 
 export async function readJsonFile(path: string): Promise<unknown> {
   try {

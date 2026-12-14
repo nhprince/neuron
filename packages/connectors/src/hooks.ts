@@ -6,7 +6,7 @@ import {
 } from "@neuron/contracts";
 import { z } from "zod";
 
-export const codingAssistantSchema = z.enum(["codex", "claude-code"]);
+export const codingAssistantSchema = z.enum(["codex", "claude-code", "opencode"]);
 export type CodingAssistant = z.infer<typeof codingAssistantSchema>;
 
 export const userPromptHookSchema = z.object({

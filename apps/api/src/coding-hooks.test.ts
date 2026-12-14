@@ -15,7 +15,7 @@ const migrationsUrl = new URL("../../../packages/db/migrations/", import.meta.ur
 const NOW = new Date("2026-12-12T10:00:00.000Z");
 
 interface RegisteredConnector {
-  connector: { id: string; providerId: string };
+  connector: { id: string; providerId: "codex" | "claude-code" | "opencode" };
   credential: { secret: string };
 }
 
@@ -73,7 +73,7 @@ describe("Codex and Claude Code lifecycle hooks", () => {
 
   async function register(
     cookie: string,
-    providerId: "codex" | "claude-code",
+    providerId: "codex" | "claude-code" | "opencode",
     scopes = ["capture:write", "context:read"]
   ) {
     const response = await app.request("/v1/connectors", {
@@ -92,7 +92,7 @@ describe("Codex and Claude Code lifecycle hooks", () => {
   }
 
   function hook(
-    assistant: "codex" | "claude-code",
+    assistant: "codex" | "claude-code" | "opencode",
     event: "user-prompt-submit" | "stop",
     secret: string,
     body: Record<string, unknown>
@@ -209,6 +209,33 @@ describe("Codex and Claude Code lifecycle hooks", () => {
     expect(await db.select().from(sourceMessages)).toHaveLength(4);
     const audits = await db.select().from(contextDeliveries);
     expect(audits.some((audit) => audit.connectorId === claude.connector.id)).toBe(true);
+  });
+
+  it("accepts OpenCode prompt and stop hooks", async () => {
+    const cookie = await signUp();
+    const opencode = await register(cookie, "opencode");
+    const promptResponse = await hook(
+      "opencode",
+      "user-prompt-submit",
+      opencode.credential.secret,
+      {
+        hook_event_name: "UserPromptSubmit",
+        session_id: "opencode-session-1",
+        turn_id: "user-1",
+        prompt: "We decided to support OpenCode.",
+        cwd: "/workspace/neuron"
+      }
+    );
+    expect(promptResponse.status).toBe(200);
+    const stopResponse = await hook("opencode", "stop", opencode.credential.secret, {
+      hook_event_name: "Stop",
+      session_id: "opencode-session-1",
+      turn_id: "assistant-1",
+      last_assistant_message: "OpenCode support is implemented.",
+      cwd: "/workspace/neuron"
+    });
+    expect(stopResponse.status).toBe(200);
+    expect(await db.select().from(sourceMessages)).toHaveLength(2);
   });
 
   it("ignores an empty assistant response", async () => {
