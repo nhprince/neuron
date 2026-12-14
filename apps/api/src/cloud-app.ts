@@ -27,6 +27,7 @@ import { sql } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import type { BetterAuth } from "./auth.js";
 import { createNeuronMcpHandler } from "./mcp.js";
+import { oauthConsentDetails } from "./oauth-consent.js";
 
 interface CloudVariables {
   accountId: string;
@@ -152,12 +153,17 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
   app.use("/v1/account", requireDashboardUser);
   app.use("/v1/connectors", requireDashboardUser);
   app.use("/v1/connectors/*", requireDashboardUser);
+  app.use("/v1/oauth/*", requireDashboardUser);
 
   app.get("/v1/account", async (context) => {
     const accountId = context.get("accountId");
     await connectorService.ensureAccount(accountId);
     return context.json({ schemaVersion: 1, accountId });
   });
+
+  app.get("/v1/oauth/consent", (context) =>
+    oauthConsentDetails(dependencies.auth, context.req.raw)
+  );
 
   app.post("/v1/connectors", async (context) => {
     const body = await context.req.json().catch(() => null);
