@@ -9,9 +9,9 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error("PORT must be a valid TCP port between 1 and 65535.");
 }
 
-const { auth, pool } = createProductionAuth();
+const { auth, pool, mcpResource } = createProductionAuth();
 const database = createCloudDatabaseFromPool(pool);
-const app = createCloudApp({ auth, db: database.db });
+const app = createCloudApp({ auth, db: database.db, mcpResource });
 
 serve(
   {

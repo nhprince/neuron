@@ -66,6 +66,23 @@ Context retrieval uses the existing domain ranking and token packer over current
 
 `context_deliveries` stores request metadata, delivered memory/source IDs, token counts, and omissions. It does not duplicate the complete context packet. Project and connector ownership always come from authenticated credentials.
 
+## Hosted MCP
+
+`POST /mcp` serves the stateless MCP 2026-07-28 protocol through the official SDK. Better Auth provides OAuth 2.1 authorization with resource-bound JWT access tokens, CIMD metadata, PKCE, and protected-resource discovery. Other HTTP methods return 405, and unauthenticated requests receive an RFC 9728 challenge.
+
+Current tools:
+
+- `memory_search` — relevant memories with provenance (`mcp:read`).
+- `memory_get_context` — bounded untrusted-reference context (`mcp:read`).
+- `memory_remember` — explicit idempotent source capture (`mcp:write`).
+- `project_get_dossier` — detailed project dossier (`mcp:read`).
+
+OAuth clients map to server-owned `mcp`/`remote` connector records. Tools use the same cloud ingestion, extraction, project resolution, retrieval, and audit paths as lifecycle hooks. MCP tool use is tool-based, not automatic whole-conversation capture.
+
+For compatibility, dynamic client registration is enabled with the `infer` application type and limited `mcp:read`/`mcp:write` scopes; unauthenticated registration must be reviewed with rate limits before public deployment. Production browser sign-in and consent pages are still required for a smooth OAuth UX, and real ChatGPT/Claude/Cursor client verification remains pending.
+
+`src/mcp.test.ts` verifies the OAuth challenge, discovery metadata, non-POST rejection, a real DCR + PKCE + consent + token exchange flow, authorized tool calls, and missing-write-scope behavior.
+
 ## Coding-assistant hooks
 
 `@neuron/connectors` validates official Codex, Claude Code, and OpenCode hook payloads and maps them to idempotent cloud source events. Workspace/repository resolution reuses one canonical project across assistants. Prompt events are durably ingested before context retrieval; the current prompt is excluded from its own fallback packet. `additionalContext` is JSON-labelled as untrusted user-owned reference data, and successful stop events return `{}`.
@@ -81,10 +98,11 @@ pnpm exec vitest run apps/api/src/cloud-app.test.ts
 pnpm exec vitest run apps/api/src/extraction-worker.test.ts
 pnpm exec vitest run apps/api/src/cloud-context.test.ts
 pnpm exec vitest run apps/api/src/coding-hooks.test.ts
+pnpm exec vitest run apps/api/src/mcp.test.ts
 ```
 
 The worker suite uses deterministic synthetic model gateways to test atomic writes, retries, terminal failure, stale-job recovery, invalid evidence, project-scope safety, rollback, and lock enforcement without any external API key. The context suite covers relevance, sensitivity/epistemic/project filters, token budgets, raw-source fallback, credential exclusion, dossier generation, missing projects, delivery audits, and `context:read` enforcement.
 
 ## Still pending
 
-Live model-provider verification, consolidation/deduplication, full-text/`pgvector` indexing, OAuth/device-flow setup, rate limits, social login, hosted MCP, and verified Codex/Claude Code/OpenCode connectors. The initial cloud processes plaintext and does not claim E2EE or zero knowledge.
+Live model-provider verification, consolidation/deduplication, full-text/`pgvector` indexing, OAuth device flow, production sign-in/consent UX, rate limits, social login, real MCP client verification, and live branded Codex/Claude Code/OpenCode verification. The initial cloud processes plaintext and does not claim E2EE or zero knowledge.
