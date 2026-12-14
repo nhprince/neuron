@@ -1,6 +1,6 @@
 # NEURON — Implementation Status
 
-Updated: 2026-12-12
+Updated: 2026-12-14
 
 This page distinguishes verified code from the accepted implementation plan. The source of truth for the target is `docs/product/CLOUD_FIRST_MASTER_PLAN.md`; ADR-0009 records the cloud-first reset.
 
@@ -8,20 +8,20 @@ This page distinguishes verified code from the accepted implementation plan. The
 
 The following code exists from the earlier preview architecture:
 
-| Area                                      | Verified state                                                                                                                             |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Workspace                                 | TypeScript/pnpm monorepo with strict checks                                                                                                |
-| Contracts                                 | Zod memory, source-event, context, and sync schemas                                                                                        |
-| Memory core                               | Idempotent ingestion, evidence validation, lifecycle management, dossier assembly, lexical retrieval/context packing                       |
-| Extraction experiments                    | Rule-based and structure-first deterministic extractors with synthetic tests                                                               |
-| Preview persistence                       | Plaintext IndexedDB repository and local replica experiments; not the target architecture                                                  |
-| Sync experiments                          | In-memory ciphertext transport and plaintext local-replica synchronization; not cloud-canonical memory                                     |
-| Local-vault research                      | Injected cipher boundary, ciphertext IndexedDB adapter, Protocol V1 vectors; no production cipher and paused for the initial cloud product |
-| API                                       | Hono Node/Worker shell and in-memory transport routes                                                                                      |
-| Database                                  | Initial Drizzle ciphertext-sync schema; no applied migrations or Neon connection                                                           |
-| Frontend                                  | React preview over synthetic/local records; not the cloud dashboard                                                                        |
-| Validation before the cloud reset         | 166 tests in 15 files, typecheck, build, and formatting passed locally                                                                     |
-| Validation after context and coding hooks | 205 tests in 22 files, including the synthetic Codex → Claude Code continuity proof and five CLI tests                                     |
+| Area                                  | Verified state                                                                                                                             |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Workspace                             | TypeScript/pnpm monorepo with strict checks                                                                                                |
+| Contracts                             | Zod memory, source-event, context, and sync schemas                                                                                        |
+| Memory core                           | Idempotent ingestion, evidence validation, lifecycle management, dossier assembly, lexical retrieval/context packing                       |
+| Extraction experiments                | Rule-based and structure-first deterministic extractors with synthetic tests                                                               |
+| Preview persistence                   | Plaintext IndexedDB repository and local replica experiments; not the target architecture                                                  |
+| Sync experiments                      | In-memory ciphertext transport and plaintext local-replica synchronization; not cloud-canonical memory                                     |
+| Local-vault research                  | Injected cipher boundary, ciphertext IndexedDB adapter, Protocol V1 vectors; no production cipher and paused for the initial cloud product |
+| API                                   | Hono Node/Worker shell and in-memory transport routes                                                                                      |
+| Database                              | Initial Drizzle ciphertext-sync schema; no applied migrations or Neon connection                                                           |
+| Frontend                              | React preview over synthetic/local records; not the cloud dashboard                                                                        |
+| Validation before the cloud reset     | 166 tests in 15 files, typecheck, build, and formatting passed locally                                                                     |
+| Validation after OpenCode integration | 212 tests in 24 files, including OpenCode prompt/stop, V2 plugin behavior, and V2 CLI installation tests                                   |
 
 ## Accepted implementation now in progress
 
@@ -54,9 +54,10 @@ The following code exists from the earlier preview architecture:
 - [x] Seven context/dossier tests covering filters, budgets, raw fallback, missing projects, audits, and `context:read`
 - [x] Four coding-hook tests including the synthetic Codex → Claude Code proof, scopes, mismatch handling, and empty stops
 - [x] Five CLI tests covering idempotent installation, credential forwarding, and fail-open behavior
+- [x] OpenCode cloud-hook, V2 plugin, and V2 installer tests, with the coding-hook suite expanded to five tests and three additional tests in each OpenCode area
 - [ ] Rate limits, abuse controls, and managed-PostgreSQL deployment/connectivity checks
 
-The implementation now includes canonical ingestion, Better Auth/Hono integration, scoped connector credentials, authenticated `/v1/ingest`, a provider-neutral model boundary, an OpenAI-compatible structured-output adapter, and a transactional extraction worker. Memory/revision/evidence writes, extraction-run completion, and job completion are atomic. Plaintext connector secrets are returned once and only SHA-256 hashes are stored. Lexical context packets, project dossiers, recent-source fallback, and delivery audits are implemented. Codex and Claude Code hook APIs plus initial CLI setup are implemented and synthetically verified. Live model-provider verification, live branded-client verification, consolidation, full-text/vector indexing, OAuth device flow, rate limits, hosted MCP, and additional provider adapters remain pending.
+The implementation now includes canonical ingestion, Better Auth/Hono integration, scoped connector credentials, authenticated `/v1/ingest`, a provider-neutral model boundary, an OpenAI-compatible structured-output adapter, and a transactional extraction worker. Memory/revision/evidence writes, extraction-run completion, and job completion are atomic. Plaintext connector secrets are returned once and only SHA-256 hashes are stored. Lexical context packets, project dossiers, recent-source fallback, and delivery audits are implemented. Codex and Claude Code hook APIs plus initial CLI setup are implemented and synthetically verified. OpenCode V2 prompt/context/idle-response integration and CLI installation are also implemented with synthetic tests. Live model-provider verification, live branded-client verification, consolidation, full-text/vector indexing, OAuth device flow, rate limits, hosted MCP, and additional provider adapters remain pending.
 
 ### Milestone 2 — Automatic coding-assistant proof
 
@@ -72,7 +73,10 @@ The implementation now includes canonical ingestion, Better Auth/Hono integratio
 
 ### Milestone 3 — OpenCode and hosted MCP
 
-- [ ] OpenCode plugin adapter verified against a pinned current API
+- [x] OpenCode V2 plugin adapter against pinned `@opencode/plugin` 2.5.1
+- [x] OpenCode prompt capture, context injection, and idle-response capture with synthetic tests
+- [x] Non-destructive OpenCode V2 CLI configuration installation
+- [ ] Live OpenCode application verification
 - [ ] OAuth-protected hosted MCP server
 - [ ] Memory search/context/remember and project dossier tools
 - [ ] Guided setup and real-client MCP tests

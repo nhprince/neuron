@@ -16,7 +16,7 @@ export interface HookConfig {
   [key: string]: unknown;
 }
 
-export type HookAssistant = "codex" | "claude-code";
+export type HookAssistant = "codex" | "claude-code" | "opencode";
 export type HookEvent = "user-prompt-submit" | "stop";
 
 const EVENT_NAMES = {

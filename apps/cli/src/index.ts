@@ -14,7 +14,7 @@ async function main() {
     const event = optionValue(args, "--event");
     if (!isAssistant(provider) || !isEvent(event)) {
       throw new Error(
-        "hook requires --provider codex|claude-code and --event user-prompt-submit|stop"
+        "hook requires --provider codex|claude-code|opencode and --event user-prompt-submit|stop"
       );
     }
     await runHook({ provider, event });
@@ -29,7 +29,7 @@ function optionValue(args: string[], name: string): string | undefined {
 }
 
 function isAssistant(value: string | undefined): value is HookAssistant {
-  return value === "codex" || value === "claude-code";
+  return value === "codex" || value === "claude-code" || value === "opencode";
 }
 
 function isEvent(value: string | undefined): value is HookEvent {
@@ -40,8 +40,8 @@ function printUsage() {
   console.info(`NEURON CLI
 
 Usage:
-  neuron setup [--provider all|codex|claude-code] [--sign-up] [--api-url URL]
-  neuron hook --provider codex|claude-code --event user-prompt-submit|stop
+  neuron setup [--provider all|codex|claude-code|opencode] [--sign-up] [--api-url URL]
+  neuron hook --provider codex|claude-code|opencode --event user-prompt-submit|stop
 
 Setup uses NEURON_EMAIL and NEURON_PASSWORD when present; otherwise it prompts.
 NEURON_API_URL and NEURON_HOOK_COMMAND can override the API and hook command.

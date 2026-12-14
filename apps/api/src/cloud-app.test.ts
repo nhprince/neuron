@@ -66,7 +66,7 @@ describe("NEURON cloud API authentication and ingestion", () => {
       secretFactory: () => `nrn_conn_test-secret-${++secretCounter}`,
       clock: () => new Date("2026-12-11T12:30:00.000Z")
     });
-  });
+  }, 30_000);
 
   afterEach(async () => {
     await client.close();

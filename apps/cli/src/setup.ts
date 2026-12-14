@@ -1,14 +1,17 @@
 import { randomUUID } from "node:crypto";
 import { createInterface } from "node:readline/promises";
+import { fileURLToPath } from "node:url";
 import {
   claudeSettingsPath,
   codexHooksPath,
   loadCredentials,
+  opencodeConfigPath,
   readJsonFile,
   saveCredentials,
   writeJsonFileAtomic
 } from "./config.js";
 import { withNeuronHooks, type HookAssistant } from "./install.js";
+import { withOpenCodePlugin } from "./opencode.js";
 
 interface SetupOptions {
   apiUrl: string;
@@ -25,8 +28,11 @@ export async function runSetup(args: string[]): Promise<void> {
   const name = process.env.NEURON_NAME ?? "NEURON Owner";
   const cookie = await authenticate(options, email, password, name);
   const providers: HookAssistant[] =
-    options.provider === "all" ? ["codex", "claude-code"] : [options.provider];
+    options.provider === "all" ? ["codex", "claude-code", "opencode"] : [options.provider];
   const credentials = await loadCredentials();
+  const openCodePackage =
+    process.env.NEURON_OPENCODE_PLUGIN_PATH ??
+    fileURLToPath(new URL("../../opencode-plugin", import.meta.url));
 
   for (const provider of providers) {
     const previous = credentials.connections[provider];
@@ -40,10 +46,22 @@ export async function runSetup(args: string[]): Promise<void> {
     };
     await saveCredentials(credentials);
 
-    const path = provider === "codex" ? codexHooksPath() : claudeSettingsPath();
-    const existing = await readJsonFile(path);
-    await writeJsonFileAtomic(path, withNeuronHooks(existing, provider, options.hookCommand));
-    console.info(`Configured ${provider}. Restart the assistant to load NEURON hooks.`);
+    if (provider === "opencode") {
+      const path = opencodeConfigPath();
+      const existing = await readJsonFile(path);
+      await writeJsonFileAtomic(
+        path,
+        withOpenCodePlugin(existing, openCodePackage, options.apiUrl)
+      );
+      console.info(
+        "Configured OpenCode. Its watched config will load NEURON; use /reload if needed."
+      );
+    } else {
+      const path = provider === "codex" ? codexHooksPath() : claudeSettingsPath();
+      const existing = await readJsonFile(path);
+      await writeJsonFileAtomic(path, withNeuronHooks(existing, provider, options.hookCommand));
+      console.info(`Configured ${provider}. Restart the assistant to load NEURON hooks.`);
+    }
   }
 }
 
@@ -62,8 +80,13 @@ function parseOptions(args: string[]): SetupOptions {
       options.apiUrl = requiredValue(args[++index], arg).replace(/\/+$/, "");
     } else if (arg === "--provider") {
       const provider = requiredValue(args[++index], arg);
-      if (provider !== "all" && provider !== "codex" && provider !== "claude-code") {
-        throw new Error("--provider must be all, codex, or claude-code");
+      if (
+        provider !== "all" &&
+        provider !== "codex" &&
+        provider !== "claude-code" &&
+        provider !== "opencode"
+      ) {
+        throw new Error("--provider must be all, codex, claude-code, or opencode");
       }
       options.provider = provider;
     } else if (arg === "--email") {
@@ -111,7 +134,7 @@ async function registerConnector(
     headers: { "content-type": "application/json", cookie },
     body: JSON.stringify({
       providerId: provider,
-      surface: "cli",
+      surface: provider === "opencode" ? "plugin" : "cli",
       installationId,
       adapterVersion: "0.1.0",
       scopes: ["capture:write", "context:read"]
