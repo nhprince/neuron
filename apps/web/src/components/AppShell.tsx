@@ -69,18 +69,11 @@ export default function AppShell() {
                     : "Checking API"}
               </span>
             </div>
-            <button
-              className="account-button"
-              type="button"
-              aria-label="Local preview account"
-              title="Local preview account"
-            >
-              P
-            </button>
+            <span className="quiet-tag">CLOUD ACCOUNT</span>
           </div>
         </header>
         <main className="page-content">
-          {activePage === "overview" ? <OverviewPage apiState={apiState} /> : null}
+          {activePage === "overview" ? <OverviewPage /> : null}
           {activePage === "memory" ? <MemoryLibraryPage /> : null}
           {activePage === "connections" ? <ConnectionsPage /> : null}
           {activePage === "privacy" ? <PrivacyPage /> : null}

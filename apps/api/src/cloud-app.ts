@@ -11,10 +11,13 @@ import {
   cloudContextRequestSchema,
   cloudSourceEventSchema,
   connectorRegistrationSchema,
+  memoryKindSchema,
+  memoryLifecycleSchema,
   type ConnectorScope
 } from "@neuron/contracts";
 import {
   CloudContextService,
+  CloudDashboardService,
   CloudIngestionError,
   CloudIngestionService,
   CloudProjectNotFoundError,
@@ -74,6 +77,7 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
   const ingestionService = new CloudIngestionService(dependencies.db, { idFactory, clock });
   const contextService = new CloudContextService(dependencies.db, { idFactory, clock });
   const projectService = new CloudProjectService(dependencies.db, { idFactory, clock });
+  const dashboardService = new CloudDashboardService(dependencies.db);
   const app = new Hono<{ Variables: CloudVariables }>();
 
   app.get("/", (context) =>
@@ -154,12 +158,79 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
   app.use("/v1/connectors", requireDashboardUser);
   app.use("/v1/connectors/*", requireDashboardUser);
   app.use("/v1/oauth/*", requireDashboardUser);
+  app.use("/v1/dashboard/*", requireDashboardUser);
+  app.use("/v1/memories/*", requireDashboardUser);
+  app.use("/v1/context-deliveries", requireDashboardUser);
 
   app.get("/v1/account", async (context) => {
     const accountId = context.get("accountId");
     await connectorService.ensureAccount(accountId);
     return context.json({ schemaVersion: 1, accountId });
   });
+
+  app.get("/v1/dashboard/overview", async (context) =>
+    context.json({
+      schemaVersion: 1,
+      ...(await dashboardService.overview(context.get("accountId")))
+    })
+  );
+
+  app.get("/v1/dashboard/projects", async (context) =>
+    context.json({
+      schemaVersion: 1,
+      projects: await dashboardService.listProjects(context.get("accountId"))
+    })
+  );
+
+  app.get("/v1/dashboard/projects/:id/dossier", async (context) => {
+    const result = await contextService.getProjectDossier(
+      context.get("accountId"),
+      context.req.param("id")
+    );
+    if (!result) return jsonError(context, "NOT_FOUND", "The project was not found.", 404);
+    return context.json(result);
+  });
+
+  app.get("/v1/memories", async (context) => {
+    const kindValue = context.req.query("kind");
+    const lifecycleValue = context.req.query("lifecycle");
+    if (kindValue && !memoryKindSchema.safeParse(kindValue).success) {
+      return jsonError(context, "INVALID_REQUEST", "Unknown memory kind.", 400);
+    }
+    if (lifecycleValue && !memoryLifecycleSchema.safeParse(lifecycleValue).success) {
+      return jsonError(context, "INVALID_REQUEST", "Unknown memory lifecycle.", 400);
+    }
+    const requestedLimit = Number.parseInt(context.req.query("limit") ?? "100", 10);
+    const queryValue = context.req.query("query");
+    const projectValue = context.req.query("projectId");
+    return context.json({
+      schemaVersion: 1,
+      memories: await dashboardService.listMemories(context.get("accountId"), {
+        ...(queryValue ? { query: queryValue } : {}),
+        ...(kindValue ? { kind: memoryKindSchema.parse(kindValue) } : {}),
+        ...(lifecycleValue ? { lifecycle: memoryLifecycleSchema.parse(lifecycleValue) } : {}),
+        ...(projectValue ? { projectId: projectValue } : {}),
+        limit: Number.isSafeInteger(requestedLimit) ? requestedLimit : 100
+      })
+    });
+  });
+
+  app.get("/v1/memories/:id/evidence", async (context) => {
+    const evidence = await dashboardService.memoryEvidence(
+      context.get("accountId"),
+      context.req.param("id"),
+      Number.parseInt(context.req.query("version") ?? "1", 10)
+    );
+    if (!evidence) return jsonError(context, "NOT_FOUND", "Memory evidence was not found.", 404);
+    return context.json({ schemaVersion: 1, evidence });
+  });
+
+  app.get("/v1/context-deliveries", async (context) =>
+    context.json({
+      schemaVersion: 1,
+      deliveries: await dashboardService.listContextDeliveries(context.get("accountId"))
+    })
+  );
 
   app.get("/v1/oauth/consent", (context) =>
     oauthConsentDetails(dependencies.auth, context.req.raw)
