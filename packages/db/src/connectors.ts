@@ -42,6 +42,43 @@ export class ConnectorService {
     await this.db.insert(accounts).values({ id: accountId }).onConflictDoNothing();
   }
 
+  async ensureMcpConnector(accountId: string, oauthClientId: string) {
+    const now = this.options.clock();
+    await this.ensureAccount(accountId);
+    await this.db
+      .insert(connectors)
+      .values({
+        id: this.options.idFactory("connector"),
+        accountId,
+        providerId: "mcp",
+        surface: "remote",
+        installationId: oauthClientId,
+        adapterVersion: "mcp-2026-07-28",
+        captureCapability: "tool_based",
+        retrievalCapability: "tool_based",
+        capabilitiesVerifiedAt: now,
+        status: "active",
+        createdAt: now,
+        updatedAt: now
+      })
+      .onConflictDoNothing();
+    const rows = await this.db
+      .select()
+      .from(connectors)
+      .where(
+        and(
+          eq(connectors.accountId, accountId),
+          eq(connectors.providerId, "mcp"),
+          eq(connectors.surface, "remote"),
+          eq(connectors.installationId, oauthClientId)
+        )
+      )
+      .limit(1);
+    const connector = rows[0];
+    if (!connector || connector.status !== "active") return null;
+    return connector;
+  }
+
   async register(
     accountId: string,
     input: ConnectorRegistration,

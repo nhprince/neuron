@@ -26,6 +26,7 @@ import {
 import { sql } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import type { BetterAuth } from "./auth.js";
+import { createNeuronMcpHandler } from "./mcp.js";
 
 interface CloudVariables {
   accountId: string;
@@ -45,6 +46,7 @@ export interface CloudAppDependencies {
   idFactory?(kind: string): string;
   secretFactory?(): string;
   clock?(): Date;
+  mcpResource?: string;
 }
 
 function hashSecret(secret: string): string {
@@ -108,14 +110,22 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
         projectDossiers: true,
         contextDeliveryAudit: true,
         lifecycleHooks: true,
-        hostedMcp: false,
-        providerIntegrations: ["codex-hooks", "claude-code-hooks", "opencode-plugin"]
+        hostedMcp: Boolean(dependencies.mcpResource),
+        providerIntegrations: [
+          "codex-hooks",
+          "claude-code-hooks",
+          "opencode-plugin",
+          ...(dependencies.mcpResource ? ["hosted-mcp"] : [])
+        ]
       },
-      note: "Raw ingestion, lexical context retrieval, project dossiers, delivery audit, and Codex/Claude Code/OpenCode hook adapters are implemented. Live provider/model and real-client verification remain pending. Vector search and hosted MCP are not available. The initial cloud processes plaintext and does not claim E2EE."
+      note: dependencies.mcpResource
+        ? "Raw ingestion, retrieval, dossiers, lifecycle hooks, and hosted MCP are implemented. Live provider/model and real-client verification remain pending. The initial cloud processes plaintext and does not claim E2EE."
+        : "Raw ingestion, retrieval, dossiers, and lifecycle hooks are implemented. Hosted MCP is not configured. The initial cloud processes plaintext and does not claim E2EE."
     })
   );
 
   app.on(["GET", "POST"], "/api/auth/*", (context) => dependencies.auth.handler(context.req.raw));
+  app.on(["GET"], "/.well-known/*", (context) => dependencies.auth.handler(context.req.raw));
 
   const requireDashboardUser = async (
     context: {
@@ -422,6 +432,20 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
       handleUserPrompt(assistant, context)
     );
     app.post(`/v1/hooks/${assistant}/stop`, (context) => handleStop(assistant, context));
+  }
+
+  if (dependencies.mcpResource) {
+    const mcpHandler = createNeuronMcpHandler({
+      auth: dependencies.auth,
+      db: dependencies.db,
+      resource: dependencies.mcpResource,
+      idFactory,
+      clock
+    });
+    app.post("/mcp", (context) => mcpHandler(context.req.raw));
+    app.all("/mcp", (context) =>
+      jsonError(context, "METHOD_NOT_ALLOWED", "MCP uses stateless HTTP POST.", 405)
+    );
   }
 
   app.notFound((context) =>

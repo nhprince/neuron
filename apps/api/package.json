@@ -14,7 +14,11 @@
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.133",
+    "@better-auth/cimd": "^1.7.30",
+    "@better-auth/mcp": "^1.7.30",
+    "@better-auth/oauth-provider": "^1.7.30",
     "@hono/node-server": "^1.19.5",
+    "@modelcontextprotocol/server": "^2.5.0",
     "@neuron/connectors": "workspace:*",
     "@neuron/contracts": "workspace:*",
     "@neuron/db": "workspace:*",

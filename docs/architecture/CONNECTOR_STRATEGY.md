@@ -227,3 +227,9 @@ For browser adapters, add recorded synthetic DOM fixtures and live selector/inje
 - [Better Auth MCP plugin](https://better-auth.com/docs/plugins/mcp)
 
 Remote MCP uses OAuth-protected cloud resources. CLI installation uses device authorization where supported. Tokens are scoped and revocable, and must not be committed to project configuration.
+
+## 9. Hosted MCP implementation on 2026-12-14
+
+`POST /mcp` now serves the stateless MCP 2026-07-28 protocol through the official SDK with resource-bound JWT access tokens, CIMD metadata, PKCE, and protected-resource discovery. Available tools are `memory_search`, `memory_get_context`, `memory_remember`, and `project_get_dossier`, with separate `mcp:read` and `mcp:write` scopes.
+
+Tests verify unauthenticated challenges, discovery/405 behavior, a complete dynamic-registration + PKCE + consent + token-exchange flow, authorized tool calls, and rejection of writes without `mcp:write`. MCP remains tool-based, not automatic whole-conversation capture. Production browser sign-in/consent UX and verification in actual ChatGPT, Claude, Cursor, and other MCP clients remain pending.
