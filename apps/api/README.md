@@ -37,6 +37,7 @@ The first command applies the reviewed canonical Drizzle migrations. The second 
 - `POST /v1/ingest` — accepts a source event with `Authorization: Bearer nrn_conn_...` and `capture:write` scope.
 - `POST /v1/context` — returns a token-budgeted memory packet and optional recent project sources with `context:read` scope.
 - `GET /v1/projects/:id/dossier` — builds a detailed project dossier with `context:read` scope.
+- `GET /v1/oauth/consent` — verifies the signed OAuth query and returns safe client/scope details for the consent page.
 - `POST /v1/hooks/codex/user-prompt-submit` — Codex prompt capture plus context injection; requires both scopes.
 - `POST /v1/hooks/codex/stop` — Codex response capture with `capture:write`.
 - `POST /v1/hooks/claude-code/user-prompt-submit` — Claude Code prompt capture plus context injection; requires both scopes.
@@ -66,6 +67,10 @@ Context retrieval uses the existing domain ranking and token packer over current
 
 `context_deliveries` stores request metadata, delivered memory/source IDs, token counts, and omissions. It does not duplicate the complete context packet. Project and connector ownership always come from authenticated credentials.
 
+## OAuth sign-in and consent
+
+The React app provides `/sign-in` and `/consent`. Sign-in continues the Better Auth authorization request with credential-bearing requests. The consent endpoint validates the signed OAuth query, requires a session, and returns only safe client/scope details. Approve/deny uses Better Auth's signed consent API and follows its redirect. `mcp.test.ts` verifies valid signed details and rejects tampering or unauthenticated access.
+
 ## Hosted MCP
 
 `POST /mcp` serves the stateless MCP 2026-07-28 protocol through the official SDK. Better Auth provides OAuth 2.1 authorization with resource-bound JWT access tokens, CIMD metadata, PKCE, and protected-resource discovery. Other HTTP methods return 405, and unauthenticated requests receive an RFC 9728 challenge.
@@ -79,7 +84,7 @@ Current tools:
 
 OAuth clients map to server-owned `mcp`/`remote` connector records. Tools use the same cloud ingestion, extraction, project resolution, retrieval, and audit paths as lifecycle hooks. MCP tool use is tool-based, not automatic whole-conversation capture.
 
-For compatibility, dynamic client registration is enabled with the `infer` application type and limited `mcp:read`/`mcp:write` scopes; unauthenticated registration must be reviewed with rate limits before public deployment. Production browser sign-in and consent pages are still required for a smooth OAuth UX, and real ChatGPT/Claude/Cursor client verification remains pending.
+For compatibility, dynamic client registration is enabled with the `infer` application type and limited `mcp:read`/`mcp:write` scopes; unauthenticated registration must be reviewed with rate limits before public deployment. The React sign-in and consent pages are implemented. Real ChatGPT/Claude/Cursor client verification remains pending.
 
 `src/mcp.test.ts` verifies the OAuth challenge, discovery metadata, non-POST rejection, a real DCR + PKCE + consent + token exchange flow, authorized tool calls, and missing-write-scope behavior.
 
@@ -105,4 +110,4 @@ The worker suite uses deterministic synthetic model gateways to test atomic writ
 
 ## Still pending
 
-Live model-provider verification, consolidation/deduplication, full-text/`pgvector` indexing, OAuth device flow, production sign-in/consent UX, rate limits, social login, real MCP client verification, and live branded Codex/Claude Code/OpenCode verification. The initial cloud processes plaintext and does not claim E2EE or zero knowledge.
+Live model-provider verification, consolidation/deduplication, full-text/`pgvector` indexing, OAuth device flow, rate limits, social login, real MCP client verification, and live branded Codex/Claude Code/OpenCode verification. The initial cloud processes plaintext and does not claim E2EE or zero knowledge.

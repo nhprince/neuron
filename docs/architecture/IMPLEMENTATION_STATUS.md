@@ -8,20 +8,20 @@ This page distinguishes verified code from the accepted implementation plan. The
 
 The following code exists from the earlier preview architecture:
 
-| Area                              | Verified state                                                                                                                             |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Workspace                         | TypeScript/pnpm monorepo with strict checks                                                                                                |
-| Contracts                         | Zod memory, source-event, context, and sync schemas                                                                                        |
-| Memory core                       | Idempotent ingestion, evidence validation, lifecycle management, dossier assembly, lexical retrieval/context packing                       |
-| Extraction experiments            | Rule-based and structure-first deterministic extractors with synthetic tests                                                               |
-| Preview persistence               | Plaintext IndexedDB repository and local replica experiments; not the target architecture                                                  |
-| Sync experiments                  | In-memory ciphertext transport and plaintext local-replica synchronization; not cloud-canonical memory                                     |
-| Local-vault research              | Injected cipher boundary, ciphertext IndexedDB adapter, Protocol V1 vectors; no production cipher and paused for the initial cloud product |
-| API                               | Hono Node/Worker shell and in-memory transport routes                                                                                      |
-| Database                          | Initial Drizzle ciphertext-sync schema; no applied migrations or Neon connection                                                           |
-| Frontend                          | React preview over synthetic/local records; not the cloud dashboard                                                                        |
-| Validation before the cloud reset | 166 tests in 15 files, typecheck, build, and formatting passed locally                                                                     |
-| Validation after hosted MCP       | 216 tests in 25 files, including full DCR + PKCE + consent + token exchange and four MCP protocol/OAuth tests                              |
+| Area                                     | Verified state                                                                                                                             |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Workspace                                | TypeScript/pnpm monorepo with strict checks                                                                                                |
+| Contracts                                | Zod memory, source-event, context, and sync schemas                                                                                        |
+| Memory core                              | Idempotent ingestion, evidence validation, lifecycle management, dossier assembly, lexical retrieval/context packing                       |
+| Extraction experiments                   | Rule-based and structure-first deterministic extractors with synthetic tests                                                               |
+| Preview persistence                      | Plaintext IndexedDB repository and local replica experiments; not the target architecture                                                  |
+| Sync experiments                         | In-memory ciphertext transport and plaintext local-replica synchronization; not cloud-canonical memory                                     |
+| Local-vault research                     | Injected cipher boundary, ciphertext IndexedDB adapter, Protocol V1 vectors; no production cipher and paused for the initial cloud product |
+| API                                      | Hono Node/Worker shell and in-memory transport routes                                                                                      |
+| Database                                 | Initial Drizzle ciphertext-sync schema; no applied migrations or Neon connection                                                           |
+| Frontend                                 | React preview over synthetic/local records; not the cloud dashboard                                                                        |
+| Validation before the cloud reset        | 166 tests in 15 files, typecheck, build, and formatting passed locally                                                                     |
+| Validation after hosted MCP and OAuth UX | 220 tests in 26 files, including signed consent details, tamper rejection, and browser redirect helpers                                    |
 
 ## Accepted implementation now in progress
 
@@ -56,9 +56,10 @@ The following code exists from the earlier preview architecture:
 - [x] Five CLI tests covering idempotent installation, credential forwarding, and fail-open behavior
 - [x] OpenCode cloud-hook, V2 plugin, and V2 installer tests, with the coding-hook suite expanded to five tests and three additional tests in each OpenCode area
 - [x] Four hosted MCP tests covering OAuth challenge/discovery, full PKCE/token flow, authorized tools, and missing write scope
+- [x] Signed consent-details, tamper-rejection, session-enforcement, and browser redirect tests
 - [ ] Rate limits, abuse controls, and managed-PostgreSQL deployment/connectivity checks
 
-The implementation now includes canonical ingestion, Better Auth/Hono integration, scoped connector credentials, authenticated `/v1/ingest`, a provider-neutral model boundary, an OpenAI-compatible structured-output adapter, and a transactional extraction worker. Memory/revision/evidence writes, extraction-run completion, and job completion are atomic. Plaintext connector secrets are returned once and only SHA-256 hashes are stored. Lexical context packets, project dossiers, recent-source fallback, and delivery audits are implemented. Codex and Claude Code hook APIs plus initial CLI setup are implemented and synthetically verified. OpenCode V2 prompt/context/idle-response integration and CLI installation are also implemented with synthetic tests. Hosted MCP with OAuth and four memory/project tools is implemented, including a real authorization-code/token test flow. Live model-provider verification, production sign-in/consent UX, real MCP client verification, live branded-client verification, consolidation, full-text/vector indexing, OAuth device flow, rate limits, and additional provider adapters remain pending.
+The implementation now includes canonical ingestion, Better Auth/Hono integration, scoped connector credentials, authenticated `/v1/ingest`, a provider-neutral model boundary, an OpenAI-compatible structured-output adapter, and a transactional extraction worker. Memory/revision/evidence writes, extraction-run completion, and job completion are atomic. Plaintext connector secrets are returned once and only SHA-256 hashes are stored. Lexical context packets, project dossiers, recent-source fallback, and delivery audits are implemented. Codex and Claude Code hook APIs plus initial CLI setup are implemented and synthetically verified. OpenCode V2 prompt/context/idle-response integration and CLI installation are also implemented with synthetic tests. Hosted MCP with OAuth and four memory/project tools is implemented, including a real authorization-code/token test flow. Production sign-in/consent pages and signed-query verification are implemented. Live model-provider verification, real MCP client verification, live branded-client verification, consolidation, full-text/vector indexing, OAuth device flow, rate limits, and additional provider adapters remain pending.
 
 ### Milestone 2 — Automatic coding-assistant proof
 
@@ -82,7 +83,8 @@ The implementation now includes canonical ingestion, Better Auth/Hono integratio
 - [x] Resource-bound JWTs, CIMD/discovery, PKCE authorization-code flow, and read/write scopes
 - [x] Memory search/context/remember and project dossier tools
 - [x] OAuth challenge, discovery, authorized tool, and missing-write-scope tests
-- [ ] Production browser sign-in/consent UX and real MCP client verification
+- [x] Production sign-in/consent pages with signed-query verification and approve/deny continuation
+- [ ] Real MCP client verification
 
 ### Later integration register
 
@@ -96,7 +98,7 @@ Cursor, Gemini CLI/Antigravity, GitHub Copilot surfaces, Cline, Roo Code, Contin
 - Applied migrations outside the test environment
 - Live production model-provider verification and memory consolidation
 - Semantic/vector retrieval
-- Verified third-party hosted MCP client compatibility and production OAuth sign-in/consent UX
+- Verified third-party hosted MCP client compatibility
 - Codex, Claude Code, OpenCode, or other provider compatibility
 - Export/backup/restore
 - E2EE, zero knowledge, production vault encryption, or security certification

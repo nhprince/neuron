@@ -94,7 +94,11 @@ describe("hosted MCP and OAuth", () => {
     return response.headers.get("set-cookie")?.split(";")[0] as string;
   }
 
-  async function authorizeClient(cookie: string, scopes = "openid profile mcp:read mcp:write") {
+  async function authorizeClient(
+    cookie: string,
+    scopes = "openid profile mcp:read mcp:write",
+    onConsentLocation?: (location: string) => void
+  ) {
     const registration = await app.request("/api/auth/oauth2/register", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -121,6 +125,7 @@ describe("hosted MCP and OAuth", () => {
     const authorization = await app.request(authorizeUrl, { headers: { cookie } });
     let location = authorization.headers.get("location");
     if (location?.startsWith("/consent")) {
+      onConsentLocation?.(location);
       const consent = await app.request("/api/auth/oauth2/consent", {
         method: "POST",
         headers: { "content-type": "application/json", cookie },
@@ -192,6 +197,39 @@ describe("hosted MCP and OAuth", () => {
     expect(metadata.status).toBe(200);
     expect(await metadata.text()).toContain(resource);
     expect((await app.request("/mcp")).status).toBe(405);
+  });
+
+  it("returns verified consent details and rejects tampering", async () => {
+    const cookie = await signUp();
+    let consentPath = "";
+    await authorizeClient(cookie, "openid profile mcp:read mcp:write", (location) => {
+      consentPath = location;
+    });
+    expect(consentPath).toContain("/consent?");
+    const consentQuery = consentPath.slice("/consent".length);
+
+    const response = await app.request(`/v1/oauth/consent${consentQuery}`, {
+      headers: { cookie }
+    });
+    if (response.status !== 200) {
+      throw new Error(
+        `Consent details failed (${response.status}) at /v1/oauth/consent${consentPath}: ${await response.text()}`
+      );
+    }
+    const details = (await response.json()) as {
+      client: { name: string };
+      scope: string;
+      redirectUri: string;
+    };
+    expect(details.client.name).toBe("Synthetic MCP Client");
+    expect(details.scope).toContain("mcp:read");
+    expect(details.redirectUri).toBe("http://localhost:9999/callback");
+
+    const tampered = consentQuery.replace(/sig=[^&]+/, "sig=tampered");
+    expect(
+      (await app.request(`/v1/oauth/consent${tampered}`, { headers: { cookie } })).status
+    ).toBe(400);
+    expect((await app.request(`/v1/oauth/consent${consentQuery}`)).status).toBe(401);
   });
 
   it("serves OAuth-protected MCP tools after a PKCE authorization-code flow", async () => {
