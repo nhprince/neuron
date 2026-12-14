@@ -38,6 +38,12 @@ The first command applies the reviewed canonical Drizzle migrations. The second 
 - `POST /v1/context` — returns a token-budgeted memory packet and optional recent project sources with `context:read` scope.
 - `GET /v1/projects/:id/dossier` — builds a detailed project dossier with `context:read` scope.
 - `GET /v1/oauth/consent` — verifies the signed OAuth query and returns safe client/scope details for the consent page.
+- `GET /v1/dashboard/overview` — session-scoped real memory/project/connector/extraction counts and recent activity.
+- `GET /v1/dashboard/projects` — session-scoped projects and memory totals.
+- `GET /v1/dashboard/projects/:id/dossier` — session-scoped project dossier.
+- `GET /v1/memories` — session-scoped memory search and filters.
+- `GET /v1/memories/:id/evidence` — session-scoped raw source evidence.
+- `GET /v1/context-deliveries` — session-scoped delivery metadata without full packets.
 - `POST /v1/hooks/codex/user-prompt-submit` — Codex prompt capture plus context injection; requires both scopes.
 - `POST /v1/hooks/codex/stop` — Codex response capture with `capture:write`.
 - `POST /v1/hooks/claude-code/user-prompt-submit` — Claude Code prompt capture plus context injection; requires both scopes.
@@ -66,6 +72,12 @@ Memory, immutable revisions, evidence, extraction-run completion, and job comple
 Context retrieval uses the existing domain ranking and token packer over current cloud revisions. It enforces project, lifecycle, temporal, sensitivity, and epistemic filters. Recent raw sources can supplement extraction still in progress, but only for the requested project; credential-shaped source text is excluded and raw sources share the same total token budget. This is currently lexical/project retrieval, not vector search.
 
 `context_deliveries` stores request metadata, delivered memory/source IDs, token counts, and omissions. It does not duplicate the complete context packet. Project and connector ownership always come from authenticated credentials.
+
+## Real cloud dashboard
+
+The React Overview, Projects, Memory Library/evidence, Project Dossier, and Connections screens now read canonical cloud state through Better Auth sessions. They no longer use the old synthetic browser preview or local replicas. `CloudDashboardService` provides actual counts, project memory totals, memory filters, source evidence, and delivery metadata without exposing credential hashes or full context packets.
+
+`src/dashboard.test.ts` verifies real counts, project/memory filtering, owner-only evidence, dossiers, delivery activity, session enforcement, and cross-account isolation.
 
 ## OAuth sign-in and consent
 
@@ -104,6 +116,7 @@ pnpm exec vitest run apps/api/src/extraction-worker.test.ts
 pnpm exec vitest run apps/api/src/cloud-context.test.ts
 pnpm exec vitest run apps/api/src/coding-hooks.test.ts
 pnpm exec vitest run apps/api/src/mcp.test.ts
+pnpm exec vitest run apps/api/src/dashboard.test.ts
 ```
 
 The worker suite uses deterministic synthetic model gateways to test atomic writes, retries, terminal failure, stale-job recovery, invalid evidence, project-scope safety, rollback, and lock enforcement without any external API key. The context suite covers relevance, sensitivity/epistemic/project filters, token budgets, raw-source fallback, credential exclusion, dossier generation, missing projects, delivery audits, and `context:read` enforcement.

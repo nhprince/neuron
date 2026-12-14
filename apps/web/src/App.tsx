@@ -1,4 +1,5 @@
 import "./auth.css";
+import "./dashboard.css";
 import AppShell from "./components/AppShell";
 import { ConsentPage, SignInPage } from "./pages/AuthPages";
 import MarketingLanding from "./pages/MarketingLanding";

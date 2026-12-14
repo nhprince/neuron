@@ -1,57 +1,46 @@
-import { useEffect, useRef, useState } from "react";
-import { Icon, StatusDot } from "../components/ui";
-import {
-  AUTO_SYNC_INTERVAL_MS_EXPORT,
-  connectionManager,
-  type Connection
-} from "../data/connection-manager";
-import type { MemoryItem } from "@neuron/contracts";
+import { useEffect, useState } from "react";
+import { getConnectors, revokeConnector, type CloudConnector } from "../cloud";
+import { EmptyState, Icon, PageHeading, StatusDot } from "../components/ui";
 
-/**
- * Connections: multiple assistants, each with its own replica, synced
- * automatically in both directions.
- *
- * Honest by construction. These connections are local bridges - they genuinely
- * push and pull memories, but they are not wired to any AI provider, because no
- * provider has been chosen and the repository's rule is never to imply a
- * capability that has not been verified. The page says exactly that rather than
- * showing a "connected" badge that means nothing.
- */
-
-const STATE_COPY: Record<
-  Connection["state"],
-  { label: string; tone: "success" | "warning" | "muted" }
-> = {
-  connecting: { label: "Connecting", tone: "muted" },
-  connected: { label: "Connected", tone: "success" },
-  syncing: { label: "Syncing", tone: "success" },
-  paused: { label: "Paused", tone: "muted" },
-  "needs-attention": { label: "Needs attention", tone: "warning" }
+const stateCopy = {
+  active: { label: "Active", tone: "success" as const },
+  paused: { label: "Paused", tone: "muted" as const },
+  needs_attention: { label: "Needs attention", tone: "warning" as const },
+  revoked: { label: "Revoked", tone: "muted" as const }
 };
 
-function relativeTime(iso: string | null): string {
-  if (!iso) return "Never";
-  const seconds = Math.round((Date.now() - Date.parse(iso)) / 1000);
-  if (seconds < 10) return "Just now";
-  if (seconds < 60) return `${seconds}s ago`;
-  if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
-  return `${Math.floor(seconds / 3600)}h ago`;
+function capability(value: string) {
+  switch (value) {
+    case "automatic":
+      return "Automatic";
+    case "tool_based":
+      return "Tool-based";
+    case "session_based":
+      return "Session-based";
+    case "manual":
+      return "Manual";
+    case "unsupported":
+      return "Unsupported";
+    default:
+      return "Not verified";
+  }
 }
 
-function ConnectionCard({ connection }: { connection: Connection }) {
-  const [replicaCount, setReplicaCount] = useState<number | null>(null);
-  const copy = STATE_COPY[connection.state];
+function lastSeen(value: string | null) {
+  if (!value) return "Never";
+  return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(
+    new Date(value)
+  );
+}
 
-  useEffect(() => {
-    let active = true;
-    void connectionManager.replicaRecords(connection.id).then((records) => {
-      if (active) setReplicaCount(records.length);
-    });
-    return () => {
-      active = false;
-    };
-  }, [connection.id, connection.lastSyncedAt]);
-
+function ConnectorCard({
+  connector,
+  onRevoke
+}: {
+  connector: CloudConnector;
+  onRevoke: () => void;
+}) {
+  const state = stateCopy[connector.status];
   return (
     <article className="connection-card">
       <header className="connection-card-heading">
@@ -59,171 +48,127 @@ function ConnectionCard({ connection }: { connection: Connection }) {
           <Icon name="plug" size={18} />
         </span>
         <div className="connection-card-title">
-          <strong>{connection.label}</strong>
-          <span className="connection-card-id">{connection.id}</span>
+          <strong>{connector.providerId}</strong>
+          <span className="connection-card-id">
+            {connector.surface} · {connector.adapterVersion}
+          </span>
         </div>
-        <span className={`connection-state connection-state--${connection.state}`}>
-          <StatusDot tone={copy.tone} />
-          {copy.label}
+        <span className={`connection-state connection-state--${connector.status}`}>
+          <StatusDot tone={state.tone} />
+          {state.label}
         </span>
       </header>
-
       <dl className="connection-stats">
         <div>
-          <dt>Memories pulled</dt>
-          <dd>{connection.totalPulled}</dd>
+          <dt>Capture</dt>
+          <dd>{capability(connector.captureCapability)}</dd>
         </div>
         <div>
-          <dt>Memories pushed</dt>
-          <dd>{connection.totalPushed}</dd>
+          <dt>Context</dt>
+          <dd>{capability(connector.retrievalCapability)}</dd>
         </div>
         <div>
-          <dt>In its replica</dt>
-          <dd>{replicaCount === null ? "…" : replicaCount}</dd>
+          <dt>Installation</dt>
+          <dd>{connector.installationId}</dd>
         </div>
         <div>
-          <dt>Last sync</dt>
-          <dd>{relativeTime(connection.lastSyncedAt)}</dd>
+          <dt>Last seen</dt>
+          <dd>{lastSeen(connector.lastSeenAt)}</dd>
         </div>
       </dl>
-
-      <footer className="connection-card-actions">
-        {connection.state === "paused" ? (
-          <button
-            className="button button-primary"
-            type="button"
-            onClick={() => connectionManager.resume(connection.id)}
-          >
-            <Icon name="restore" size={15} /> Resume
+      {connector.status !== "revoked" ? (
+        <footer className="connection-card-actions">
+          <button className="button button-danger-quiet" type="button" onClick={onRevoke}>
+            <Icon name="trash" size={15} /> Revoke connector
           </button>
-        ) : (
-          <button
-            className="button button-secondary"
-            type="button"
-            onClick={() => connectionManager.pause(connection.id)}
-          >
-            <Icon name="pause" size={15} /> Pause
-          </button>
-        )}
-        <button
-          className="button button-secondary"
-          type="button"
-          onClick={() => void connectionManager.syncOne(connection.id)}
-          disabled={connection.state === "paused"}
-        >
-          <Icon name="activity" size={15} /> Sync now
-        </button>
-        <button
-          className="button button-danger-quiet"
-          type="button"
-          onClick={() => connectionManager.remove(connection.id)}
-        >
-          <Icon name="trash" size={15} /> Remove
-        </button>
-      </footer>
+        </footer>
+      ) : null}
     </article>
   );
 }
 
-function ConnectionsPage() {
-  const [connections, setConnections] = useState<Connection[]>(() => connectionManager.list());
-  const [label, setLabel] = useState("");
+export function ConnectionsPage() {
+  const [connectors, setConnectors] = useState<CloudConnector[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-  const started = useRef(false);
 
-  // Re-render whenever the manager changes, and run the automatic sync loop for
-  // as long as the page is mounted.
-  useEffect(() => {
-    const unsubscribe = connectionManager.subscribe(() => {
-      setConnections(connectionManager.list());
-    });
-    if (!started.current) {
-      started.current = true;
-      connectionManager.start();
-    }
-    return unsubscribe;
-  }, []);
+  function load() {
+    setLoading(true);
+    void getConnectors()
+      .then((result) => {
+        setConnectors(result.connectors);
+        setError(false);
+      })
+      .catch(() => setError(true))
+      .finally(() => setLoading(false));
+  }
 
-  function add(event: React.FormEvent) {
-    event.preventDefault();
-    const trimmed = label.trim();
-    if (trimmed.length === 0) return;
+  useEffect(load, []);
 
-    connectionManager.add(trimmed);
-    setLabel("");
-    setNotice(
-      `Connected "${trimmed}". Sync runs automatically every ${AUTO_SYNC_INTERVAL_MS_EXPORT / 1000}s.`
-    );
+  async function revoke(connector: CloudConnector) {
+    if (!window.confirm(`Revoke ${connector.providerId}? Its credentials will stop working.`))
+      return;
+    await revokeConnector(connector.id);
+    setNotice(`${connector.providerId} was revoked.`);
+    load();
   }
 
   return (
     <>
-      <h1 className="page-title">Connections</h1>
-      <p className="page-lede">
-        Connect the same assistant from several accounts. Each connection keeps its own copy of your
-        memories, and the two are kept in step automatically in both directions.
-      </p>
-
+      <PageHeading
+        eyebrow="REAL INTEGRATIONS"
+        title="Connections"
+        description="See which assistants can capture and retrieve memory, and revoke access when you no longer need it."
+      />
       <div className="connections-honesty">
         <span className="connections-honesty-icon">
           <Icon name="info" size={18} />
         </span>
         <div>
-          <strong>These are local bridges, not real assistants</strong>
+          <strong>Connectors are shown only after registration</strong>
           <p>
-            A connection genuinely pushes and pulls your memories, so you can watch the sync work.
-            It is not connected to any AI provider: no provider has been verified yet, and NEURON
-            does not show a connection as working before that happens. When a real adapter exists,
-            this screen is unchanged - the adapter takes the place of the bridge.
+            Install Codex, Claude Code, or the OpenCode plugin with the NEURON CLI. Capture and
+            context capabilities are reported separately; MCP access is tool-based, not automatic
+            conversation monitoring.
           </p>
         </div>
       </div>
-
-      <form className="connection-form" onSubmit={add}>
-        <label className="connection-form-field">
-          <span>Connection name</span>
-          <input
-            value={label}
-            onChange={(event) => setLabel(event.target.value)}
-            placeholder="e.g. Assistant · work account"
-            maxLength={80}
-            required
-          />
-        </label>
-        <button className="button button-primary" type="submit">
-          <Icon name="plus" size={16} /> Connect
-        </button>
-      </form>
-
       {notice ? (
         <p className="connection-notice" role="status">
           <Icon name="check" size={15} />
           {notice}
         </p>
       ) : null}
-
-      {connections.length === 0 ? (
-        <div className="memory-empty-panel compact-empty">
-          <div className="empty-state">
-            <div className="empty-state-icon">
-              <Icon name="connections" size={22} />
-            </div>
-            <h3>No connections yet</h3>
-            <p>
-              Add one above. Its replica is created immediately and the first sync starts at once.
-            </p>
-          </div>
-        </div>
+      {error ? (
+        <EmptyState
+          icon="alert"
+          title="Connectors could not be loaded"
+          description="Check the API connection and try again."
+        />
+      ) : loading ? (
+        <EmptyState
+          icon="clock"
+          title="Loading connectors"
+          description="Reading your registered integrations."
+        />
+      ) : connectors.length === 0 ? (
+        <EmptyState
+          icon="connections"
+          title="No connectors yet"
+          description="Run the NEURON CLI setup to install a supported coding assistant. Registered connectors will appear here with their actual capabilities."
+        />
       ) : (
         <div className="connection-grid">
-          {connections.map((connection) => (
-            <ConnectionCard key={connection.id} connection={connection} />
+          {connectors.map((connector) => (
+            <ConnectorCard
+              key={connector.id}
+              connector={connector}
+              onRevoke={() => void revoke(connector)}
+            />
           ))}
         </div>
       )}
     </>
   );
 }
-
-export { ConnectionsPage };
-export type { MemoryItem };
