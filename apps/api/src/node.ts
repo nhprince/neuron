@@ -11,7 +11,13 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 
 const { auth, pool, mcpResource } = createProductionAuth();
 const database = createCloudDatabaseFromPool(pool);
-const app = createCloudApp({ auth, db: database.db, mcpResource });
+const app = createCloudApp({
+  auth,
+  db: database.db,
+  mcpResource,
+  trustProxy: process.env.TRUST_PROXY === "true",
+  webDistDir: process.env.WEB_DIST_DIR ?? "apps/web/dist"
+});
 
 serve(
   {

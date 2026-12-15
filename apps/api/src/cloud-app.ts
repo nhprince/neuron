@@ -1,4 +1,6 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { join } from "node:path";
+import { serveStatic } from "@hono/node-server/serve-static";
 import {
   formatAdditionalContext,
   stopHookSchema,
@@ -31,6 +33,7 @@ import { Hono, type Context } from "hono";
 import type { BetterAuth } from "./auth.js";
 import { createNeuronMcpHandler } from "./mcp.js";
 import { oauthConsentDetails } from "./oauth-consent.js";
+import { InMemoryRateLimiter, rateLimit, type RateLimiter } from "./rate-limit.js";
 
 interface CloudVariables {
   accountId: string;
@@ -51,6 +54,9 @@ export interface CloudAppDependencies {
   secretFactory?(): string;
   clock?(): Date;
   mcpResource?: string;
+  rateLimiter?: RateLimiter;
+  trustProxy?: boolean;
+  webDistDir?: string;
 }
 
 function hashSecret(secret: string): string {
@@ -78,15 +84,24 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
   const contextService = new CloudContextService(dependencies.db, { idFactory, clock });
   const projectService = new CloudProjectService(dependencies.db, { idFactory, clock });
   const dashboardService = new CloudDashboardService(dependencies.db);
+  const rateLimiter = dependencies.rateLimiter ?? new InMemoryRateLimiter();
+  const trustProxy = dependencies.trustProxy ?? false;
   const app = new Hono<{ Variables: CloudVariables }>();
 
-  app.get("/", (context) =>
-    context.json({
+  app.get("/", async (context) => {
+    if (dependencies.webDistDir) {
+      const response = await serveStatic({ path: join(dependencies.webDistDir, "index.html") })(
+        context,
+        async () => undefined
+      );
+      if (response) return response;
+    }
+    return context.json({
       name: "NEURON Cloud API",
       tagline: "One memory. Every intelligence.",
       status: "cloud-foundation"
-    })
-  );
+    });
+  });
 
   app.get("/health", async (context) => {
     try {
@@ -127,6 +142,31 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
         ? "Raw ingestion, retrieval, dossiers, lifecycle hooks, and hosted MCP are implemented. Live provider/model and real-client verification remain pending. The initial cloud processes plaintext and does not claim E2EE."
         : "Raw ingestion, retrieval, dossiers, and lifecycle hooks are implemented. Hosted MCP is not configured. The initial cloud processes plaintext and does not claim E2EE."
     })
+  );
+
+  app.use(
+    "/api/auth/*",
+    rateLimit({ bucket: "auth", limit: 20, windowMs: 5 * 60_000 }, rateLimiter, trustProxy)
+  );
+  app.use(
+    "/v1/ingest",
+    rateLimit({ bucket: "ingest", limit: 120, windowMs: 60_000 }, rateLimiter, trustProxy)
+  );
+  app.use(
+    "/v1/hooks/*",
+    rateLimit({ bucket: "hooks", limit: 240, windowMs: 60_000 }, rateLimiter, trustProxy)
+  );
+  app.use(
+    "/v1/context",
+    rateLimit({ bucket: "context", limit: 120, windowMs: 60_000 }, rateLimiter, trustProxy)
+  );
+  app.use(
+    "/mcp",
+    rateLimit({ bucket: "mcp", limit: 120, windowMs: 60_000 }, rateLimiter, trustProxy)
+  );
+  app.use(
+    "/v1/*",
+    rateLimit({ bucket: "api", limit: 300, windowMs: 60_000 }, rateLimiter, trustProxy)
   );
 
   app.on(["GET", "POST"], "/api/auth/*", (context) => dependencies.auth.handler(context.req.raw));
@@ -525,9 +565,23 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
     );
   }
 
-  app.notFound((context) =>
-    jsonError(context, "NOT_FOUND", "The requested API route does not exist.", 404)
-  );
+  if (dependencies.webDistDir) {
+    app.use("/assets/*", serveStatic({ root: dependencies.webDistDir }));
+  }
+
+  app.notFound(async (context) => {
+    const path = context.req.path;
+    const isApiRoute =
+      path === "/health" || path === "/mcp" || path.startsWith("/v1/") || path.startsWith("/api/");
+    if (dependencies.webDistDir && context.req.method === "GET" && !isApiRoute) {
+      const response = await serveStatic({ path: join(dependencies.webDistDir, "index.html") })(
+        context,
+        async () => undefined
+      );
+      if (response) return response;
+    }
+    return jsonError(context, "NOT_FOUND", "The requested API route does not exist.", 404);
+  });
 
   app.onError((error, context) => {
     // Never log request bodies, source content, credentials, or authorization headers.
