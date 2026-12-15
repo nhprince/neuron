@@ -3,20 +3,24 @@ FROM node:24-alpine AS build
 WORKDIR /workspace
 RUN corepack enable && corepack prepare pnpm@10.17.1 --activate
 
-COPY . .
-RUN pnpm install --no-frozen-lockfile
-RUN pnpm --filter @neuron/api build
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc tsconfig.base.json ./
+COPY apps ./apps
+COPY packages ./packages
+RUN pnpm install --frozen-lockfile
+RUN pnpm build
 
 FROM node:24-alpine AS runtime
 
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=8787
+ENV WEB_DIST_DIR=apps/web/dist
 
 COPY --from=build /workspace/node_modules ./node_modules
-COPY --from=build /workspace/apps/api/node_modules ./apps/api/node_modules
-COPY --from=build /workspace/apps/api/package.json ./apps/api/package.json
-COPY --from=build /workspace/apps/api/dist ./apps/api/dist
+COPY --from=build /workspace/apps ./apps
+COPY --from=build /workspace/packages ./packages
+COPY --from=build /workspace/package.json ./package.json
+COPY --from=build /workspace/pnpm-workspace.yaml ./pnpm-workspace.yaml
 
 EXPOSE 8787
 

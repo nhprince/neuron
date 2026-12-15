@@ -17,5 +17,48 @@ services:
       timeout: 3s
       retries: 10
 
+  migrate:
+    build: .
+    command: sh -c "pnpm --filter @neuron/db db:migrate && pnpm --filter @neuron/api auth:migrate"
+    environment:
+      DATABASE_URL: postgres://neuron:neuron@postgres:5432/neuron
+      BETTER_AUTH_URL: http://localhost:8787
+      BETTER_AUTH_SECRET: dev-only-not-a-production-secret-123456
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  cloud:
+    build: .
+    environment:
+      NODE_ENV: production
+      PORT: 8787
+      DATABASE_URL: postgres://neuron:neuron@postgres:5432/neuron
+      BETTER_AUTH_URL: http://localhost:8787
+      BETTER_AUTH_SECRET: dev-only-not-a-production-secret-123456
+      BETTER_AUTH_TRUSTED_ORIGINS: http://localhost:8787
+      AUTH_DISABLE_SIGN_UP: "false"
+      TRUST_PROXY: "false"
+      WEB_DIST_DIR: apps/web/dist
+    ports:
+      - "8787:8787"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    build: .
+    command: node apps/api/dist/extraction-worker-node.js
+    profiles: ["extraction"]
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://neuron:neuron@postgres:5432/neuron
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      EXTRACTION_MODEL: ${EXTRACTION_MODEL:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+    depends_on:
+      cloud:
+        condition: service_started
+
 volumes:
   neuron-postgres-data:

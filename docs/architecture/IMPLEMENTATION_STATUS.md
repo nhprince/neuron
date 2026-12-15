@@ -21,7 +21,7 @@ The following code exists from the earlier preview architecture:
 | Database                              | Initial Drizzle ciphertext-sync schema; no applied migrations or Neon connection                                                           |
 | Frontend                              | React preview over synthetic/local records; not the cloud dashboard                                                                        |
 | Validation before the cloud reset     | 166 tests in 15 files, typecheck, build, and formatting passed locally                                                                     |
-| Validation after real cloud dashboard | 226 tests in 28 files, including dashboard read models, owner-only evidence, and cloud client behavior                                     |
+| Validation after production hardening | 231 tests in 30 files, including rate limits, proxy handling, SPA hosting, and API 404 preservation                                        |
 
 ## Accepted implementation now in progress
 
@@ -55,12 +55,15 @@ The following code exists from the earlier preview architecture:
 - [x] Four coding-hook tests including the synthetic Codex → Claude Code proof, scopes, mismatch handling, and empty stops
 - [x] Five CLI tests covering idempotent installation, credential forwarding, and fail-open behavior
 - [x] OpenCode cloud-hook, V2 plugin, and V2 installer tests, with the coding-hook suite expanded to five tests and three additional tests in each OpenCode area
-- [x] Four hosted MCP tests covering OAuth challenge/discovery, full PKCE/token flow, authorized tools, and missing write scope
+- [x] Five hosted MCP tests covering OAuth challenge/discovery, full PKCE/token flow, authorized tools, signed consent details, and missing write scope
 - [x] Signed consent-details, tamper-rejection, session-enforcement, and browser redirect tests
 - [x] Four dashboard API tests and two cloud client tests covering real state, filters, evidence, activity, and account isolation
-- [ ] Rate limits, abuse controls, and managed-PostgreSQL deployment/connectivity checks
+- [x] Three rate-limit tests and two SPA/static-hosting tests
+- [x] Single-process rate limits with HTTP 429, Retry-After, and trusted-proxy controls
+- [x] Unified dashboard/API container with production dist exports and SPA fallback
+- [ ] Shared multi-instance rate limiting and managed-PostgreSQL deployment/connectivity checks
 
-The implementation now includes canonical ingestion, Better Auth/Hono integration, scoped connector credentials, authenticated `/v1/ingest`, a provider-neutral model boundary, an OpenAI-compatible structured-output adapter, and a transactional extraction worker. Memory/revision/evidence writes, extraction-run completion, and job completion are atomic. Plaintext connector secrets are returned once and only SHA-256 hashes are stored. Lexical context packets, project dossiers, recent-source fallback, and delivery audits are implemented. Codex and Claude Code hook APIs plus initial CLI setup are implemented and synthetically verified. OpenCode V2 prompt/context/idle-response integration and CLI installation are also implemented with synthetic tests. Hosted MCP with OAuth and four memory/project tools is implemented, including a real authorization-code/token test flow. Production sign-in/consent pages, signed-query verification, and the real cloud-backed dashboard are implemented. Live model-provider verification, real MCP client verification, live branded-client verification, consolidation, full-text/vector indexing, OAuth device flow, rate limits, and additional provider adapters remain pending.
+The implementation now includes canonical ingestion, Better Auth/Hono integration, scoped connector credentials, authenticated `/v1/ingest`, a provider-neutral model boundary, an OpenAI-compatible structured-output adapter, and a transactional extraction worker. Memory/revision/evidence writes, extraction-run completion, and job completion are atomic. Plaintext connector secrets are returned once and only SHA-256 hashes are stored. Lexical context packets, project dossiers, recent-source fallback, and delivery audits are implemented. Codex and Claude Code hook APIs plus initial CLI setup are implemented and synthetically verified. OpenCode V2 prompt/context/idle-response integration and CLI installation are also implemented with synthetic tests. Hosted MCP with OAuth and four memory/project tools is implemented, including a real authorization-code/token test flow. Production sign-in/consent pages, signed-query verification, and the real cloud-backed dashboard are implemented. Single-process rate limits, SPA hosting, and the unified container are implemented. Live model-provider verification, real MCP client verification, live branded-client verification, consolidation, full-text/vector indexing, OAuth device flow, shared multi-instance rate limiting, and additional provider adapters remain pending.
 
 ### Milestone 2 — Automatic coding-assistant proof
 

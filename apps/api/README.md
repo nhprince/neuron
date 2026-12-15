@@ -73,6 +73,14 @@ Context retrieval uses the existing domain ranking and token packer over current
 
 `context_deliveries` stores request metadata, delivered memory/source IDs, token counts, and omissions. It does not duplicate the complete context packet. Project and connector ownership always come from authenticated credentials.
 
+## Production runtime
+
+The Node entry point can serve the React dashboard and API in one process/container. `WEB_DIST_DIR` enables static assets and SPA fallback for `/`, `/sign-in`, and `/consent`, while API routes keep JSON 404 responses. Production workspace exports resolve compiled `dist` files; development exports continue to use source.
+
+Single-process rate limiting protects auth, ingestion, hooks, context, MCP, and general API routes with HTTP 429 and `Retry-After`. `TRUST_PROXY=true` enables forwarded client IPs only behind a trusted proxy. A multi-instance deployment needs a shared limiter instead.
+
+See `docs/architecture/DEPLOYMENT.md` for unified Docker/Compose builds, migration order, environment variables, optional worker execution, and the live verification checklist.
+
 ## Real cloud dashboard
 
 The React Overview, Projects, Memory Library/evidence, Project Dossier, and Connections screens now read canonical cloud state through Better Auth sessions. They no longer use the old synthetic browser preview or local replicas. `CloudDashboardService` provides actual counts, project memory totals, memory filters, source evidence, and delivery metadata without exposing credential hashes or full context packets.
@@ -117,10 +125,12 @@ pnpm exec vitest run apps/api/src/cloud-context.test.ts
 pnpm exec vitest run apps/api/src/coding-hooks.test.ts
 pnpm exec vitest run apps/api/src/mcp.test.ts
 pnpm exec vitest run apps/api/src/dashboard.test.ts
+pnpm exec vitest run apps/api/src/rate-limit.test.ts
+pnpm exec vitest run apps/api/src/cloud-static.test.ts
 ```
 
 The worker suite uses deterministic synthetic model gateways to test atomic writes, retries, terminal failure, stale-job recovery, invalid evidence, project-scope safety, rollback, and lock enforcement without any external API key. The context suite covers relevance, sensitivity/epistemic/project filters, token budgets, raw-source fallback, credential exclusion, dossier generation, missing projects, delivery audits, and `context:read` enforcement.
 
 ## Still pending
 
-Live model-provider verification, consolidation/deduplication, full-text/`pgvector` indexing, OAuth device flow, rate limits, social login, real MCP client verification, and live branded Codex/Claude Code/OpenCode verification. The initial cloud processes plaintext and does not claim E2EE or zero knowledge.
+Live model-provider verification, consolidation/deduplication, full-text/`pgvector` indexing, OAuth device flow, shared multi-instance rate limiting, social login, real MCP client verification, and live branded Codex/Claude Code/OpenCode verification. The initial cloud processes plaintext and does not claim E2EE or zero knowledge.
