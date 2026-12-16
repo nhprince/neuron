@@ -26,6 +26,10 @@ Do not write operational logs containing source text, memory content, access tok
 
 Full-text/`pgvector` indexes are deferred until the embedding profile is selected; lexical/project retrieval and delivery audit are already implemented.
 
+## Backup and restore
+
+`CloudBackupService` exports versioned, account-bound JSON with raw sources, projects, memories, revisions, evidence, delivery metadata, and extraction runs. It excludes sessions, OAuth tokens, and connector credential hashes. Restore is account-scoped, foreign-key ordered, conflict-ignoring, and idempotent; existing records are preserved and restored connectors are paused. Extraction jobs are not requeued automatically.
+
 ## Durable ingestion
 
 `CloudIngestionService`:

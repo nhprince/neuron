@@ -44,6 +44,8 @@ The first command applies the reviewed canonical Drizzle migrations. The second 
 - `GET /v1/memories` — session-scoped memory search and filters.
 - `GET /v1/memories/:id/evidence` — session-scoped raw source evidence.
 - `GET /v1/context-deliveries` — session-scoped delivery metadata without full packets.
+- `GET /v1/backup` — downloads an open JSON cloud backup.
+- `POST /v1/backup/restore` — idempotently restores the signed-in account's backup without overwriting existing records.
 - `POST /v1/hooks/codex/user-prompt-submit` — Codex prompt capture plus context injection; requires both scopes.
 - `POST /v1/hooks/codex/stop` — Codex response capture with `capture:write`.
 - `POST /v1/hooks/claude-code/user-prompt-submit` — Claude Code prompt capture plus context injection; requires both scopes.
@@ -72,6 +74,14 @@ Memory, immutable revisions, evidence, extraction-run completion, and job comple
 Context retrieval uses the existing domain ranking and token packer over current cloud revisions. It enforces project, lifecycle, temporal, sensitivity, and epistemic filters. Recent raw sources can supplement extraction still in progress, but only for the requested project; credential-shaped source text is excluded and raw sources share the same total token budget. This is currently lexical/project retrieval, not vector search.
 
 `context_deliveries` stores request metadata, delivered memory/source IDs, token counts, and omissions. It does not duplicate the complete context packet. Project and connector ownership always come from authenticated credentials.
+
+## Backup and restore
+
+`CloudBackupService` exports versioned, account-bound JSON containing projects, connectors, conversations, source messages, conversation/project links, memories, immutable revisions, evidence, context deliveries, and extraction runs. It never exports Better Auth sessions, OAuth tokens, or `connector_credentials` hashes.
+
+Restore validates every record's account, inserts in foreign-key order, ignores conflicts, and never overwrites existing records. Repeating the same restore is a no-op. Restored connectors are paused and require deliberate reactivation; no credential is restored. Extraction jobs are not requeued automatically, so reprocessing remains an explicit operation.
+
+`src/backup.test.ts` verifies open data, secret exclusion, clean restore, idempotency, paused connectors, evidence access, and cross-account rejection.
 
 ## Production runtime
 
@@ -127,6 +137,7 @@ pnpm exec vitest run apps/api/src/mcp.test.ts
 pnpm exec vitest run apps/api/src/dashboard.test.ts
 pnpm exec vitest run apps/api/src/rate-limit.test.ts
 pnpm exec vitest run apps/api/src/cloud-static.test.ts
+pnpm exec vitest run apps/api/src/backup.test.ts
 ```
 
 The worker suite uses deterministic synthetic model gateways to test atomic writes, retries, terminal failure, stale-job recovery, invalid evidence, project-scope safety, rollback, and lock enforcement without any external API key. The context suite covers relevance, sensitivity/epistemic/project filters, token budgets, raw-source fallback, credential exclusion, dossier generation, missing projects, delivery audits, and `context:read` enforcement.
