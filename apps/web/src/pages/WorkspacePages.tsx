@@ -282,11 +282,14 @@ function PrivacyPage() {
           <span className="privacy-card-icon">
             <Icon name="download" size={19} />
           </span>
-          <h3>Export & deletion</h3>
+          <h3>Backup & export</h3>
           <p>
-            Portable export, verified deletion, and tested backup restoration are still being built.
+            Download an open JSON backup of raw sources, projects, memories, revisions, evidence,
+            and delivery history. Sessions, OAuth tokens, and connector secret hashes are excluded.
           </p>
-          <span className="plain-state">Not available yet</span>
+          <a className="button button-secondary" href="/v1/backup" download>
+            <Icon name="download" size={15} /> Download backup
+          </a>
         </article>
       </div>
       <section className="trust-boundary">

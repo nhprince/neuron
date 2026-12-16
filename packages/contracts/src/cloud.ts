@@ -82,6 +82,28 @@ export interface CloudContextResult {
   omittedSources: number;
 }
 
+const backupRecordSchema = z.object({ accountId: z.string().min(1) }).passthrough();
+
+export const cloudBackupSchema = z.object({
+  schemaVersion: z.literal(1),
+  kind: z.literal("neuron-cloud-backup"),
+  accountId: z.string().min(1),
+  exportedAt: z.string().datetime({ offset: true }),
+  data: z.object({
+    projects: z.array(backupRecordSchema),
+    connectors: z.array(backupRecordSchema),
+    conversations: z.array(backupRecordSchema),
+    conversationProjects: z.array(backupRecordSchema),
+    sourceMessages: z.array(backupRecordSchema),
+    memories: z.array(backupRecordSchema),
+    memoryRevisions: z.array(backupRecordSchema),
+    memoryEvidence: z.array(backupRecordSchema),
+    contextDeliveries: z.array(backupRecordSchema),
+    extractionRuns: z.array(backupRecordSchema)
+  })
+});
+
+export type CloudBackup = z.infer<typeof cloudBackupSchema>;
 export type CloudContextRequest = z.infer<typeof cloudContextRequestSchema>;
 export type ConnectorScope = z.infer<typeof connectorScopeSchema>;
 export type ConnectorRegistration = z.infer<typeof connectorRegistrationSchema>;

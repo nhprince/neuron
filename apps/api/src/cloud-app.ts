@@ -21,6 +21,8 @@ import {
   CloudContextService,
   CloudDashboardService,
   CloudIngestionError,
+  CloudBackupError,
+  CloudBackupService,
   CloudIngestionService,
   CloudProjectNotFoundError,
   CloudProjectResolutionError,
@@ -84,6 +86,7 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
   const contextService = new CloudContextService(dependencies.db, { idFactory, clock });
   const projectService = new CloudProjectService(dependencies.db, { idFactory, clock });
   const dashboardService = new CloudDashboardService(dependencies.db);
+  const backupService = new CloudBackupService(dependencies.db, clock);
   const rateLimiter = dependencies.rateLimiter ?? new InMemoryRateLimiter();
   const trustProxy = dependencies.trustProxy ?? false;
   const app = new Hono<{ Variables: CloudVariables }>();
@@ -201,6 +204,7 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
   app.use("/v1/dashboard/*", requireDashboardUser);
   app.use("/v1/memories/*", requireDashboardUser);
   app.use("/v1/context-deliveries", requireDashboardUser);
+  app.use("/v1/backup/*", requireDashboardUser);
 
   app.get("/v1/account", async (context) => {
     const accountId = context.get("accountId");
@@ -271,6 +275,32 @@ export function createCloudApp(dependencies: CloudAppDependencies) {
       deliveries: await dashboardService.listContextDeliveries(context.get("accountId"))
     })
   );
+
+  app.get("/v1/backup", async (context) => {
+    const backup = await backupService.export(context.get("accountId"));
+    context.header(
+      "Content-Disposition",
+      `attachment; filename="neuron-backup-${backup.exportedAt.slice(0, 10)}.json"`
+    );
+    return context.json(backup);
+  });
+
+  app.post("/v1/backup/restore", async (context) => {
+    const body = await context.req.json().catch(() => null);
+    if (!body) return jsonError(context, "INVALID_BACKUP", "A NEURON backup is required.", 400);
+    const accountId = context.get("accountId");
+    await connectorService.ensureAccount(accountId);
+    try {
+      const result = await backupService.restore(accountId, body);
+      return context.json({ schemaVersion: 1, ...result });
+    } catch (error) {
+      if (error instanceof CloudBackupError) {
+        const status = error.code === "ACCOUNT_MISMATCH" ? 403 : 400;
+        return jsonError(context, error.code, "The backup could not be restored.", status);
+      }
+      throw error;
+    }
+  });
 
   app.get("/v1/oauth/consent", (context) =>
     oauthConsentDetails(dependencies.auth, context.req.raw)

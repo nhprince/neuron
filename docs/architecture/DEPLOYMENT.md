@@ -145,6 +145,12 @@ The limiter is intentionally suitable for one personal cloud process. A multi-in
 - Do not configure Cloudflare R2 unless the owner explicitly resolves its billing restriction.
 - Do not place plaintext memory, source conversations, tokens, keys, or full context packets in logs or telemetry.
 
+## Backup and restore
+
+`GET /v1/backup` downloads an account-bound, versioned JSON backup with raw sources, projects, memories, revisions, evidence, delivery metadata, and extraction runs. Sessions, OAuth tokens, and connector credential hashes are excluded.
+
+`POST /v1/backup/restore` restores into the authenticated account, preserves existing records, ignores conflicts, and is idempotent. Restored connectors are paused and extraction jobs are not requeued automatically. Use database point-in-time recovery for complete disaster recovery; application-level export does not include attachments stored outside PostgreSQL.
+
 ## Live verification checklist
 
 1. `GET /health` returns `ok: true` after migrations.
